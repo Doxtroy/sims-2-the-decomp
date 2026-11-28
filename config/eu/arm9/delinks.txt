@@ -26973,3 +26973,11 @@ src/auto/func_020d0ac8.c:
 src/auto/func_020e72e0.c:
     complete
     .text       start:0x020e72e0 end:0x020e7534
+
+src/auto/func_0200cbc8.c:
+    complete
+    .text       start:0x0200cbc8 end:0x0200ccd8
+
+src/auto/func_0201ee38.c:
+    complete
+    .text       start:0x0201ee38 end:0x0201ef68
