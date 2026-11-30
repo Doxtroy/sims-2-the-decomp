@@ -3299,3 +3299,11 @@ src/auto/func_020499a8.c 1.2/sp2p3
 src/auto/func_02087b84.cpp 1.2/sp2p3
 src/auto/func_020da048.cpp 1.2/sp2p3
 src/auto/func_02048a1c.cpp 1.2/sp2p3
+src/auto/func_020a9278.c 1.2/sp2p3
+src/auto/func_020c88ec.c 1.2/sp2p3
+src/auto/func_02026edc.cpp 1.2/sp2p3
+src/auto/func_0204a588.cpp 1.2/sp2p3
+src/auto/func_02054010.c 1.2/sp2p3
+src/auto/func_020966bc.c 1.2/sp2p3
+src/auto/func_0204ddcc.c 1.2/sp2p3
+src/auto/func_02069654.cpp 1.2/sp2p3
