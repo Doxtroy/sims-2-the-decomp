@@ -3331,3 +3331,11 @@ src/auto/func_020743a0.cpp 1.2/sp2p3
 src/auto/func_0209b838.c 1.2/sp2p3
 src/auto/func_020b9cf4.cpp 1.2/sp2p3
 src/auto/func_020062a8.cpp 1.2/sp2p3
+src/auto/func_020af850.cpp 1.2/sp2p3 -pragma "opt_loop_invariants off"
+src/auto/func_020845bc.cpp 1.2/sp2p3
+src/auto/func_0209bb64.cpp 1.2/sp2p3 -pragma "opt_common_subs off"
+src/auto/func_020abc64.c 1.2/sp2p3
+src/auto/func_0205e9ac.cpp 1.2/sp2p3
+src/auto/func_020b04b4.cpp 1.2/sp2p3
+src/auto/func_020d0e9c.c 1.2/sp2 -thumb
+src/auto/func_02034f90.c 1.2/sp2p3
