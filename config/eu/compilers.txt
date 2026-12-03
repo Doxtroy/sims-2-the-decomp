@@ -3311,3 +3311,11 @@ src/auto/func_020b3a20.c 1.2/sp2p3
 src/auto/func_02021508.cpp 1.2/sp2p3
 src/auto/func_0202c3d8.c 1.2/sp2p3
 src/auto/func_020a4214.cpp 1.2/sp2p3
+src/auto/func_02082cf0.c 1.2/sp2p3
+src/auto/func_0200d564.cpp 1.2/sp2p3
+src/auto/func_02025278.c 1.2/sp2p3
+src/auto/func_0206cbf4.cpp 1.2/sp2p3
+src/auto/func_020a2104.cpp 1.2/sp2p3
+src/auto/func_020a3dc4.cpp 1.2/sp2p3
+src/auto/func_020bbb74.cpp 1.2/sp2p3
+src/auto/func_02033c10.c 1.2/sp2p3
