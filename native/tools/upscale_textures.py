@@ -2,6 +2,10 @@
 """Paquete de texturas en alta resolucion pour le port 3DS, a partir de --dumptex.
 
     python native/tools/upscale_textures.py <dossier dump> <dossier textures> --esrgan <realesrgan-ncnn-vulkan.exe>
+    python native/tools/upscale_textures.py <dossier dump> <dossier textures> --pth <modele.pth> [--scale 2]
+
+--pth : n'importe quel modele d'openmodeldb.org (ESRGAN, SPAN, Compact...) par PyTorch + spandrel (GPU CUDA si
+presente). --scale 2 : la sortie du modele ramenee a x2 (moins de details inventes).
 
 Chaque BMP du dump (XXXXXXXX.bmp, 32 bits, 4e octet = alpha) est agrandi par Real-ESRGAN (x4, plafonne a 1024) : la
 couleur par le reseau, apres avoir etendu les couleurs opaques sous les texels transparents (sinon un halo sombre),
@@ -47,11 +51,27 @@ def bleed(img):
     return out
 
 
+def run_pth(model_path, src, dst):
+    import numpy as np
+    import torch
+    from spandrel import ModelLoader
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    model = ModelLoader().load_from_file(model_path).to(dev).eval()
+    for p in sorted(src.glob("*.png")):
+        img = np.asarray(Image.open(p).convert("RGB"), dtype=np.float32) / 255.0
+        x = torch.from_numpy(img).permute(2, 0, 1).unsqueeze(0).to(dev)
+        with torch.no_grad():
+            y = model(x).clamp(0, 1)[0].permute(1, 2, 0).cpu().numpy()
+        Image.fromarray((y * 255.0 + 0.5).astype("uint8")).save(dst / p.name)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("dump")
     ap.add_argument("out")
-    ap.add_argument("--esrgan", required=True)
+    ap.add_argument("--esrgan")
+    ap.add_argument("--pth")
+    ap.add_argument("--scale", type=int, default=4, choices=(1, 2, 4))
     ap.add_argument("--model", default="realesrgan-x4plus")
     ap.add_argument("--max", type=int, default=1024)
     args = ap.parse_args()
@@ -69,14 +89,19 @@ def main():
             img = read_bmp32(p)
             tex[p.stem] = img
             bleed(img).save(src / (p.stem + ".png"))
-        exe = Path(args.esrgan)
-        r = subprocess.run([str(exe), "-i", str(src), "-o", str(dst), "-n", args.model, "-s", "4", "-f", "png"],
-                           cwd=exe.parent, capture_output=True, text=True)
-        if r.returncode:
-            sys.exit("Real-ESRGAN : " + r.stderr[-2000:])
+        if args.pth:
+            run_pth(args.pth, src, dst)
+        elif args.esrgan:
+            exe = Path(args.esrgan)
+            r = subprocess.run([str(exe), "-i", str(src), "-o", str(dst), "-n", args.model, "-s", "4", "-f", "png"],
+                               cwd=exe.parent, capture_output=True, text=True)
+            if r.returncode:
+                sys.exit("Real-ESRGAN : " + r.stderr[-2000:])
+        else:
+            sys.exit("--esrgan ou --pth")
         for stem, img in tex.items():
             w, h = img.size
-            f = 4
+            f = args.scale
             while (w * f > args.max or h * f > args.max) and f > 1:
                 f //= 2
             big = Image.open(dst / (stem + ".png")).convert("RGB")
