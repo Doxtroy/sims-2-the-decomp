@@ -464,6 +464,7 @@ void io_after_write(u32 addr) {
 
 u32 nds_io_read(u32 a, u32 size) {
     if ((s32)a < 0) return 0; /* BIOS et adresses hors memoire : pas de faute sur le DS */
+    if (NDS_IS_GBA(a)) return 0; /* slot GBA vide, hors de la memoire de l'hote (NDS_COMPACT) */
     if (a < 0x01000000u) {
         /* sur le DS le bas de la memoire est un miroir de l'ITCM : un pointeur nul se lit sans planter */
         u32 m = 0x01FF8000u + (a & 0x7FFF);
@@ -476,7 +477,7 @@ u32 nds_io_read(u32 a, u32 size) {
 }
 
 void nds_io_write(u32 a, u32 v, u32 size) {
-    if (a < 0x01000000u || (s32)a < 0) return;
+    if (a < 0x01000000u || (s32)a < 0 || NDS_IS_GBA(a)) return;
     if (nds_cb.io_write && nds_mods_io_write(a, size, &v)) return;
     if (size == 4) REG32(a) = v;
     else if (size == 2) REG16(a) = (u16)v;

@@ -3,6 +3,7 @@
 
   python3 native/tests/runtime_check.py [--arch arm64|x86_64]    # macOS : -Werror, les -Werror de pointeurs en plus
   python  native/tests/runtime_check.py [--arch x86_64]          # Windows : gcc -m32 (defaut) ou -m64, comme native_build.py
+  python3 native/tests/runtime_check.py --platform 3ds          # cible croisee : devkitARM + libctru (DEVKITPRO), -Werror
 
 Ne lie rien (les symboles du jeu manquent) : les fichiers sont seulement compiles. Code de sortie 1 au premier echec.
 """
@@ -19,8 +20,11 @@ import native_build as nb
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--arch", default=None, help="macOS : arm64 ou x86_64 (par defaut celle de cette machine) ; Windows : x86 (defaut) ou x86_64")
+    ap.add_argument("--platform", default=None, choices=sorted(nb.CROSS), help="cible croisee au lieu de cette machine")
     a = ap.parse_args()
-    if nb.DARWIN:
+    if a.platform:
+        cc, runtime_flags = nb.cross_cc(a.platform) + ["-Werror"], []
+    elif nb.DARWIN:
         arch = a.arch or ("arm64" if __import__("platform").machine() == "arm64" else "x86_64")
         # Les appels par pointeur sans prototype (Fn) sont voulus : -std=gnu11 est fige, CALLF en depend (MACOS.md 3.6).
         # clang les signale comme obsoletes en C23 ; ici ils restent des avertissements, tout le reste est une erreur.
@@ -32,9 +36,10 @@ def main():
         cc = ["gcc"] + nb.CC[1:]  # gcc -m32
     else:
         sys.exit("--arch : x86 ou x86_64, pas %s" % a.arch)
-    sources = nb.runtime_sources()
-    runtime_flags = nb.RUNTIME_FLAGS
-    if not nb.DARWIN and a.arch == "x86_64":
+    sources = nb.runtime_sources(a.platform)
+    if not a.platform:
+        runtime_flags = nb.RUNTIME_FLAGS
+    if not a.platform and not nb.DARWIN and a.arch == "x86_64":
         runtime_flags = ["-m64" if f == "-m32" else f for f in runtime_flags]
         runtime_flags += ["-Werror=pointer-to-int-cast", "-Werror=int-to-pointer-cast"]
     flags = runtime_flags + ["-I", str(nb.RUNTIME), "-c", "-o"]

@@ -16,13 +16,31 @@ typedef __UINTPTR_TYPE__ uptr; /* entier de la taille d'un pointeur de l'hote */
  * Windows 32 bits : nds_mem est la constante 0, la memoire est aux adresses DS et DS()/HOST2DS() ne coutent rien.
  * DS(a) : adresse DS -> pointeur de l'hote. HOST2DS(p) : pointeur de l'hote dans la fenetre -> adresse DS.
  * Meme definitions dans le PRELUDE de tools/arm2c.py. */
+#if defined(__3DS__) && !defined(NDS_MEM_BASE)
+#define NDS_MEM_BASE 0x07810000u /* adresse DS 0x01FF0000 -> 0x09800000, apres le tas de newlib (os_3ds.c) */
+#endif
 #if defined(_WIN32) && defined(__i386__)
 #define NDS_IDENTITY 1
 #define nds_mem ((uptr)0)
+#elif defined(NDS_MEM_BASE)
+/* Hote 32 bits sans fenetre de 4 Go ni adresses DS libres (3DS) : decalage constant, la memoire DS jusqu'a l'OAM seulement.
+ * Le slot GBA n'est pas reserve (NDS_IS_GBA : lu vide par nds_io_read) et les piles vont entre l'OAM et le slot GBA. */
+#define NDS_IDENTITY 0
+#define nds_mem ((uptr)NDS_MEM_BASE)
+#define NDS_COMPACT 1
+#define NDS_STACK_BASE 0x07100000u
+#define NDS_MAIN_STACK (2u << 20)
 #else
 #define NDS_IDENTITY 0
 extern uptr nds_mem;
 #endif
+#ifndef NDS_COMPACT
+#define NDS_COMPACT 0
+#define NDS_STACK_BASE 0x20000000u /* adresse DS des piles, apres tout ce que le DS adresse */
+#define NDS_MAIN_STACK (16u << 20)
+#endif
+/* slot GBA (ROM et SRAM) : hors de la memoire de l'hote en NDS_COMPACT */
+#define NDS_IS_GBA(a) (NDS_COMPACT && (u32)(a) - 0x08000000u < 0x02010000u)
 #define DS(a) ((u8 *)(nds_mem + (u32)(a)))
 #if defined(NDS_INSTRUMENT) && !NDS_IDENTITY
 u32 nds_host2ds(const volatile void *p); /* verifie que p est dans la fenetre */
@@ -52,7 +70,7 @@ u32 nds_host2ds(const volatile void *p); /* verifie que p est dans la fenetre */
 #define REG8(a) (*(volatile u8 *)DS(a))
 #define IO 0x04000000u
 
-/* plateforme : memoire, fichiers, fils, temps, son (os_win32.c ; macOS : os_posix.c, audio_coreaudio.c) */
+/* plateforme : memoire, fichiers, fils, temps, son (os_win32.c ; macOS : os_posix.c, audio_coreaudio.c ; 3DS : os_3ds.c) */
 #include "os.h"
 
 /* core.c */

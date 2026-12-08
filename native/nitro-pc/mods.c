@@ -25,6 +25,8 @@ void nds_io_write(u32 a, u32 v, u32 size);
 #define PLATFORM "macos-arm64"
 #elif defined(__APPLE__) && defined(__x86_64__)
 #define PLATFORM "macos-x86_64"
+#elif defined(__3DS__)
+#define PLATFORM "3ds"
 #else
 #define PLATFORM "inconnue"
 #endif

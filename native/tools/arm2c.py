@@ -37,12 +37,22 @@ typedef unsigned int u32; typedef int s32; typedef unsigned short u16; typedef s
 typedef unsigned char u8; typedef signed char s8; typedef unsigned long long u64; typedef long long s64;
 typedef __UINTPTR_TYPE__ uptr;
 /* memoire DS a nds_mem + adresse DS (nitro.h) ; Windows 32 bits : nds_mem = 0, le code genere ne change pas */
+#if defined(__3DS__) && !defined(NDS_MEM_BASE)
+#define NDS_MEM_BASE 0x07810000u
+#endif
 #if defined(_WIN32) && defined(__i386__)
 #define nds_mem ((uptr)0)
 #define NDS_IDENTITY 1
+#elif defined(NDS_MEM_BASE)
+#define nds_mem ((uptr)NDS_MEM_BASE)
+#define NDS_IDENTITY 0
+#define NDS_COMPACT 1
 #else
 extern uptr nds_mem;
 #define NDS_IDENTITY 0
+#endif
+#ifndef NDS_COMPACT
+#define NDS_COMPACT 0
 #endif
 #define DS(a) ((u8 *)(nds_mem + (u32)(a)))
 #if defined(NDS_INSTRUMENT) && !NDS_IDENTITY
@@ -63,7 +73,7 @@ u32 nds_cp15_read(u32 crn, u32 crm, u32 op2); void nds_cp15_write(u32 crn, u32 c
 void nds_swi(u32 n, u32 *r0, u32 *r1, u32 *r2, u32 *r3); uptr nds_call_target(u32 a);
 u32 nds_io_read(u32 a, u32 size); void nds_io_write(u32 a, u32 v, u32 size);
 #define P32(a) (*(volatile u32 *)DS(a))
-#define IS_IO(a) (((a) >> 24) == 4 || (a) < 0x01000000u || (s32)(a) < 0)
+#define IS_IO(a) (((a) >> 24) == 4 || (a) < 0x01000000u || (s32)(a) < 0 || (NDS_COMPACT && (u32)(a) - 0x08000000u < 0x02010000u))
 static inline u32 RD32(u32 a) { return IS_IO(a) ? nds_io_read(a, 4) : *(volatile u32 *)DS(a); }
 static inline u32 RD16(u32 a) { return IS_IO(a) ? nds_io_read(a, 2) : *(volatile u16 *)DS(a); }
 static inline u32 RD8(u32 a) { return IS_IO(a) ? nds_io_read(a, 1) : *(volatile u8 *)DS(a); }
@@ -104,6 +114,8 @@ static inline s32 SAT32(s64 v) { return v > 0x7FFFFFFFLL ? 0x7FFFFFFF : v < -0x8
 #define HOOK_ENTRY(f, k) __asm__(".text\\n.globl " HK_SYM(f) "\\n.p2align 4\\n" HK_SYM(f) ":\\n  movq " HK_SYM(nds_hook_slot) "+8*" #k "(%rip), %r11\\n  testq %r11, %r11\\n  jne 1f\\n  jmp " HK_SYM(f##__o) "\\n1:  jmp *%r11\\n")
 #elif defined(__aarch64__)
 #define HOOK_ENTRY(f, k) __asm__(".text\\n.globl " HK_SYM(f) "\\n.p2align 2\\n" HK_SYM(f) ":\\n  adrp x16, " HK_SYM(nds_hook_slot) "@PAGE\\n  add x16, x16, " HK_SYM(nds_hook_slot) "@PAGEOFF\\n  mov x17, #" #k "\\n  ldr x16, [x16, x17, lsl #3]\\n  cbnz x16, 1f\\n  b " HK_SYM(f##__o) "\\n1:  br x16\\n")
+#elif defined(__arm__)
+#define HOOK_ENTRY(f, k) __asm__(".text\\n.globl " HK_SYM(f) "\\n.p2align 2\\n.arm\\n" HK_SYM(f) ":\\n  ldr ip, =" HK_SYM(nds_hook_slot) "+4*" #k "\\n  ldr ip, [ip]\\n  cmp ip, #0\\n  bxne ip\\n  b " HK_SYM(f##__o) "\\n.ltorg\\n")
 #endif
 /* accroches a une instruction (Lifter.insn_hooks) : registres dans nds_regs, rendus au code apres les rappels des mods */
 extern void *nds_insn_slot[]; void nds_insn_run(u32 k, u32 *regs);
