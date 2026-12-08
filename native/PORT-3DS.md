@@ -26,7 +26,7 @@ Sin `dspfirm.cdc` el juego funciona, pero sin sonido. En el log aparece "pas de 
 
 ## Qué hace
 
-- **Pantallas:** las dos se dibujan con la GPU (citro3d) a 320x240, con filtrado. Con `--sharp` se ven nítidas, sin filtrado.
+- **Pantallas:** las dos se dibujan con la GPU (citro3d). La pantalla de arriba usa sus 400x240 nativos (800x240 con relieve): el 3D se rasteriza a la resolución de la 3DS y llena todo el ancho, mostrando lo que el DS cortaba a los lados. El 2D (menús, HUD, pantalla de abajo) es pixel art de 256x192: se dobla a 512x384 y la GPU lo filtra a 320x240, nítido y sin píxeles desiguales. `--smooth` vuelve al filtrado directo (más borroso) y `--sharp` al más cercano.
 - **3D:** el 3D del DS lo dibuja la GPU de la 3DS con su z-buffer y sus texturas, y con relieve real con el deslizador 3D. Con `--cpu3d` se vuelve al rasterizador por software.
 - **2D:** un motor cuya VRAM, paletas, OAM y registros no cambiaron no se vuelve a dibujar, y una pantalla que no cambió no se vuelve a subir a la GPU.
 - **Hilos:** en New 3DS, el dibujo 2D y el sonido van en sus propios núcleos.

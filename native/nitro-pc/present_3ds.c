@@ -52,14 +52,15 @@ static u32 auto_at[16], auto_keys[16], auto_n;
 /* --autotouch image:x:y,... : toucher l'ecran du bas (coordonnees DS) pendant 6 images */
 static u32 touch_at[32], touch_px[32], touch_py[32], touch_n;
 
-/* Presentation par la GPU (citro3d), sauf --cpu : chaque ecran DS devient une texture 256x256, dessinee en 320x240
- * (4:3, filtrage bilineaire ; --sharp : au plus proche) au centre de l'ecran du haut et sur tout l'ecran du bas.
+/* Presentation par la GPU (citro3d), sauf --cpu : chaque ecran DS devient une texture, dessinee en 320x240 (4:3) au centre
+ * de l'ecran du haut et sur tout l'ecran du bas. Les pixels du DS y sont doubles (512x384) puis filtres : agrandis de 1,25
+ * ils restent nets et reguliers, sans le flou du bilineaire direct (--smooth) ni les pixels inegaux du plus proche (--sharp).
  * La 3D du DS est dessinee par la GPU (sauf --cpu3d) a cette definition, entre deux couches 2D que gfx.c prepare
  * (present_back_layers), et en relief avec le curseur 3D : chaque oeil voit la scene decalee selon la profondeur. */
-static int use_cpu, sharp, use_cpu3d;
+static int use_cpu, sharp, use_cpu3d, pre = 2; /* pre : pixels du DS doubles dans les textures 2D */
 static C3D_RenderTarget *target_top, *target_right, *target_bottom;
 static C3D_Tex tex_screen[2], tex_back[2];
-static u32 *upload; /* memoire lineaire : image 256x256 en RGBA8 de la GPU, avant le passage en tuiles */
+static u32 *upload; /* memoire lineaire : image (256 pre)^2 en RGBA8 de la GPU, avant le passage en tuiles */
 static DVLB_s *shader_dvlb, *shader3d_dvlb;
 static shaderProgram_s shader, shader3d;
 static int u_projection, u_mvp, u_stereo;
@@ -463,14 +464,16 @@ static void gpu_init(void) {
     GSPGPU_FlushDataCache(quad, sizeof(QuadVtx) * 8);
     vtx3 = linearAlloc(sizeof(Vtx3) * MAX_VTX3);
 
-    upload = linearAlloc(256 * 256 * 4);
-    nds_zero(upload, 256 * 256 * 4);
+    int tw = 256 * pre;
+    nds_log("memoire lineaire libre : %u Ko, VRAM libre : %u Ko", (u32)linearSpaceFree() / 1024, (u32)vramSpaceFree() / 1024);
+    upload = linearAlloc(tw * tw * 4);
+    nds_zero(upload, tw * tw * 4);
     for (int i = 0; i < 2; i++) {
         GPU_TEXTURE_FILTER_PARAM f = sharp ? GPU_NEAREST : GPU_LINEAR;
-        C3D_TexInit(&tex_screen[i], 256, 256, GPU_RGBA8);
+        C3D_TexInit(&tex_screen[i], tw, tw, GPU_RGBA8);
         C3D_TexSetFilter(&tex_screen[i], f, f);
         C3D_TexSetWrap(&tex_screen[i], GPU_CLAMP_TO_EDGE, GPU_CLAMP_TO_EDGE);
-        C3D_TexInit(&tex_back[i], 256, 256, GPU_RGBA8);
+        C3D_TexInit(&tex_back[i], tw, tw, GPU_RGBA8);
         C3D_TexSetFilter(&tex_back[i], f, f);
         C3D_TexSetWrap(&tex_back[i], GPU_CLAMP_TO_EDGE, GPU_CLAMP_TO_EDGE);
     }
@@ -480,13 +483,22 @@ static void gpu_init(void) {
 
 /* une image de gfx.c (octets R, G, B, A) dans la texture : RGBA8 de la GPU veut A, B, G, R, puis le passage en tuiles */
 static void gpu_upload(C3D_Tex *tex, const u32 *src) {
+    int tw = 256 * pre;
     for (int y = 0; y < PRESENT_H; y++) {
         const u32 *s = src + y * STRIDE;
-        u32 *d = upload + y * 256;
-        for (int x = 0; x < PRESENT_W; x++) d[x] = __builtin_bswap32(s[x]);
+        u32 *d = upload + y * pre * tw;
+        if (pre == 1) {
+            for (int x = 0; x < PRESENT_W; x++) d[x] = __builtin_bswap32(s[x]);
+        } else {
+            u32 *d2 = d + tw;
+            for (int x = 0; x < PRESENT_W; x++) {
+                u32 v = __builtin_bswap32(s[x]);
+                d[2 * x] = d[2 * x + 1] = d2[2 * x] = d2[2 * x + 1] = v;
+            }
+        }
     }
-    GSPGPU_FlushDataCache(upload, 256 * PRESENT_H * 4);
-    C3D_SyncDisplayTransfer((ctru_u32 *)upload, GX_BUFFER_DIM(256, 256), tex->data, GX_BUFFER_DIM(256, 256), TEXTURE_FLAGS);
+    GSPGPU_FlushDataCache(upload, tw * PRESENT_H * pre * 4);
+    C3D_SyncDisplayTransfer((ctru_u32 *)upload, GX_BUFFER_DIM(tw, tw), tex->data, GX_BUFFER_DIM(tw, tw), TEXTURE_FLAGS);
 }
 
 /* --dumpfb n : ce que montrent vraiment les ecrans de la 3DS (sortie de la GPU), toutes les n images dessinees, en BMP
@@ -631,6 +643,7 @@ void present_init(void) {
     prof_gfx = nds_arg("--profgfx", 0);
     use_cpu = nds_arg("--cpu", 0);
     sharp = nds_arg("--sharp", 0);
+    if (sharp || nds_arg("--smooth", 0)) pre = 1;
     dumptex = nds_arg("--dumptex", 0);
     if (!use_cpu && !use_cpu3d) pack_init();
     use_cpu3d = nds_arg("--cpu3d", 0);
