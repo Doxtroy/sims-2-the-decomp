@@ -157,6 +157,9 @@ static void timers_poll(u64 now) {
  * Sinon un jeu en retard ne s'arrete jamais d'attendre un VBlank deja la : ses fils de priorite basse (chargements) ne
  * tournent plus et il reste fige. Il ralentit au lieu de se bloquer. */
 static int idle_since_vblank = 1;
+/* --profgfx : temps du fil du jeu passe a dormir (io_wait_irq) et a prendre la copie du VBlank (gfx_render) */
+static int prof_io = -1;
+static s64 prof_sleep, prof_snap, prof_t0;
 
 void io_poll(void) {
     enum { PERIOD = 560190 }; /* 355 x 263 x 6 cycles : une image */
@@ -167,7 +170,20 @@ void io_poll(void) {
     u32 stat = REG16(IO + 4);
     if (now >= next_vblank && (idle_since_vblank || !NDS_COMPACT || nds_fixed_clock)) {
         idle_since_vblank = 0;
+        if (prof_io < 0) { prof_io = nds_arg("--profgfx", 0); prof_t0 = os_time_now(); }
+        s64 g0 = prof_io ? os_time_now() : 0;
         gfx_render();
+        if (prof_io) {
+            s64 g1 = os_time_now();
+            prof_snap += g1 - g0;
+            if (nds_frame % 300 == 299) {
+                s64 tot = g1 - prof_t0;
+                nds_log("prof jeu image %u : %d images/s, sommeil %d%%, copie VBlank %d%%", nds_frame,
+                        (int)(300 * os_time_freq() / (tot ? tot : 1)), (int)(prof_sleep * 100 / tot), (int)(prof_snap * 100 / tot));
+                prof_sleep = prof_snap = 0;
+                prof_t0 = g1;
+            }
+        }
         if (nds_fixed_clock) snd_fixed_frame();
         dma_vblank();
         present_frame();
@@ -223,7 +239,11 @@ void io_wait_irq(void) {
             return;
         }
         idle_since_vblank = 1;
-        if (!nds_fixed_clock) os_sleep(1);
+        if (!nds_fixed_clock) {
+            s64 z0 = prof_io > 0 ? os_time_now() : 0;
+            os_sleep(1);
+            if (prof_io > 0) prof_sleep += os_time_now() - z0;
+        }
     }
 }
 

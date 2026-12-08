@@ -137,6 +137,26 @@ static int copy_diff(void *dst, const void *src, u32 n) {
     return diff;
 }
 
+/* VRAM des moteurs : seuls les blocs ou une banque est placee sont compares (le reste a ete mis a zero quand la banque
+ * est partie, vram_cnt_changed) ; un bloc qui perd sa banque est mis a zero une fois dans la copie. */
+static int copy_vram(u8 *dst, u32 addr, u32 n, u8 *zeroed) {
+    int diff = 0;
+    for (u32 o = 0; o < n; o += 4096) {
+        u32 a = addr + o;
+        int mapped = 0;
+        for (int b = 0; b < 9 && !mapped; b++) mapped = bank_cpu[b] && a - bank_cpu[b] < bank_size[b];
+        if (mapped) {
+            zeroed[o / 4096] = 0;
+            diff |= copy_diff(dst + o, DS(a), 4096);
+        } else if (!zeroed[o / 4096]) {
+            nds_zero(dst + o, 4096);
+            zeroed[o / 4096] = 1;
+            diff = 1;
+        }
+    }
+    return diff;
+}
+
 static void snapshot_take(void) {
     Snapshot *s = &snap;
     const u8 *io = DS(IO);
@@ -153,10 +173,11 @@ static void snapshot_take(void) {
     db |= copy_diff(s->pal + 0x400, pal + 0x400, 0x400);
     da |= copy_diff(s->oam, oam, 0x400);
     db |= copy_diff(s->oam + 0x400, oam + 0x400, 0x400);
-    da |= copy_diff(s->bg_a, DS(0x06000000u), KB(512));
-    db |= copy_diff(s->bg_b, DS(0x06200000u), KB(128));
-    da |= copy_diff(s->obj_a, DS(0x06400000u), KB(256));
-    db |= copy_diff(s->obj_b, DS(0x06600000u), KB(128));
+    static u8 z_bg_a[128], z_bg_b[32], z_obj_a[64], z_obj_b[32];
+    da |= copy_vram(s->bg_a, 0x06000000u, KB(512), z_bg_a);
+    db |= copy_vram(s->bg_b, 0x06200000u, KB(128), z_bg_b);
+    da |= copy_vram(s->obj_a, 0x06400000u, KB(256), z_obj_a);
+    db |= copy_vram(s->obj_b, 0x06600000u, KB(128), z_obj_b);
     for (int i = 0; i < 4; i++) {
         if (s->has_bgext_a[i] != (bgext_a[i] != 0)) da = 1;
         s->has_bgext_a[i] = bgext_a[i] != 0;
@@ -804,7 +825,8 @@ static void render_once(void) {
             pt[0] += t1 - t0; pt[1] += t2 - t1; pt[2] += t3 - t2;
             if (++pn == 100) {
                 s64 f = os_time_freq() / 10000;
-                nds_log("prof image %u : moteurs %d, sortie %d, present %d (1/10 ms), sales A %u B %u /100", snap.frame,
+                nds_log("prof image %u a %d ms : moteurs %d, sortie %d, present %d (1/10 ms), sales A %u B %u /100", snap.frame,
+                        (int)(t3 / (os_time_freq() / 1000)),
                         (int)(pt[0] / pn / f), (int)(pt[1] / pn / f), (int)(pt[2] / pn / f), pd[0], pd[1]);
                 pn = pd[0] = pd[1] = 0; pt[0] = pt[1] = pt[2] = 0;
             }

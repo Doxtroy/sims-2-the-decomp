@@ -356,6 +356,7 @@ static void gpu_upload(C3D_Tex *tex, const u32 *src) {
 /* --dumpfb n : ce que montrent vraiment les ecrans de la 3DS (sortie de la GPU), toutes les n images dessinees, en BMP
  * 800x480 (haut : oeil gauche, oeil droit ; bas) : fb_XXXXXX.bmp. Lit le tampon que libctru va redonner, donc une image d'avance. */
 static u32 dumpfb_every;
+static int prof_gfx;
 
 static void dump_fb(u32 frame) {
     enum { W = TOP_W * 2, H = SCREEN_H * 2 };
@@ -422,6 +423,7 @@ static void gpu_present(const u32 *top, const u32 *bottom) {
     if (dumpfb_every && flips % dumpfb_every == dumpfb_every - 1) dump_fb(flips);
     /* back_set : l'image que gfx.c vient de faire (present_flip le change apres) */
     int any_layered = screen_info[back_set][0].layered || screen_info[back_set][1].layered;
+    u64 q0 = svcGetSystemTick();
     n_vtx3 = n_batches = 0;
     scene_w_sum = 0;
     scene_w_n = 0;
@@ -449,6 +451,7 @@ static void gpu_present(const u32 *top, const u32 *bottom) {
         }
         GSPGPU_FlushDataCache(vtx3, sizeof(Vtx3) * (n_vtx3 ? n_vtx3 : 1));
     }
+    u64 q1 = svcGetSystemTick();
     for (int s = 0; s < 2; s++) {
         if (screen_info[back_set][s].keep) continue;
         gpu_upload(&tex_screen[s], s ? bottom : top);
@@ -457,7 +460,9 @@ static void gpu_present(const u32 *top, const u32 *bottom) {
     static int stereo_on = -1;
     int stereo = osGet3DSliderState() > 0.0f && screen_info[back_set][0].layered;
     if (stereo != stereo_on) { gfxSet3D(stereo); stereo_on = stereo; } /* sans relief, un seul oeil */
+    u64 q2 = svcGetSystemTick();
     C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
+    u64 q3 = svcGetSystemTick();
     C3D_RenderTargetClear(target_top, C3D_CLEAR_ALL, 0x000000FF, 0);
     C3D_RenderTargetClear(target_bottom, C3D_CLEAR_ALL, 0x000000FF, 0);
     C3D_FrameDrawOn(target_top);
@@ -470,10 +475,24 @@ static void gpu_present(const u32 *top, const u32 *bottom) {
     C3D_FrameDrawOn(target_bottom);
     draw_screen(1, &proj_bottom, 4, 0.0f, 0.0f);
     C3D_FrameEnd(0);
+    if (prof_gfx) {
+        static u64 acc[4];
+        static u32 n, polys;
+        u64 q4 = svcGetSystemTick();
+        acc[0] += q1 - q0; acc[1] += q2 - q1; acc[2] += q3 - q2; acc[3] += q4 - q3;
+        polys += n_vtx3 / 3;
+        if (++n == 100) {
+            u64 f = SYSCLOCK_ARM11 / 10000 * n;
+            nds_log("prof gpu : scene %d, envoi %d, attente %d, dessin %d (1/10 ms), %u triangles/image", (int)(acc[0] / f),
+                    (int)(acc[1] / f), (int)(acc[2] / f), (int)(acc[3] / f), polys / n);
+            n = polys = 0; acc[0] = acc[1] = acc[2] = acc[3] = 0;
+        }
+    }
 }
 
 void present_init(void) {
     const char *v;
+    prof_gfx = nds_arg("--profgfx", 0);
     use_cpu = nds_arg("--cpu", 0);
     sharp = nds_arg("--sharp", 0);
     use_cpu3d = nds_arg("--cpu3d", 0);
