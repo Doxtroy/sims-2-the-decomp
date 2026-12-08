@@ -17,6 +17,10 @@
 #define s64 ctru_s64
 #include <3ds.h>
 #include <citro3d.h>
+#include <dirent.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/stat.h>
 #undef u8
 #undef u16
 #undef u32
@@ -128,6 +132,116 @@ static inline u32 morton8(u32 x, u32 y) {
     return (x & 1) | ((y & 1) << 1) | ((x & 2) << 1) | ((y & 2) << 2) | ((x & 4) << 2) | ((y & 4) << 3);
 }
 
+/* ------------------------------------------------------------------ textures de remplacement */
+/* sims2/textures/XXXXXXXX.bmp (empreinte de la texture decodee, en hexadecimal) remplace la texture du jeu, a n'importe
+ * quelle taille en puissance de deux jusqu'a 1024 (BMP 24 ou 32 bits, le 4e octet est l'alpha). --dumptex ecrit chaque
+ * texture rencontree dans sims2/textures/dump/ sous ce nom : la copier dans textures/, l'agrandir, la retoucher. */
+#define TEX_DIR "sdmc:/3ds/sims2/textures"
+static int dumptex;
+static u32 *pack, pack_n, *dumped, dumped_n;
+
+static u32 tex_hash(const u32 *t, int w, int h) {
+    u32 x = 2166136261u ^ (u32)w * 31 ^ (u32)h * 131071;
+    for (int i = 0; i < w * h; i++) x = (x ^ t[i]) * 16777619u;
+    return x;
+}
+
+static int hex8(const char *n, u32 *out) {
+    u32 v = 0;
+    for (int i = 0; i < 8; i++) {
+        char c = n[i];
+        int d = c >= '0' && c <= '9' ? c - '0' : c >= 'a' && c <= 'f' ? c - 'a' + 10 : c >= 'A' && c <= 'F' ? c - 'A' + 10 : -1;
+        if (d < 0) return 0;
+        v = v << 4 | (u32)d;
+    }
+    *out = v;
+    return 1;
+}
+
+static int cmp_u32(const void *a, const void *b) { u32 x = *(const u32 *)a, y = *(const u32 *)b; return x < y ? -1 : x > y; }
+
+static void pack_init(void) {
+    DIR *d = opendir(TEX_DIR);
+    if (d) {
+        u32 cap = 0;
+        struct dirent *e;
+        while ((e = readdir(d))) {
+            u32 h;
+            if (strlen(e->d_name) != 12 || strcasecmp(e->d_name + 8, ".bmp") || !hex8(e->d_name, &h)) continue;
+            if (pack_n == cap) { cap = cap ? cap * 2 : 256; pack = realloc(pack, cap * 4); }
+            pack[pack_n++] = h;
+        }
+        closedir(d);
+        if (pack_n) qsort(pack, pack_n, 4, cmp_u32);
+        if (pack_n) nds_log("textures de remplacement : %u", pack_n);
+    }
+    if (dumptex) {
+        mkdir(TEX_DIR, 0777);
+        mkdir(TEX_DIR "/dump", 0777);
+        dumped = malloc(65536 * 4);
+    }
+}
+
+static int pack_has(u32 h) {
+    u32 lo = 0, hi = pack_n;
+    while (lo < hi) { u32 m = (lo + hi) / 2; if (pack[m] < h) lo = m + 1; else if (pack[m] > h) hi = m; else return 1; }
+    return 0;
+}
+
+static u32 *bmp_load(const char *path, int *w, int *h) {
+    FILE *f = fopen(path, "rb");
+    if (!f) return 0;
+    u8 hd[54];
+    u32 *out = 0;
+    if (fread(hd, 1, 54, f) == 54 && hd[0] == 'B' && hd[1] == 'M') {
+        u32 off = *(u32 *)(hd + 10);
+        s32 bw = *(s32 *)(hd + 18), bh = *(s32 *)(hd + 22);
+        u32 bpp = *(u16 *)(hd + 28), comp = *(u32 *)(hd + 30);
+        int top_down = bh < 0;
+        if (top_down) bh = -bh;
+        int pow2 = bw >= 8 && bh >= 8 && bw <= 1024 && bh <= 1024 && !(bw & (bw - 1)) && !(bh & (bh - 1));
+        if (pow2 && (bpp == 24 || bpp == 32) && (comp == 0 || comp == 3)) {
+            u32 stride = ((u32)bw * (bpp / 8) + 3) & ~3u;
+            u8 *row = malloc(stride);
+            out = malloc((size_t)bw * bh * 4);
+            fseek(f, off, SEEK_SET);
+            for (int y = 0; out && row && y < bh; y++) {
+                if (fread(row, 1, stride, f) != stride) { free(out); out = 0; break; }
+                u32 *o = out + (top_down ? y : bh - 1 - y) * bw;
+                for (int x = 0; x < bw; x++) {
+                    const u8 *p = row + x * (bpp / 8);
+                    o[x] = p[2] | p[1] << 8 | p[0] << 16 | (u32)(bpp == 32 ? p[3] : 255) << 24;
+                }
+            }
+            free(row);
+            *w = bw;
+            *h = bh;
+        }
+    }
+    fclose(f);
+    return out;
+}
+
+static void bmp_save(const char *path, const u32 *t, int w, int h) {
+    u32 size = 54 + (u32)w * h * 4;
+    u8 *file = malloc(size);
+    if (!file) return;
+    nds_zero(file, 54);
+    file[0] = 'B'; file[1] = 'M';
+    *(u32 *)(file + 2) = size; *(u32 *)(file + 10) = 54; *(u32 *)(file + 14) = 40;
+    *(s32 *)(file + 18) = w; *(s32 *)(file + 22) = h;
+    *(u16 *)(file + 26) = 1; *(u16 *)(file + 28) = 32;
+    for (int y = 0; y < h; y++)
+        for (int x = 0; x < w; x++) {
+            u32 c = t[(h - 1 - y) * w + x];
+            u8 *o = file + 54 + (y * w + x) * 4;
+            o[0] = (u8)(c >> 16); o[1] = (u8)(c >> 8); o[2] = (u8)c; o[3] = (u8)(c >> 24);
+        }
+    FILE *f = fopen(path, "wb");
+    if (f) { fwrite(file, 1, size, f); fclose(f); }
+    free(file);
+}
+
 static C3D_Tex *gpu_texture(const GxPoly *p, u32 gen) {
     if (gen != texc_gen) {
         for (int i = 0; i < TEXC; i++)
@@ -139,15 +253,37 @@ static C3D_Tex *gpu_texture(const GxPoly *p, u32 gen) {
         if (texc[at].pixels == p->texels) return &texc[at].tex;
         if (texc[at].pixels) continue;
         int w = p->tex_w, h = p->tex_h;
+        const u32 *src = p->texels;
+        u32 *repl = 0;
+        if (pack_n || dumped) {
+            u32 hash = tex_hash(src, w, h);
+            char path[64];
+            if (pack_has(hash)) {
+                snprintf(path, sizeof path, TEX_DIR "/%08lx.bmp", (unsigned long)hash);
+                int rw, rh;
+                repl = bmp_load(path, &rw, &rh);
+                if (repl) { src = repl; w = rw; h = rh; }
+            }
+            if (dumped && dumped_n < 65536) {
+                u32 k = 0;
+                while (k < dumped_n && dumped[k] != hash) k++;
+                if (k == dumped_n) {
+                    dumped[dumped_n++] = hash;
+                    snprintf(path, sizeof path, TEX_DIR "/dump/%08lx.bmp", (unsigned long)hash);
+                    bmp_save(path, p->texels, p->tex_w, p->tex_h);
+                }
+            }
+        }
         C3D_Tex *t = &texc[at].tex;
-        if (!C3D_TexInit(t, w, h, GPU_RGBA8)) return 0;
+        if (!C3D_TexInit(t, w, h, GPU_RGBA8)) { free(repl); return 0; }
         /* tuiles de 8x8 en ordre de Morton */
         u32 *dst = t->data;
         for (int y = 0; y < h; y++) {
             int ty = y; /* ligne 0 de l image en tete de memoire, ou la GPU met t = 0 : t = 1 - t_DS / h */
             for (int x = 0; x < w; x++)
-                dst[((ty >> 3) * (w >> 3) + (x >> 3)) * 64 + morton8(x & 7, ty & 7)] = __builtin_bswap32(p->texels[y * w + x]);
+                dst[((ty >> 3) * (w >> 3) + (x >> 3)) * 64 + morton8(x & 7, ty & 7)] = __builtin_bswap32(src[y * w + x]);
         }
+        free(repl);
         C3D_TexFlush(t);
         u32 rs = (p->tex >> 16) & 1, rt = (p->tex >> 17) & 1, fs = (p->tex >> 18) & 1, ft = (p->tex >> 19) & 1;
         C3D_TexSetWrap(t, rs ? (fs ? GPU_MIRRORED_REPEAT : GPU_REPEAT) : GPU_CLAMP_TO_EDGE,
@@ -495,6 +631,8 @@ void present_init(void) {
     prof_gfx = nds_arg("--profgfx", 0);
     use_cpu = nds_arg("--cpu", 0);
     sharp = nds_arg("--sharp", 0);
+    dumptex = nds_arg("--dumptex", 0);
+    if (!use_cpu && !use_cpu3d) pack_init();
     use_cpu3d = nds_arg("--cpu3d", 0);
     gfxInitDefault();
     if (use_cpu) {
