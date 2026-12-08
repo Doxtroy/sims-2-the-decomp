@@ -37,6 +37,16 @@ Sin `dspfirm.cdc` el juego funciona, pero sin sonido. En el log aparece "pas de 
 2. Copia las que quieras mejorar a `sdmc:/3ds/sims2/textures/` con el mismo nombre. Agrándalas a cualquier potencia de dos de hasta 1024 y retócalas. Se aceptan BMP de 24 bits, o de 32 bits si llevan transparencia (el 4.º byte es el alfa).
 3. Al arrancar, el log dice "textures de remplacement : N" y esas texturas se usan en lugar de las del juego.
 
+### Reescalado automático con IA
+
+`native/tools/upscale_textures.py` hace los pasos 2 y 3 solo, con [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (ejecutable ncnn-vulkan, usa la GPU del PC):
+
+```
+python native/tools/upscale_textures.py <SD>/3ds/sims2/textures/dump <SD>/3ds/sims2/textures --esrgan <ruta>/realesrgan-ncnn-vulkan.exe
+```
+
+Agranda x4 (hasta 1024): el color por la red, la transparencia aparte y sin halos. Las texturas ya hechas se saltan, así que se puede volver a lanzar tras jugar más con `--dumptex`. `--model realesrgan-x4plus-anime` es otro estilo. El paquete sale de tu ROM: se queda en tu SD.
+
 El nombre es una huella de la textura ya decodificada. Si el juego cambia la paleta de una textura, el resultado cuenta como otra textura distinta.
 
 ## Opciones de prueba
