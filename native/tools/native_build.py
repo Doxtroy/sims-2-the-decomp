@@ -518,6 +518,22 @@ def main():
     # 1. runtime : ce qu'il definit remplace le jeu
     rt_srcs = runtime_sources(a.platform)
     rt_flags = RUNTIME_FLAGS + ["-I", RUNTIME]
+    if a.platform == "3ds":
+        # shaders PICA200 (present_3ds.v.pica) : picasso, puis un tableau C que present_3ds.c inclut
+        gen = out / "gen"
+        gen.mkdir(parents=True, exist_ok=True)
+        for pica in sorted(RUNTIME.glob("*.pica")):
+            shbin = gen / (pica.stem.replace(".", "_") + ".shbin")
+            tool = os.path.join(_devkitpro(), "tools", "bin", "picasso")
+            p = run([tool if os.path.exists(tool) else "picasso", "-o", shbin, pica])
+            if p.returncode:
+                print(p.stdout[-2000:], p.stderr[-2000:])
+                sys.exit("picasso : erreur sur %s" % pica.name)
+            data = shbin.read_bytes()
+            name = shbin.stem
+            body = ",".join(str(b) for b in data)
+            (gen / (name + ".h")).write_text("static const unsigned char %s[] __attribute__((aligned(4))) = {%s};\n" % (name, body))
+        rt_flags = rt_flags + ["-I", gen]
     with ThreadPoolExecutor(a.j) as e:
         res = list(e.map(compile_one, [(s, obj_for(out, s), rt_flags) for s in rt_srcs]))
     fails = [r for r in res if not r[1]]
@@ -788,7 +804,7 @@ def main():
         if a.platform == "3ds":
             # crt0 de libctru (3dsx.specs) entre dans main (os_3ds.c) ; .3dsx fait ensuite par 3dsxtool
             lib = os.path.join(_devkitpro(), "libctru", "lib")
-            return run([*CC, "-specs=3dsx.specs", "-Wl,--gc-sections", "@" + str(rsp), "-L", lib, "-lctru", "-lm", "-o", exe])
+            return run([*CC, "-specs=3dsx.specs", "-Wl,--gc-sections", "@" + str(rsp), "-L", lib, "-lcitro3d", "-lctru", "-lm", "-o", exe])
         # clang + ld64 : libSystem, AudioToolbox pour le son ; dyld entre dans main (os_posix.c), ld64 signe ad hoc la sortie arm64
         return run([*CC, "@" + str(rsp), "-framework", "AudioToolbox", "-o", exe])
     p = link([])
