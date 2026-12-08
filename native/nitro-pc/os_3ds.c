@@ -271,7 +271,12 @@ int os_thread_start(OsThreadFn fn, void *arg, u32 stack_size) {
     ctru_s32 prio = 0x30;
     svcGetThreadPriority(&prio, CUR_THREAD_HANDLE);
     /* coeur 1 (systeme, 80 % accordes dans main) : rendu et son a cote du jeu ; sinon celui de l'application */
-    Thread t = threadCreate(thread_entry, s, stack_size ? stack_size : 0x10000, prio - 1, os_3ds_core1 ? 1 : -2, true);
+    /* New 3DS : le coeur 2 aussi, en alternance (le premier fil, celui des calculs de gfx.c, y va) */
+    static int started;
+    bool n3ds = false;
+    APT_CheckNew3DS(&n3ds);
+    int core = !os_3ds_core1 ? -2 : n3ds && started++ % 2 == 0 ? 2 : 1;
+    Thread t = threadCreate(thread_entry, s, stack_size ? stack_size : 0x10000, prio - 1, core, true);
     if (!t) t = threadCreate(thread_entry, s, stack_size ? stack_size : 0x10000, prio + 1, -2, true);
     if (!t) { free(s); return 0; }
     return 1;

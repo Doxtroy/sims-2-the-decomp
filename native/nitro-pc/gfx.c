@@ -166,10 +166,16 @@ typedef struct {
 #define K_OVER 2u  /* `couleur` melangee par-dessus la 3D */
 #define PIXEL(color, kind, alpha) ((u32)(color) | ((kind) << 16) | ((u32)(alpha) << 20))
 
-static u16 line_bg[4][256];
-static u16 line_obj[256];
-static u8 obj_prio[256], obj_semi[256], obj_win[256];
-static u8 win_mask[256];
+/* lignes en cours : une par fil quand les deux moteurs se dessinent en meme temps (3DS : coeurs 1 et 2) */
+#if defined(__3DS__)
+#define LINE_TLS __thread
+#else
+#define LINE_TLS
+#endif
+static LINE_TLS u16 line_bg[4][256];
+static LINE_TLS u16 line_obj[256];
+static LINE_TLS u8 obj_prio[256], obj_semi[256], obj_win[256];
+static LINE_TLS u8 win_mask[256];
 
 static inline u16 io16(const Eng *e, u32 r) { return *(const u16 *)(e->io + r); }
 static inline u16 pal16(const u8 *p, u32 i) { return *(const u16 *)(p + i * 2) & 0x7FFF; }
@@ -193,17 +199,23 @@ static void bg_text(const Eng *e, int n, int y, u32 cnt) {
         if (n < 2 && (cnt >> 13) & 1) slot = n + 2;
         ext = e->bgext[slot];
     }
+    u32 last_tx = ~0u;
+    u16 ent = 0;
+    u32 tile = 0, py = 0;
     for (int x = 0; x < 256; x++) {
         u32 xx = (x + hof) & (w - 1);
-        u32 map = sb;
-        u32 tx = xx >> 3, ty = yy >> 3;
-        if (tx >= 32) { map += KB(2); tx -= 32; }
-        if (ty >= 32) { map += (w == 512) ? KB(4) : KB(2); ty -= 32; }
-        u16 ent = bg16(e, map + (ty * 32 + tx) * 2);
-        u32 tile = ent & 0x3FF;
-        u32 px = xx & 7, py = yy & 7;
+        if ((xx >> 3) != last_tx) { /* entree de la carte : une fois par tuile de 8 pixels */
+            last_tx = xx >> 3;
+            u32 map = sb;
+            u32 tx = xx >> 3, ty = yy >> 3;
+            if (tx >= 32) { map += KB(2); tx -= 32; }
+            if (ty >= 32) { map += (w == 512) ? KB(4) : KB(2); ty -= 32; }
+            ent = bg16(e, map + (ty * 32 + tx) * 2);
+            tile = ent & 0x3FF;
+            py = (ent & 0x800) ? 7 - (yy & 7) : yy & 7;
+        }
+        u32 px = xx & 7;
         if (ent & 0x400) px = 7 - px;
-        if (ent & 0x800) py = 7 - py;
         u32 c;
         if (c256) {
             c = bg8(e, cb + tile * 64 + py * 8 + px);
@@ -461,23 +473,33 @@ static int render_engine(const Eng *base, u32 *screen) {
             render_objs(&e, y);
             compute_windows(&e, y);
             u32 *out = screen + y * 256;
+            /* fonds allumes, du plus proche au plus lointain (priorite, puis numero) : l'ordre ne change pas sur la ligne */
+            int order[4], n_order = 0;
+            for (u32 p = 0; p < 4; p++)
+                for (int n = 0; n < 4; n++)
+                    if (on[n] && prio[n] == p) order[n_order++] = n;
             for (int x = 0; x < 256; x++) {
-                /* les deux couches du dessus, pour le melange */
+                /* les deux couches du dessus, pour le melange ; un sprite passe devant les fonds de meme priorite */
                 u16 c1 = backdrop, c2 = backdrop;
                 int l1 = 5, l2 = 5;
                 u32 mask = win_mask[x];
                 int found = 0;
-                for (u32 p = 0; p < 4 && found < 2; p++) {
-                    if (line_obj[x] != NOPIX && obj_prio[x] == p && (mask & 16)) {
+                u32 op = line_obj[x] != NOPIX && (mask & 16) ? obj_prio[x] : 9;
+                for (int i = 0; i < n_order && found < 2; i++) {
+                    int n = order[i];
+                    if (op <= prio[n]) {
                         if (found == 0) { c1 = line_obj[x]; l1 = 4; } else { c2 = line_obj[x]; l2 = 4; }
                         found++;
+                        op = 9;
                         if (found == 2) break;
                     }
-                    for (int n = 0; n < 4 && found < 2; n++) {
-                        if (!on[n] || prio[n] != p || !(mask & (1u << n)) || line_bg[n][x] == NOPIX) continue;
-                        if (found == 0) { c1 = line_bg[n][x]; l1 = n; } else { c2 = line_bg[n][x]; l2 = n; }
-                        found++;
-                    }
+                    u16 c = line_bg[n][x];
+                    if (!(mask & (1u << n)) || c == NOPIX) continue;
+                    if (found == 0) { c1 = c; l1 = n; } else { c2 = c; l2 = n; }
+                    found++;
+                }
+                if (op < 4 && found < 2) {
+                    if (found == 0) { c1 = line_obj[x]; l1 = 4; } else { c2 = line_obj[x]; l2 = 4; }
                 }
                 if (c1 == PIX3D) {
                     /* la 3D devant : sa transparence laisse voir la couche suivante */
@@ -596,7 +618,7 @@ static void compose_band(void *arg, int band, int bands) {
         for (int x = 0; x < c->w; x++) {
             int cx = x - c->margin;
             u32 p;
-            if (cx >= 0 && cx < 256 * c->k) p = fine[cx * c->f / c->k];
+            if (cx >= 0 && cx < 256 * c->k) p = fine[c->f == c->k ? cx : cx * c->f / c->k]; /* sans division (lente sur ARM11) */
             else p = c->with3d ? PIXEL(0, K_3D, 0) : PIXEL(0, K_SOLID, 0);
             u32 kind = (p >> 16) & 3;
             u32 rgb = rgb15(p);
@@ -618,13 +640,21 @@ static void compose_band(void *arg, int band, int bands) {
     }
 }
 
-static void engine_output(const Eng *e, int index, int k, int w, int h, int margin, u32 *out, const u32 *color3d) {
-    int with3d = render_engine(e, raw[index]);
+/* Les deux moteurs a la fois, un par fil (LINE_TLS) ; sinon l'un apres l'autre dans la bande 0 */
+typedef struct { const Eng *e[2]; int with3d[2]; } EnginePair;
+
+static void engines_band(void *arg, int band, int bands) {
+    EnginePair *p = arg;
+    if (bands == 2) p->with3d[band] = render_engine(p->e[band], raw[band]);
+    else if (band == 0) for (int i = 0; i < 2; i++) p->with3d[i] = render_engine(p->e[i], raw[i]);
+}
+
+static void engine_output(const Eng *e, int index, int k, int w, int h, int margin, u32 *out, const u32 *color3d, int with3d) {
     /* affinage : deux fois tant que c'est utile ; refait seulement si l'ecran a change */
     int f = k >= 3 ? 4 : k >= 2 ? 2 : 1;
     const u32 *fine = f == 4 ? fine_a[index] : f == 2 ? fine_b[index] : raw[index];
-    int same = fine_seen[index] == f;
-    for (int i = 0; same && i < 256 * 192; i++) same = raw[index][i] == raw_seen[index][i];
+    int same = f == 1 || fine_seen[index] == f; /* f = 1 : rien a affiner, raw sert tel quel */
+    for (int i = 0; f > 1 && same && i < 256 * 192; i++) same = raw[index][i] == raw_seen[index][i];
     if (!same) {
         if (f >= 2) scale2x(raw[index], 256, 192, fine_b[index]);
         if (f == 4) scale2x(fine_b[index], 512, 384, fine_a[index]);
@@ -667,8 +697,10 @@ static void render_once(void) {
         Eng b = {0, 0, snap.io + 0x1000, snap.pal + 0x400, snap.pal + 0x600, snap.bg_b, snap.obj_b, KB(128) - 1, KB(128) - 1, ext_b, snap.has_objext_b ? snap.objext_b : 0};
         u32 pow = *(const u16 *)(snap.io + 0x304);
         u32 *sa = (pow >> 15) ? back_top : back_bottom, *sb = (pow >> 15) ? back_bottom : back_top;
-        engine_output(&a, 0, k, w, h, margin, sa, color3d);
-        engine_output(&b, 1, k, w, h, margin, sb, color3d);
+        EnginePair pair = {{&a, &b}, {0, 0}};
+        gfx_parallel(engines_band, &pair); /* 2 fils (3DS) : un moteur chacun ; sinon tout dans la bande 0 */
+        engine_output(&a, 0, k, w, h, margin, sa, color3d, pair.with3d[0]);
+        engine_output(&b, 1, k, w, h, margin, sb, color3d, pair.with3d[1]);
         present_flip(w, h, snap.frame);
         worker_busy = 0;
     }
