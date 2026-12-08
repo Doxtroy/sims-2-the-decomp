@@ -137,22 +137,25 @@ static int copy_diff(void *dst, const void *src, u32 n) {
     return diff;
 }
 
-/* VRAM des moteurs : seuls les blocs ou une banque est placee sont compares (le reste a ete mis a zero quand la banque
- * est partie, vram_cnt_changed) ; un bloc qui perd sa banque est mis a zero une fois dans la copie. */
+/* VRAM des moteurs : un bloc sans banque est nul (vram_cnt_changed l'a vide quand la banque est partie) ; il suffit alors
+ * de verifier qu'il l'est encore (une lecture au lieu de deux), le jeu peut y avoir ecrit. */
 static int copy_vram(u8 *dst, u32 addr, u32 n, u8 *zeroed) {
     int diff = 0;
     for (u32 o = 0; o < n; o += 4096) {
         u32 a = addr + o;
         int mapped = 0;
         for (int b = 0; b < 9 && !mapped; b++) mapped = bank_cpu[b] && a - bank_cpu[b] < bank_size[b];
-        if (mapped) {
-            zeroed[o / 4096] = 0;
-            diff |= copy_diff(dst + o, DS(a), 4096);
-        } else if (!zeroed[o / 4096]) {
-            nds_zero(dst + o, 4096);
-            zeroed[o / 4096] = 1;
-            diff = 1;
+        if (!mapped) {
+            const u32 *w = (const u32 *)DS(a);
+            u32 any = 0;
+            for (int i = 0; i < 1024 && !any; i += 8) any = w[i] | w[i + 1] | w[i + 2] | w[i + 3] | w[i + 4] | w[i + 5] | w[i + 6] | w[i + 7];
+            if (!any) {
+                if (!zeroed[o / 4096]) { nds_zero(dst + o, 4096); zeroed[o / 4096] = 1; diff = 1; }
+                continue;
+            }
         }
+        zeroed[o / 4096] = 0;
+        diff |= copy_diff(dst + o, DS(a), 4096);
     }
     return diff;
 }
