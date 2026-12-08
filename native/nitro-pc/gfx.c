@@ -120,31 +120,65 @@ static Snapshot snap;
 static volatile int worker_busy;
 static OsEvent worker_event;
 
+/* Copie qui dit si quelque chose a change : par blocs de 4 Ko, seuls les blocs differents sont recopies
+ * (lire deux fois coute moins qu'ecrire). Un moteur dont rien n'a change n'est pas redessine. */
+static int snap_dirty[2] = {1, 1};
+static int copy_diff(void *dst, const void *src, u32 n) {
+    u8 *d = dst;
+    const u8 *s = src;
+    int diff = 0;
+    for (u32 o = 0; o < n; o += 4096) {
+        u32 len = n - o < 4096 ? n - o : 4096;
+        const u32 *a = (const u32 *)(d + o), *b = (const u32 *)(s + o);
+        u32 i = 0, words = len / 4;
+        while (i < words && a[i] == b[i]) i++;
+        if (i < words) { nds_copy(d + o, s + o, len); diff = 1; }
+    }
+    return diff;
+}
+
 static void snapshot_take(void) {
     Snapshot *s = &snap;
-    nds_copy(s->io, DS(IO), 0x2000);
-    nds_copy(s->pal, DS(0x05000000u), 0x800);
-    nds_copy(s->oam, DS(0x07000000u), 0x800);
-    nds_copy(s->bg_a, DS(0x06000000u), KB(512));
-    nds_copy(s->bg_b, DS(0x06200000u), KB(128));
-    nds_copy(s->obj_a, DS(0x06400000u), KB(256));
-    nds_copy(s->obj_b, DS(0x06600000u), KB(128));
+    const u8 *io = DS(IO);
+    int da = 0, db = 0;
+    /* registres des moteurs (sans DISPSTAT ni VCOUNT, qui bougent sans rien changer a l'image) */
+    da |= copy_diff(s->io, io, 4);
+    da |= copy_diff(s->io + 8, io + 8, 0x70 - 8);
+    db |= copy_diff(s->io + 0x1000, io + 0x1000, 0x70);
+    nds_copy(s->io + 4, io + 4, 4);
+    nds_copy(s->io + 0x70, io + 0x70, 0x1000 - 0x70);
+    nds_copy(s->io + 0x1070, io + 0x1070, 0x1000 - 0x70);
+    const u8 *pal = DS(0x05000000u), *oam = DS(0x07000000u);
+    da |= copy_diff(s->pal, pal, 0x400);
+    db |= copy_diff(s->pal + 0x400, pal + 0x400, 0x400);
+    da |= copy_diff(s->oam, oam, 0x400);
+    db |= copy_diff(s->oam + 0x400, oam + 0x400, 0x400);
+    da |= copy_diff(s->bg_a, DS(0x06000000u), KB(512));
+    db |= copy_diff(s->bg_b, DS(0x06200000u), KB(128));
+    da |= copy_diff(s->obj_a, DS(0x06400000u), KB(256));
+    db |= copy_diff(s->obj_b, DS(0x06600000u), KB(128));
     for (int i = 0; i < 4; i++) {
+        if (s->has_bgext_a[i] != (bgext_a[i] != 0)) da = 1;
         s->has_bgext_a[i] = bgext_a[i] != 0;
-        if (bgext_a[i]) nds_copy(s->bgext_a[i], bgext_a[i], KB(8));
+        if (bgext_a[i]) da |= copy_diff(s->bgext_a[i], bgext_a[i], KB(8));
+        if (s->has_bgext_b[i] != (bgext_b[i] != 0)) db = 1;
         s->has_bgext_b[i] = bgext_b[i] != 0;
-        if (bgext_b[i]) nds_copy(s->bgext_b[i], bgext_b[i], KB(8));
+        if (bgext_b[i]) db |= copy_diff(s->bgext_b[i], bgext_b[i], KB(8));
     }
+    if (s->has_objext_a != (objext_a != 0)) da = 1;
     s->has_objext_a = objext_a != 0;
-    if (objext_a) nds_copy(s->objext_a, objext_a, KB(8));
+    if (objext_a) da |= copy_diff(s->objext_a, objext_a, KB(8));
+    if (s->has_objext_b != (objext_b != 0)) db = 1;
     s->has_objext_b = objext_b != 0;
-    if (objext_b) nds_copy(s->objext_b, objext_b, KB(8));
+    if (objext_b) db |= copy_diff(s->objext_b, objext_b, KB(8));
     /* affichage direct de la VRAM (mode LCDC) : seulement s'il sert */
     u32 mode = (REG32(IO) >> 16) & 3;
     if (mode == 2) {
         u32 b = (REG32(IO) >> 18) & 3;
-        nds_copy(s->lcdc[b], bank_cpu[b] == lcdc_addr[b] ? DS(lcdc_addr[b]) : bank_store[b], KB(128));
+        da |= copy_diff(s->lcdc[b], bank_cpu[b] == lcdc_addr[b] ? DS(lcdc_addr[b]) : bank_store[b], KB(128));
     }
+    snap_dirty[0] |= da;
+    snap_dirty[1] |= db;
     s->frame = nds_frame;
 }
 
@@ -672,8 +706,12 @@ typedef struct { const Eng *e[2]; int with3d[2]; } EnginePair;
 
 static void engines_band(void *arg, int band, int bands) {
     EnginePair *p = arg;
-    if (bands == 2) p->with3d[band] = render_engine(p->e[band], raw[band]);
-    else if (band == 0) for (int i = 0; i < 2; i++) p->with3d[i] = render_engine(p->e[i], raw[i]);
+    static int with3d[2];
+    for (int i = 0; i < 2; i++) {
+        if (bands == 2 ? i != band : band != 0) continue;
+        if (snap_dirty[i]) { with3d[i] = render_engine(p->e[i], raw[i]); snap_dirty[i] = 0; }
+        p->with3d[i] = with3d[i];
+    }
 }
 
 static void engine_output(const Eng *e, int index, int k, int w, int h, int margin, u32 *out, const u32 *color3d, int with3d, u32 *back, int is_bottom) {
