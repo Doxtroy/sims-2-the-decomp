@@ -45,7 +45,7 @@ Sin `dspfirm.cdc` el juego funciona, pero sin sonido. En el log aparece "pas de 
 python native/tools/upscale_textures.py <SD>/3ds/sims2/textures/dump <SD>/3ds/sims2/textures --esrgan <ruta>/realesrgan-ncnn-vulkan.exe
 ```
 
-Agranda x4 (hasta 1024): el color por la red, la transparencia aparte y sin halos. Las texturas ya hechas se saltan, así que se puede volver a lanzar tras jugar más con `--dumptex`. `--model realesrgan-x4plus-anime` es otro estilo. El paquete sale de tu ROM: se queda en tu SD.
+Agranda x4 (hasta 1024; `--scale 2` al doble, `--pth modelo.pth` cualquier modelo de openmodeldb.org; las texturas de menos de 64 px, `--min-size`, y las de `--skip` se dejan originales): el color por la red, la transparencia aparte y sin halos. Las texturas ya hechas se saltan, así que se puede volver a lanzar tras jugar más con `--dumptex`. `--model realesrgan-x4plus-anime` es otro estilo. El paquete sale de tu ROM: se queda en tu SD.
 
 El nombre es una huella de la textura ya decodificada. Si el juego cambia la paleta de una textura, el resultado cuenta como otra textura distinta.
 

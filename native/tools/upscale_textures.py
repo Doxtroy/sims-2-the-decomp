@@ -74,10 +74,21 @@ def main():
     ap.add_argument("--scale", type=int, default=4, choices=(1, 2, 4))
     ap.add_argument("--model", default="realesrgan-x4plus")
     ap.add_argument("--max", type=int, default=1024)
+    ap.add_argument("--min-size", type=int, default=64,
+                    help="les textures plus petites (largeur ou hauteur) restent d'origine : le modele y invente trop")
+    ap.add_argument("--skip", default="", help="empreintes a laisser d'origine, separees par des virgules")
     args = ap.parse_args()
     dump, out = Path(args.dump), Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    todo = [p for p in sorted(dump.glob("*.bmp")) if not (out / p.name).exists()]
+    skip = {h.strip().lower() for h in args.skip.split(",") if h.strip()}
+    todo = []
+    for p in sorted(dump.glob("*.bmp")):
+        if (out / p.name).exists() or p.stem.lower() in skip:
+            continue
+        w, h = struct.unpack_from("<ii", p.read_bytes()[:26], 18)
+        if min(w, abs(h)) < args.min_size:
+            continue
+        todo.append(p)
     if not todo:
         print("rien a faire")
         return
