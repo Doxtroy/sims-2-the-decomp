@@ -6,6 +6,7 @@
 int present_gpu3d(void) { return 0; }
 void present_back_layers(u32 **top, u32 **bottom) { *top = *bottom = 0; }
 void present_screen_info(int bottom, int layered, u32 bright_mode, u32 bright) {}
+int present_screen_keep(int bottom) { return 0; }
 
 static const char *dump_dir;
 static u32 every = 60, max_frames, dump_from;

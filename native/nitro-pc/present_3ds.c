@@ -65,7 +65,7 @@ static QuadVtx *quad; /* memoire lineaire : 2 quadrilateres (haut, bas) en bande
 
 /* couches de gfx.c pour l'ecran qui montre la 3D : frames = dessus (alpha), layers_back = dessous */
 static u32 layers_back[2][2][STRIDE * PRESENT_H];
-static struct { int layered; u32 bright_mode, bright; } screen_info[2][2];
+static struct { int layered, keep; u32 bright_mode, bright; } screen_info[2][2];
 
 #include "present_3ds_v.h"
 #include "present_3ds_3d_v.h"
@@ -86,8 +86,16 @@ void present_back_layers(u32 **top, u32 **bottom) {
 
 void present_screen_info(int bottom, int layered, u32 bright_mode, u32 bright) {
     screen_info[back_set][bottom].layered = layered;
+    screen_info[back_set][bottom].keep = 0;
     screen_info[back_set][bottom].bright_mode = bright_mode;
     screen_info[back_set][bottom].bright = bright;
+}
+
+/* les textures gardent l'image deja envoyee ; pas avec --dump, qui lit les images de gfx.c */
+int present_screen_keep(int bottom) {
+    if (dump_every) return 0;
+    screen_info[back_set][bottom].keep = 1;
+    return 1;
 }
 
 static void set_quad(QuadVtx *q, float x0, float y0, float x1, float y1) {
@@ -441,10 +449,11 @@ static void gpu_present(const u32 *top, const u32 *bottom) {
         }
         GSPGPU_FlushDataCache(vtx3, sizeof(Vtx3) * (n_vtx3 ? n_vtx3 : 1));
     }
-    gpu_upload(&tex_screen[0], top);
-    gpu_upload(&tex_screen[1], bottom);
-    if (screen_info[back_set][0].layered) gpu_upload(&tex_back[0], layers_back[back_set][0]);
-    if (screen_info[back_set][1].layered) gpu_upload(&tex_back[1], layers_back[back_set][1]);
+    for (int s = 0; s < 2; s++) {
+        if (screen_info[back_set][s].keep) continue;
+        gpu_upload(&tex_screen[s], s ? bottom : top);
+        if (screen_info[back_set][s].layered) gpu_upload(&tex_back[s], layers_back[back_set][s]);
+    }
     static int stereo_on = -1;
     int stereo = osGet3DSliderState() > 0.0f && screen_info[back_set][0].layered;
     if (stereo != stereo_on) { gfxSet3D(stereo); stereo_on = stereo; } /* sans relief, un seul oeil */

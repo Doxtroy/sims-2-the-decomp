@@ -702,19 +702,25 @@ static void compose_band(void *arg, int band, int bands) {
 }
 
 /* Les deux moteurs a la fois, un par fil (LINE_TLS) ; sinon l'un apres l'autre dans la bande 0 */
-typedef struct { const Eng *e[2]; int with3d[2]; } EnginePair;
+typedef struct { const Eng *e[2]; int with3d[2], fresh[2]; } EnginePair;
 
 static void engines_band(void *arg, int band, int bands) {
     EnginePair *p = arg;
     static int with3d[2];
     for (int i = 0; i < 2; i++) {
         if (bands == 2 ? i != band : band != 0) continue;
+        p->fresh[i] = snap_dirty[i];
         if (snap_dirty[i]) { with3d[i] = render_engine(p->e[i], raw[i]); snap_dirty[i] = 0; }
         p->with3d[i] = with3d[i];
     }
 }
 
-static void engine_output(const Eng *e, int index, int k, int w, int h, int margin, u32 *out, const u32 *color3d, int with3d, u32 *back, int is_bottom) {
+static inline int nds_memcmp_u32(const u32 *a, const u32 *b, int n) {
+    for (int i = 0; i < n; i++) if (a[i] != b[i]) return 1;
+    return 0;
+}
+
+static void engine_output(const Eng *e, int index, int k, int w, int h, int margin, u32 *out, const u32 *color3d, int with3d, u32 *back, int is_bottom, int fresh) {
     /* affinage : deux fois tant que c'est utile ; refait seulement si l'ecran a change */
     int f = k >= 3 ? 4 : k >= 2 ? 2 : 1;
     const u32 *fine = f == 4 ? fine_a[index] : f == 2 ? fine_b[index] : raw[index];
@@ -730,12 +736,22 @@ static void engine_output(const Eng *e, int index, int k, int w, int h, int marg
     u32 bright = mb & 31;
     if (bright > 16) bright = 16;
     Compose c = {fine, f, k, w, h, margin, with3d, color3d, out, mb >> 14, bright, back};
-    if (back && with3d && f == 1) {
+    /* GPU (back) : meme moteur au meme ecran, rien de redessine, meme luminosite (sauf en couches : la GPU la fait) */
+    static u32 last[2][4];
+    int layered = back && with3d && f == 1;
+    u32 now[4] = {(u32)is_bottom | (u32)with3d << 1 | (u32)f << 2 | (u32)k << 8, layered ? 0 : mb, (u32)w, 1};
+    int unchanged = back && !fresh && !nds_memcmp_u32(last[index], now, 4);
+    for (int i = 0; i < 4; i++) last[index][i] = now[i];
+    if (layered) {
         present_screen_info(is_bottom, 1, mb >> 14, bright);
+        if (unchanged && present_screen_keep(is_bottom)) return;
         gfx_parallel(layers_band, &c);
         return;
     }
-    if (back) present_screen_info(is_bottom, 0, 0, 0);
+    if (back) {
+        present_screen_info(is_bottom, 0, 0, 0);
+        if (unchanged && present_screen_keep(is_bottom)) return;
+    }
     gfx_parallel(compose_band, &c);
 }
 
@@ -771,12 +787,28 @@ static void render_once(void) {
         Eng b = {0, 0, snap.io + 0x1000, snap.pal + 0x400, snap.pal + 0x600, snap.bg_b, snap.obj_b, KB(128) - 1, KB(128) - 1, ext_b, snap.has_objext_b ? snap.objext_b : 0};
         u32 pow = *(const u16 *)(snap.io + 0x304);
         u32 *sa = (pow >> 15) ? back_top : back_bottom, *sb = (pow >> 15) ? back_bottom : back_top;
-        EnginePair pair = {{&a, &b}, {0, 0}};
+        EnginePair pair = {{&a, &b}, {0, 0}, {0, 0}};
+        static int prof = -1; static s64 pt[5]; static u32 pn, pd[2];
+        if (prof < 0) prof = nds_arg("--profgfx", 0);
+        s64 t0 = prof ? os_time_now() : 0;
+        pd[0] += snap_dirty[0]; pd[1] += snap_dirty[1];
         gfx_parallel(engines_band, &pair); /* 2 fils (3DS) : un moteur chacun ; sinon tout dans la bande 0 */
         u32 *la = (pow >> 15) ? layer_top : layer_bottom, *lb = (pow >> 15) ? layer_bottom : layer_top;
-        engine_output(&a, 0, k, w, h, margin, sa, color3d, pair.with3d[0], la, !(pow >> 15));
-        engine_output(&b, 1, k, w, h, margin, sb, color3d, pair.with3d[1], lb, (pow >> 15) != 0);
+        s64 t1 = prof ? os_time_now() : 0;
+        engine_output(&a, 0, k, w, h, margin, sa, color3d, pair.with3d[0], la, !(pow >> 15), pair.fresh[0]);
+        engine_output(&b, 1, k, w, h, margin, sb, color3d, pair.with3d[1], lb, (pow >> 15) != 0, pair.fresh[1]);
+        s64 t2 = prof ? os_time_now() : 0;
         present_flip(w, h, snap.frame);
+        if (prof) {
+            s64 t3 = os_time_now();
+            pt[0] += t1 - t0; pt[1] += t2 - t1; pt[2] += t3 - t2;
+            if (++pn == 100) {
+                s64 f = os_time_freq() / 10000;
+                nds_log("prof image %u : moteurs %d, sortie %d, present %d (1/10 ms), sales A %u B %u /100", snap.frame,
+                        (int)(pt[0] / pn / f), (int)(pt[1] / pn / f), (int)(pt[2] / pn / f), pd[0], pd[1]);
+                pn = pd[0] = pd[1] = 0; pt[0] = pt[1] = pt[2] = 0;
+            }
+        }
         worker_busy = 0;
     }
 }

@@ -202,6 +202,8 @@ void present_flip(int w, int h, u32 frame);
 int present_gpu3d(void);
 void present_back_layers(u32 **top, u32 **bottom);
 void present_screen_info(int bottom, int layered, u32 bright_mode, u32 bright);
+/* L'ecran n'a pas change depuis l'image precedente : 1 si la presentation garde ce qu'elle a deja (rien a composer) */
+int present_screen_keep(int bottom);
 
 /* arm7.c */
 void arm7_fifo_send(u32 word);
