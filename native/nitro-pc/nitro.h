@@ -39,6 +39,21 @@ extern uptr nds_mem;
 #define NDS_STACK_BASE 0x20000000u /* adresse DS des piles, apres tout ce que le DS adresse */
 #define NDS_MAIN_STACK (16u << 20)
 #endif
+/* Tailles des tampons du rendu : une machine a peu de memoire (NDS_COMPACT) se limite a la definition x2 et aux
+ * 2048 polygones du DS ; un PC garde de la marge (x6 en 16:9 : 2688 x 1152, listes de 8192). */
+#if NDS_COMPACT
+#define NDS_FRAME_W 512
+#define NDS_FRAME_H 384
+#define NDS_MAX_POLYS 2048
+#define NDS_TEX_ARENA_MB 8
+#define NDS_MAX_FINE 2
+#else
+#define NDS_FRAME_W 2688
+#define NDS_FRAME_H 1152
+#define NDS_MAX_POLYS 8192
+#define NDS_TEX_ARENA_MB 40
+#define NDS_MAX_FINE 4
+#endif
 /* slot GBA (ROM et SRAM) : hors de la memoire de l'hote en NDS_COMPACT */
 #define NDS_IS_GBA(a) (NDS_COMPACT && (u32)(a) - 0x08000000u < 0x02010000u)
 #define DS(a) ((u8 *)(nds_mem + (u32)(a)))
@@ -75,8 +90,9 @@ u32 nds_host2ds(const volatile void *p); /* verifie que p est dans la fenetre */
 
 /* core.c */
 extern u32 nds_cpsr;
-extern u8 *nds_rom;
+extern u8 *nds_rom;     /* toute la rom en memoire ; 0 en NDS_COMPACT : lue dans le fichier (nds_rom_read) */
 extern u32 nds_rom_size;
+void nds_rom_read(u32 pos, void *dst, u32 size);
 extern u32 nds_frame;
 void nds_log(const char *fmt, ...);
 void nds_fatal(const char *fmt, ...);

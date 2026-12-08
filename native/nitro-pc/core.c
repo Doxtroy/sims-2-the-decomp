@@ -462,8 +462,20 @@ static void reserve(u32 addr, u32 size) {
 }
 
 static void load_file(const char *path) {
+#if NDS_COMPACT
+    if (!os_rom_open(path, &nds_rom_size)) nds_fatal("rom introuvable : %s", path);
+#else
     nds_rom = os_file_load(path, &nds_rom_size);
     if (!nds_rom) nds_fatal("rom introuvable : %s", path);
+#endif
+}
+
+void nds_rom_read(u32 pos, void *dst, u32 size) {
+#if NDS_COMPACT
+    os_rom_read(pos, dst, size);
+#else
+    nds_copy(dst, nds_rom + pos, size);
+#endif
 }
 
 /* decompression BLZ de arm9 (identique au MIi_UncompressBackward du SDK, faite ici car le module charge avant _start) */
@@ -488,9 +500,11 @@ static void blz_uncompress(u32 end) {
 extern const u32 nds_build_info_offset;
 
 static void load_arm9(void) {
-    u8 *h = nds_rom;
+    static u32 header[0x200 / 4];
+    u8 *h = (u8 *)header;
+    nds_rom_read(0, h, sizeof header);
     u32 off = *(u32 *)(h + 0x20), ram = *(u32 *)(h + 0x28), size = *(u32 *)(h + 0x2C);
-    nds_copy(DS(ram), nds_rom + off, size);
+    nds_rom_read(off, DS(ram), size);
     nds_copy(DS(0x027FFE00u), h, 0x170); /* en-tete de carte, lu par le SDK pour la FAT */
     u32 *info = (u32 *)DS(ram + nds_build_info_offset);
     if (info[5]) {

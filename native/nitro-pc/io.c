@@ -41,8 +41,24 @@ void io_set_speed(u32 pct) {
     speed_pct = pct;
 }
 
+/* NDS_COMPACT : le temps du jeu ne depasse jamais le VBlank pas encore livre (clock_cap, pose par io_poll). Une image
+ * trop longue ralentit le jeu au lieu de lui faire voir le temps sauter : il garde le meme deroulement qu'a 60 images/s
+ * (comme --fixed-clock), le retard part dans clock_lag. */
+static u64 clock_cap = ~0ull, clock_lag;
+
+static u64 real_cycles(void);
 static u64 cycles64(void) {
     if (nds_fixed_clock) return fixed_now += 1000;
+    if (!NDS_COMPACT) return real_cycles();
+    u64 t = real_cycles() - clock_lag;
+    if (t > clock_cap) {
+        clock_lag += t - clock_cap;
+        t = clock_cap;
+    }
+    return t;
+}
+
+static u64 real_cycles(void) {
     s64 now = os_time_now();
     u32 pct = speed_pct;
     if (!speed_used) {
@@ -137,6 +153,11 @@ static void timers_poll(u64 now) {
     }
 }
 
+/* NDS_COMPACT (machine lente) : le VBlank attend que le jeu soit passe une fois par l'attente d'interruption (io_wait_irq).
+ * Sinon un jeu en retard ne s'arrete jamais d'attendre un VBlank deja la : ses fils de priorite basse (chargements) ne
+ * tournent plus et il reste fige. Il ralentit au lieu de se bloquer. */
+static int idle_since_vblank = 1;
+
 void io_poll(void) {
     enum { PERIOD = 560190 }; /* 355 x 263 x 6 cycles : une image */
     static u64 next_vblank = PERIOD * VISIBLE / LINES;
@@ -144,7 +165,8 @@ void io_poll(void) {
     OPEN();
     timers_poll(now);
     u32 stat = REG16(IO + 4);
-    if (now >= next_vblank) {
+    if (now >= next_vblank && (idle_since_vblank || !NDS_COMPACT || nds_fixed_clock)) {
+        idle_since_vblank = 0;
         gfx_render();
         if (nds_fixed_clock) snd_fixed_frame();
         dma_vblank();
@@ -155,6 +177,7 @@ void io_poll(void) {
         arm7_tick();
         next_vblank += PERIOD;
         if (next_vblank <= now) next_vblank = now + PERIOD; /* en retard : pas de rattrapage */
+        if (NDS_COMPACT) clock_cap = next_vblank;
     }
     /* ligne courante, d'apres le prochain VBlank */
     u64 to_vblank = next_vblank - now;
@@ -199,6 +222,7 @@ void io_wait_irq(void) {
             if (!(nds_cpsr & 0x80)) irq_deliver();
             return;
         }
+        idle_since_vblank = 1;
         if (!nds_fixed_clock) os_sleep(1);
     }
 }
@@ -399,7 +423,7 @@ static int card_rom_read(void) {
     u32 blocks = (REG32(IO + 0x1A4) >> 24) & 7;
     u32 size = blocks == 7 ? 4 : blocks ? 0x100u << blocks : 0;
     if (pos + size > nds_rom_size) nds_fatal("lecture de carte hors de la rom : %x + %x", pos, size);
-    nds_copy(DS(REG32(IO + 0xB4 + channel * 12)), nds_rom + pos, size);
+    nds_rom_read(pos, DS(REG32(IO + 0xB4 + channel * 12)), size);
     if (nds_cb.rom_read) nds_mods_rom_read(pos, size, DS(REG32(IO + 0xB4 + channel * 12)));
     REG32(IO + 0x1A4) &= 0x7F7FFFFFu;
     if (REG8(IO + 0x1A1) & 0x40) io_raise(1u << 19);

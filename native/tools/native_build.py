@@ -39,8 +39,10 @@ for bin_dir in (os.environ.get("NDSGS_COMPILER_BIN", ""), str(TOOLCHAIN_BIN), WI
         break
 # Couche systeme du runtime (nitro-pc/os.h) : les sources propres a chaque plateforme, les autres sont communes.
 # Cle : sys.platform de la machine qui compile, ou une cible croisee (CROSS ci-dessous).
-OS_SOURCES = {"win32": ["os_win32.c"], "darwin": ["os_posix.c", "audio_coreaudio.c"], "3ds": ["os_3ds.c"]}
+OS_SOURCES = {"win32": ["os_win32.c"], "darwin": ["os_posix.c", "audio_coreaudio.c"], "3ds": ["os_3ds.c", "present_3ds.c"]}
 PLATFORM_SOURCES = {name for names in OS_SOURCES.values() for name in names}
+# sources communes qu'une plateforme remplace par les siennes (3DS : present_3ds.c au lieu de present.c)
+REPLACED = {"3ds": {"present.c"}}
 
 
 def runtime_sources(platform=None):
@@ -48,7 +50,9 @@ def runtime_sources(platform=None):
     own = OS_SOURCES.get(platform)
     if not own:
         sys.exit("pas de couche systeme nitro-pc pour la plateforme %s" % platform)
-    return sorted(p for p in RUNTIME.glob("*.c") if p.name not in PLATFORM_SOURCES or p.name in own)
+    gone = REPLACED.get(platform, set())
+    return sorted(p for p in RUNTIME.glob("*.c")
+                  if (p.name not in PLATFORM_SOURCES or p.name in own) and p.name not in gone)
 
 
 def _devkitpro():
@@ -94,7 +98,8 @@ LIFT_FLAGS = ["-m32", "-std=gnu89", "-O1", "-w", "-fwrapv", "-fno-strict-aliasin
 SYM = re.compile(r"^(\S+) kind:(\w+)(?:\(([^)]*)\))? addr:0x([0-9a-f]+)")
 CC = ["gcc", "-m32"]  # tables.c, missing.c
 HOST_PREFIX = "ds_"  # fonctions du jeu hors Windows 32 bits, GAME_FN de nitro.h
-MISSING = re.compile(r"undefined reference to `([^']+)'")  # GNU ld
+MISSING = re.compile(r"undefined reference to [`']([^']+)'")  # GNU ld (les recents citent avec ' des deux cotes)
+NM = ["nm"]  # binutils de la cible (arm-none-eabi-nm pour une cible croisee)
 EXE = ".exe"
 UNDERSCORE = 1  # les symboles C commencent par _ (Windows 32 bits, Mach-O), pas en Windows 64 bits
 IDENTITY = WIN32  # Windows 32 bits : adresse DS = adresse de l'hote ; --arch x86_64 : fenetre, comme sur Mac
@@ -250,7 +255,7 @@ def compile_one(args):
 
 def nm_defined(objs, jobs):
     def one(o):
-        res = run(["nm", "--defined-only", "-g", o]).stdout
+        res = run([*NM, "--defined-only", "-g", o]).stdout
         return o, [(l.split()[1], l.split()[2]) for l in res.splitlines() if len(l.split()) == 3]
     with ThreadPoolExecutor(jobs) as e:
         return dict(e.map(one, objs))
@@ -405,11 +410,26 @@ def main():
     ap.add_argument("--arch", default=None, help="macOS : arm64 ou x86_64 (par defaut celle de ce Mac) ; Windows : x86 (defaut) ou x86_64")
     ap.add_argument("--no-hooks", action="store_true", help="sans le test d'accroche a l'entree des fonctions traduites (mesures)")
     ap.add_argument("--insn-hooks", default="", help="instructions accrochables (\"instruction_hooks\" des mods actifs) : 0x...,0x...")
+    ap.add_argument("--platform", default=None, choices=sorted(CROSS), help="cible croisee (3ds : devkitARM, sortie .3dsx)")
     a = ap.parse_args()
+    global IDENTITY, UNDERSCORE
+    if a.platform:
+        if a.with_c:
+            sys.exit("--with-c : Windows 32 bits seulement")
+        t = CROSS[a.platform]
+        CC[:] = t["cc"]() + t["arch"] + t["includes"]()
+        RUNTIME_FLAGS[:] = t["runtime"]
+        LIFT_FLAGS[:] = t["lift"]
+        GAME_FLAGS[:] = t["lift"]
+        NM[:] = [CC[0][:-3] + "nm"]  # arm-none-eabi-gcc -> arm-none-eabi-nm
+        IDENTITY = False
+        UNDERSCORE = 0
     if not WIN32 and a.with_c:
         # le C matche utilise de vrais pointeurs, 64 bits ici : structures et pointeurs en memoire DS casses (MACOS.md 3.5)
         sys.exit("--with-c : Windows 32 bits seulement")
-    if DARWIN:
+    if a.platform:
+        pass
+    elif DARWIN:
         arch = a.arch or platform.machine()
         if arch not in ("arm64", "x86_64"):
             sys.exit("--arch : arm64 ou x86_64, pas %s" % arch)
@@ -419,7 +439,6 @@ def main():
         sys.exit("pas de profil de compilation pour la plateforme %s" % sys.platform)
     elif a.arch == "x86_64":
         # Windows 64 bits : memes options, la memoire DS passe dans une fenetre (DS()) comme sur Mac
-        global IDENTITY, UNDERSCORE
         IDENTITY = False
         UNDERSCORE = 0
         if a.with_c:
@@ -436,10 +455,10 @@ def main():
         root = Path(a.project).resolve()
         version = a.version or next(p.name for p in (root / "config").iterdir() if (p / "arm9").exists())
         code = re.search(r"gamecode: (\w+)", (root / "extract" / version / "header.yaml").read_text()).group(1)
-    out = Path(a.out) if a.out else HERE.parent / "build" / (code + ("-c" if a.with_c else "") + ("-debug" if a.instrument else ""))
+    out = Path(a.out) if a.out else HERE.parent / "build" / (code + ("-" + a.platform if a.platform else "") + ("-c" if a.with_c else "") + ("-debug" if a.instrument else ""))
     if a.instrument:
         skip = "-finstrument-functions-exclude-function-list=LDRW,ROR,LSL,LSR,ASR,CLZ,SAT32"
-        if not WIN32:  # clang n'a pas cette liste : les petites fonctions du PRELUDE sont inlinees avant l'instrumentation
+        if DARWIN and not a.platform:  # clang n a pas cette liste : les petites fonctions du PRELUDE sont inlinees avant l'instrumentation
             skip = "-finstrument-functions-after-inlining"
         GAME_FLAGS.extend(["-finstrument-functions", skip])
         LIFT_FLAGS.extend(["-finstrument-functions", skip, "-DNDS_INSTRUMENT"])
@@ -497,7 +516,7 @@ def main():
         game.functions[at] = (name, size, thumb)
 
     # 1. runtime : ce qu'il definit remplace le jeu
-    rt_srcs = runtime_sources()
+    rt_srcs = runtime_sources(a.platform)
     rt_flags = RUNTIME_FLAGS + ["-I", RUNTIME]
     with ThreadPoolExecutor(a.j) as e:
         res = list(e.map(compile_one, [(s, obj_for(out, s), rt_flags) for s in rt_srcs]))
@@ -753,7 +772,7 @@ def main():
                 run(["dlltool", "-m", "i386:x86-64", "-d", plain, "-l", lib])
             libs.append(lib)
         k32, w32, ws2 = libs
-    exe = out / (code + EXE)
+    exe = out / (code + (".elf" if a.platform == "3ds" else EXE))
     objs = rt_objs + game_objs + lobjs + [gobj, aobj]
     rsp = out / "link.rsp"
     def link(extra):
@@ -766,6 +785,10 @@ def main():
             return run(["ld", "-m", "i386pe", "-e", "_nds_start", "--stack", "0x40000","--image-base", "0x10000000",
                         "--subsystem", "console", "--disable-dynamicbase", "--disable-reloc-section",
                         "@" + str(rsp), k32, w32, ws2, "-o", exe])
+        if a.platform == "3ds":
+            # crt0 de libctru (3dsx.specs) entre dans main (os_3ds.c) ; .3dsx fait ensuite par 3dsxtool
+            lib = os.path.join(_devkitpro(), "libctru", "lib")
+            return run([*CC, "-specs=3dsx.specs", "-Wl,--gc-sections", "@" + str(rsp), "-L", lib, "-lctru", "-lm", "-o", exe])
         # clang + ld64 : libSystem, AudioToolbox pour le son ; dyld entre dans main (os_posix.c), ld64 signe ad hoc la sortie arm64
         return run([*CC, "@" + str(rsp), "-framework", "AudioToolbox", "-o", exe])
     p = link([])
@@ -785,6 +808,14 @@ def main():
     if p.returncode:
         print(p.stderr[:6000])
         sys.exit("edition de liens : erreur")
+    if a.platform == "3ds":
+        tool = os.path.join(_devkitpro(), "tools", "bin", "3dsxtool")
+        out3 = exe.with_suffix(".3dsx")
+        p = run([tool if os.path.exists(tool) else "3dsxtool", exe, out3])
+        if p.returncode:
+            print(p.stdout[-2000:], p.stderr[-2000:])
+            sys.exit("3dsxtool : erreur")
+        exe = out3
     print("OK", exe, exe.stat().st_size // 1024, "Ko")
 
 

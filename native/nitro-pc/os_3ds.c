@@ -55,6 +55,7 @@ _Static_assert(NDS_MEM_BASE + 0x08000000u <= 0x10000000u, "piles DS hors de la z
 #ifndef OS_NO_MAIN
 void nds_start(void);
 static int g_argc;
+static int os_3ds_core1 = 1; /* --core0 : tous les fils sur le coeur de l application */
 static const char *g_argv[32];
 
 static void read_args(int argc, char **argv) {
@@ -77,9 +78,29 @@ static void read_args(int argc, char **argv) {
     }
 }
 
+/* --watchdog (args.txt) : toutes les 3 s, l'image en cours et les dernieres fonctions entrees (version --instrument) */
+static void watchdog(void *arg) {
+#ifdef NDS_INSTRUMENT
+    extern u32 nds_ring[4096], nds_ring_pos;
+#else
+    static u32 nds_ring[4096], nds_ring_pos; /* sans --instrument : seulement l'image en cours */
+#endif
+    for (;;) {
+        svcSleepThread(3000000000LL);
+        u32 p = nds_ring_pos;
+        nds_log("vigile : image %u, appels %u : %x %x %x %x %x %x", nds_frame, p, nds_ring[(p - 6) & 4095],
+                nds_ring[(p - 5) & 4095], nds_ring[(p - 4) & 4095], nds_ring[(p - 3) & 4095], nds_ring[(p - 2) & 4095],
+                nds_ring[(p - 1) & 4095]);
+    }
+}
+
 int main(int argc, char **argv) {
     osSetSpeedupEnable(true); /* New 3DS : 804 MHz et le cache L2 */
+    APT_SetAppCpuTimeLimit(80); /* le coeur 1 pour le rendu et le son (os_thread_start) */
     read_args(argc, argv);
+    for (int i = 1; i < g_argc; i++)
+        if (!strcmp(g_argv[i], "--watchdog")) threadCreate(watchdog, 0, 0x4000, 0x18, -2, true);
+        else if (!strcmp(g_argv[i], "--core0")) os_3ds_core1 = 0;
     nds_start();
     return 3;
 }
@@ -172,6 +193,28 @@ int os_file_save(const char *path, const void *data, u32 size) {
     return r;
 }
 
+/* rom : un seul fichier ouvert, lu sous verrou (fil du jeu, fil du son) */
+static FILE *rom_file;
+static LightLock rom_lock;
+
+int os_rom_open(const char *path, u32 *size) {
+    char buf[300];
+    rom_file = fopen(sd_path(path, buf, sizeof buf), "rb");
+    if (!rom_file) return 0;
+    setvbuf(rom_file, 0, _IOFBF, 64 * 1024);
+    LightLock_Init(&rom_lock);
+    fseek(rom_file, 0, SEEK_END);
+    *size = (u32)ftell(rom_file);
+    return 1;
+}
+
+void os_rom_read(u32 pos, void *dst, u32 size) {
+    LightLock_Lock(&rom_lock);
+    fseek(rom_file, (long)pos, SEEK_SET);
+    fread(dst, 1, size, rom_file);
+    LightLock_Unlock(&rom_lock);
+}
+
 /* ------------------------------------------------------------------ processus */
 void os_exit(u32 code) { exit((int)code); }
 
@@ -208,10 +251,13 @@ void *os_lib_open(const char *path) { return 0; } /* pas de mods natifs */
 void *os_lib_sym(void *lib, const char *name) { return 0; }
 
 /* ------------------------------------------------------------------ fils */
-/* Fils de libctru sur le coeur de l'application ; le son passe devant (os_thread_set_high_priority). */
+/* Fils de libctru : sur le coeur 1 quand il est accorde, sinon sur le coeur de l'application ; le son passe devant
+ * (os_thread_set_high_priority). */
 typedef struct { OsThreadFn fn; void *arg; } Start;
 
+static void fault_here(void);
 static void thread_entry(void *param) {
+    fault_here();
     Start s = *(Start *)param;
     free(param);
     s.fn(s.arg);
@@ -224,7 +270,9 @@ int os_thread_start(OsThreadFn fn, void *arg, u32 stack_size) {
     s->arg = arg;
     ctru_s32 prio = 0x30;
     svcGetThreadPriority(&prio, CUR_THREAD_HANDLE);
-    Thread t = threadCreate(thread_entry, s, stack_size ? stack_size : 0x10000, prio + 1, -2, true);
+    /* coeur 1 (systeme, 80 % accordes dans main) : rendu et son a cote du jeu ; sinon celui de l'application */
+    Thread t = threadCreate(thread_entry, s, stack_size ? stack_size : 0x10000, prio - 1, os_3ds_core1 ? 1 : -2, true);
+    if (!t) t = threadCreate(thread_entry, s, stack_size ? stack_size : 0x10000, prio + 1, -2, true);
     if (!t) { free(s); return 0; }
     return 1;
 }
@@ -287,7 +335,27 @@ void os_tcp_close(u32 s) {}
 /* ------------------------------------------------------------------ exceptions */
 /* Mode traduit seulement : une faute d'acces va au journal par le gestionnaire de libctru (ecran d'erreur de Luma). */
 static OsFaultFn fault_fn;
-void os_fault_install(OsFaultFn fn) { fault_fn = fn; }
+/* faute du processeur : registres et piles au journal, puis fin (pas de reprise en mode traduit) */
+static void on_cpu_fault(ERRF_ExceptionInfo *e, CpuRegisters *r) {
+    char msg[512];
+    int n = snprintf(msg, sizeof msg, "faute %d far=%08lx fsr=%08lx pc=%08lx lr=%08lx sp=%08lx r0=%08lx r1=%08lx r2=%08lx r3=%08lx r4=%08lx r5=%08lx\n",
+                     (int)e->type, (unsigned long)e->far, (unsigned long)e->fsr, (unsigned long)r->pc, (unsigned long)r->lr,
+                     (unsigned long)r->sp, (unsigned long)r->r[0], (unsigned long)r->r[1], (unsigned long)r->r[2],
+                     (unsigned long)r->r[3], (unsigned long)r->r[4], (unsigned long)r->r[5]);
+    os_stderr_write(msg, (u32)n);
+    const ctru_u32 *st = (const ctru_u32 *)r->sp;
+    for (int i = 0; i < 64; i++)
+        if (st[i] >= 0x00100000u && st[i] < 0x01000000u) { /* adresses de code de l'hote : la pile d'appels */
+            n = snprintf(msg, sizeof msg, "  pile %08lx\n", (unsigned long)st[i]);
+            os_stderr_write(msg, (u32)n);
+        }
+    svcExitProcess();
+}
+static void fault_here(void) { threadOnException(on_cpu_fault, RUN_HANDLER_ON_FAULTING_STACK, WRITE_DATA_TO_FAULTING_STACK); }
+void os_fault_install(OsFaultFn fn) {
+    fault_fn = fn;
+    fault_here();
+}
 uptr os_fault_reg(const OsFault *f, int reg) { return 0; }
 
 static void no_trap(void) {

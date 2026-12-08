@@ -38,8 +38,8 @@ void present_init(void) {
 }
 
 /* Images partagees avec le launcher : en-tete, puis deux jeux de deux ecrans, RGBA 8 bits. */
-#define MAX_W 2688
-#define MAX_H 1152
+#define MAX_W NDS_FRAME_W
+#define MAX_H NDS_FRAME_H
 #define SHM_HEADER 4096
 /* En-tete de la memoire partagee (native_game.rs) : le module y ecrit ses images, et ce qu'il demande au launcher.
  * protocol 2 : le launcher envoie alors le paquet de 64 octets (input_thread). flags : bit 0 = retenir le curseur,

@@ -13,7 +13,7 @@ static inline int interp_on(void) {
     return on;
 }
 
-#define MAX_POLYS 8192
+#define MAX_POLYS NDS_MAX_POLYS
 static Poly polys[5][MAX_POLYS]; /* 3 listes qui tournent, la precedente pour l'interpolation, et l'image intermediaire */
 static int poly_count[5];
 static int build = 0;
@@ -611,7 +611,7 @@ static inline u32 texel(u32 texparam, u32 palbase, s32 s, s32 t) {
 
 /* ------------------------------------------------------------------ textures decodees, gardees tant que la VRAM ne change pas */
 #define TEX_TABLE 4096
-#define TEX_ARENA (40u * 1024 * 1024 / 4)
+#define TEX_ARENA (NDS_TEX_ARENA_MB * 1024u * 1024 / 4)
 typedef struct { u32 key, pal; const u32 *pixels; } TexEntry;
 static TexEntry tex_table[TEX_TABLE];
 static u32 *tex_arena;
@@ -682,8 +682,8 @@ static inline s32 wrap_coord(s32 c, s32 size, int repeat, int flip) {
 }
 
 /* ------------------------------------------------------------------ rasterisation a la definition demandee */
-#define MAX_W 2688
-#define MAX_H 1152
+#define MAX_W NDS_FRAME_W
+#define MAX_H NDS_FRAME_H
 #define STRIPS 48
 static u32 *color_buf;
 static float *z_buf;

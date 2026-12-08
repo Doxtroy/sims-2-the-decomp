@@ -530,7 +530,7 @@ void gfx_parallel(BandFn fn, void *arg) {
 }
 
 /* ------------------------------------------------------------------ assemblage */
-#define MAX_F 4
+#define MAX_F NDS_MAX_FINE
 static u32 raw[2][256 * 192];
 static u32 fine_a[2][256 * MAX_F * 192 * MAX_F], fine_b[2][256 * 2 * 192 * 2], raw_seen[2][256 * 192];
 static int fine_seen[2];
@@ -566,7 +566,7 @@ static void scale2x(const u32 *in, int w, int h, u32 *out) {
     gfx_parallel(scale2x_band, &sc);
 }
 
-#define FRAME_STRIDE 2688 /* present.c : MAX_W */
+#define FRAME_STRIDE NDS_FRAME_W /* present.c : MAX_W */
 typedef struct {
     const u32 *fine; /* 2D affinee, F fois 256x192 */
     int f, k, w, h, margin, with3d;

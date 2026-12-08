@@ -35,6 +35,13 @@ OsFile os_file_create(const char *path);
 int os_file_write(OsFile f, const void *data, u32 size);
 void os_file_close(OsFile f);
 
+#if NDS_COMPACT
+/* Rom lue a la demande (une rom de 64 Mo ne tient pas en memoire) : ouvre le fichier et donne sa taille (0 : introuvable),
+ * puis lit `size` octets a `pos`. */
+int os_rom_open(const char *path, u32 *size);
+void os_rom_read(u32 pos, void *dst, u32 size);
+#endif
+
 /* ------------------------------------------------------------------ processus */
 void os_exit(u32 code);
 /* Journal : ecrit sur la sortie d'erreur. */
