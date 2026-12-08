@@ -473,40 +473,44 @@ static int render_engine(const Eng *base, u32 *screen) {
             render_objs(&e, y);
             compute_windows(&e, y);
             u32 *out = screen + y * 256;
-            /* fonds allumes, du plus proche au plus lointain (priorite, puis numero) : l'ordre ne change pas sur la ligne */
-            int order[4], n_order = 0;
-            for (u32 p = 0; p < 4; p++)
-                for (int n = 0; n < 4; n++)
-                    if (on[n] && prio[n] == p) order[n_order++] = n;
-            for (int x = 0; x < 256; x++) {
-                /* les deux couches du dessus, pour le melange ; un sprite passe devant les fonds de meme priorite */
-                u16 c1 = backdrop, c2 = backdrop;
-                int l1 = 5, l2 = 5;
-                u32 mask = win_mask[x];
-                int found = 0;
-                u32 op = line_obj[x] != NOPIX && (mask & 16) ? obj_prio[x] : 9;
-                for (int i = 0; i < n_order && found < 2; i++) {
-                    int n = order[i];
-                    if (op <= prio[n]) {
-                        if (found == 0) { c1 = line_obj[x]; l1 = 4; } else { c2 = line_obj[x]; l2 = 4; }
-                        found++;
-                        op = 9;
-                        if (found == 2) break;
+            /* Peintre : du plus lointain au plus proche (priorite 3 a 0 ; fonds 3 a 0, puis les sprites de cette priorite),
+             * en gardant les deux couches du dessus (c1, l1 devant ; c2, l2 dessous) pour le melange. */
+            static LINE_TLS u16 c1a[256], c2a[256];
+            static LINE_TLS u8 l1a[256], l2a[256];
+            for (int x = 0; x < 256; x++) { c1a[x] = c2a[x] = backdrop; l1a[x] = l2a[x] = 5; }
+            int windowed = (e.dispcnt >> 13) & 7;
+            for (int p = 3; p >= 0; p--) {
+                for (int n = 3; n >= 0; n--) {
+                    if (!on[n] || prio[n] != (u32)p) continue;
+                    const u16 *src = line_bg[n];
+                    u32 bit = 1u << n;
+                    for (int x = 0; x < 256; x++) {
+                        u16 c = src[x];
+                        if (c == NOPIX || (windowed && !(win_mask[x] & bit))) continue;
+                        c2a[x] = c1a[x]; l2a[x] = l1a[x];
+                        c1a[x] = c; l1a[x] = (u8)n;
                     }
-                    u16 c = line_bg[n][x];
-                    if (!(mask & (1u << n)) || c == NOPIX) continue;
-                    if (found == 0) { c1 = c; l1 = n; } else { c2 = c; l2 = n; }
-                    found++;
                 }
-                if (op < 4 && found < 2) {
-                    if (found == 0) { c1 = line_obj[x]; l1 = 4; } else { c2 = line_obj[x]; l2 = 4; }
+                for (int x = 0; x < 256; x++) {
+                    u16 c = line_obj[x];
+                    if (c == NOPIX || obj_prio[x] != (u32)p || (windowed && !(win_mask[x] & 16))) continue;
+                    c2a[x] = c1a[x]; l2a[x] = l1a[x];
+                    c1a[x] = c; l1a[x] = 4;
                 }
+            }
+            int plain = bm == 0 && !windowed; /* ni melange ni fenetre : seuls les sprites semi-transparents melangent */
+            for (int x = 0; x < 256; x++) {
+                u16 c1 = c1a[x], c2 = c2a[x];
                 if (c1 == PIX3D) {
                     /* la 3D devant : sa transparence laisse voir la couche suivante */
                     out[x] = PIXEL(c2 == PIX3D ? backdrop : c2, K_3D, 0);
                     continue;
                 }
+                int l1 = l1a[x];
                 int semi = l1 == 4 && obj_semi[x];
+                if (plain && !semi) { out[x] = PIXEL(c1, K_SOLID, 0); continue; }
+                int l2 = l2a[x];
+                u32 mask = win_mask[x];
                 int blends = (semi || ((mask & 32) && ((bldcnt >> l1) & 1) && bm == 1)) && ((bldcnt >> (8 + l2)) & 1);
                 if (c2 == PIX3D && blends) {
                     out[x] = PIXEL(c1, K_OVER, eva);

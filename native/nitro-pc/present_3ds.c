@@ -133,10 +133,10 @@ static C3D_Tex *gpu_texture(const GxPoly *p, u32 gen) {
         int w = p->tex_w, h = p->tex_h;
         C3D_Tex *t = &texc[at].tex;
         if (!C3D_TexInit(t, w, h, GPU_RGBA8)) return 0;
-        /* tuiles de 8x8 en ordre de Morton ; la GPU range les lignes de bas en haut (t = 0 en bas) */
+        /* tuiles de 8x8 en ordre de Morton */
         u32 *dst = t->data;
         for (int y = 0; y < h; y++) {
-            int ty = h - 1 - y;
+            int ty = y; /* ligne 0 de l image en tete de memoire, ou la GPU met t = 0 : t = 1 - t_DS / h */
             for (int x = 0; x < w; x++)
                 dst[((ty >> 3) * (w >> 3) + (x >> 3)) * 64 + morton8(x & 7, ty & 7)] = __builtin_bswap32(p->texels[y * w + x]);
         }
@@ -419,6 +419,26 @@ static void gpu_present(const u32 *top, const u32 *bottom) {
     scene_w_n = 0;
     if (any_layered) {
         gx_scene(&scene, collect_poly, 0);
+        if (dumpfb_every && flips % dumpfb_every == 0) {
+            /* --dumpfb : la meme liste dessinee aussi par la CPU (gx_render), cpu3d_XXXXXX.bmp, pour comparer avec la GPU */
+            const u32 *c = gx_render(256, 192, 1, 0);
+            static u8 file[54 + 256 * 3 * 192];
+            u8 *d = file;
+            nds_zero(d, 54);
+            d[0] = 'B'; d[1] = 'M';
+            *(u32 *)(d + 2) = sizeof file; *(u32 *)(d + 10) = 54; *(u32 *)(d + 14) = 40;
+            *(u32 *)(d + 18) = 256; *(u32 *)(d + 22) = 192;
+            *(u16 *)(d + 26) = 1; *(u16 *)(d + 28) = 24;
+            for (int y = 0; y < 192; y++)
+                for (int x = 0; x < 256; x++) {
+                    u32 v = c[(191 - y) * 256 + x];
+                    u8 *o = d + 54 + (y * 256 + x) * 3;
+                    o[0] = (u8)(v >> 16); o[1] = (u8)(v >> 8); o[2] = (u8)v;
+                }
+            char name[32] = "cpu3d_000000.bmp";
+            for (int i = 11, v = (int)flips; i >= 6; i--, v /= 10) name[i] = (char)('0' + v % 10);
+            os_file_save(name, file, sizeof file);
+        }
         GSPGPU_FlushDataCache(vtx3, sizeof(Vtx3) * (n_vtx3 ? n_vtx3 : 1));
     }
     gpu_upload(&tex_screen[0], top);
