@@ -152,6 +152,25 @@ void gx_fifo_word(u32 value);
 void gx_begin_frame(void);
 u32 gx_status(void);
 const u32 *gx_render(int w, int h, int k, int margin);
+/* La liste 3D pour un dessin par la GPU de la machine (3DS) au lieu de gx_render : sommets en coordonnees de decoupage
+ * du DS (x, y, z, w), couleur 0-31, texture en texels. Polygones opaques puis translucides, deja decoupes. */
+typedef struct { float x, y, z, w, r, g, b, s, t; } GxVertex;
+typedef struct {
+    GxVertex v[10];
+    int n;
+    u32 attr, tex, pal;  /* registres POLYGON_ATTR, TEXIMAGE_PARAM, PLTT_BASE */
+    int translucent;
+    const u32 *texels;   /* RGBA 8 bits (octets R, G, B, A), 0 sans texture ; meme pointeur = meme image tant que tex_gen ne bouge pas */
+    int tex_w, tex_h;
+} GxPoly;
+typedef struct {
+    u32 disp3d, clear, cdepth, aref, flags; /* DISP3DCNT, CLEAR_COLOR, CLEAR_DEPTH, ALPHA_TEST_REF, SWAP_BUFFERS */
+    u16 toon[32];
+    int vx1, vy1, vx2, vy2;                 /* fenetre (viewport) */
+    u32 tex_gen;                            /* change quand les images des textures sont refaites */
+    int n;
+} GxScene;
+int gx_scene(GxScene *sc, void (*fn)(const GxPoly *p, void *arg), void *arg);
 
 /* gfx.c */
 void gfx_render(void);
@@ -178,6 +197,11 @@ void present_mouse(int *x, int *y);
 void present_config(int *scale, int *ds_width);
 void present_back(u32 **top, u32 **bottom);
 void present_flip(int w, int h, u32 frame);
+/* 3D par la GPU de la machine : gfx.c ne dessine pas la 3D (gx_render) ; pour l'ecran qui la montre il donne deux images,
+ * le dessous (ce que la 3D laisse voir) et le dessus avec alpha (2D devant la 3D), sans la luminosite generale. */
+int present_gpu3d(void);
+void present_back_layers(u32 **top, u32 **bottom);
+void present_screen_info(int bottom, int layered, u32 bright_mode, u32 bright);
 
 /* arm7.c */
 void arm7_fifo_send(u32 word);

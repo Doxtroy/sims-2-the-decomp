@@ -595,7 +595,30 @@ typedef struct {
     const u32 *color3d;
     u32 *out;
     u32 bright_mode, bright;
+    u32 *back; /* present_gpu3d : 3D dessinee par la GPU ; out = 2D devant (alpha), back = ce que la 3D laisse voir */
 } Compose;
+
+static inline u32 rgb15(u32 c);
+
+/* Deux couches pour la GPU : la 3D se melange sur `back`, puis `out` par-dessus avec son alpha (luminosite a part) */
+static void layers_band(void *arg, int band, int bands) {
+    const Compose *c = arg;
+    int y0 = 192 * band / bands, y1 = 192 * (band + 1) / bands;
+    for (int y = y0; y < y1; y++) {
+        const u32 *src = c->fine + y * 256;
+        u32 *out = c->out + y * FRAME_STRIDE, *back = c->back + y * FRAME_STRIDE;
+        for (int x = 0; x < 256; x++) {
+            u32 p = src[x], kind = (p >> 16) & 3, rgb = rgb15(p);
+            if (kind == K_SOLID) { out[x] = rgb | 0xFF000000u; back[x] = 0xFF000000u; }
+            else if (kind == K_3D) { out[x] = rgb; back[x] = rgb | 0xFF000000u; }
+            else {
+                u32 a = ((p >> 20) & 31) * 16;
+                out[x] = rgb | (a > 255 ? 255u : a) << 24;
+                back[x] = 0xFF000000u;
+            }
+        }
+    }
+}
 
 static inline u32 rgb15(u32 c) { return to8[c & 31] | ((u32)to8[(c >> 5) & 31] << 8) | ((u32)to8[(c >> 10) & 31] << 16); }
 
@@ -649,7 +672,7 @@ static void engines_band(void *arg, int band, int bands) {
     else if (band == 0) for (int i = 0; i < 2; i++) p->with3d[i] = render_engine(p->e[i], raw[i]);
 }
 
-static void engine_output(const Eng *e, int index, int k, int w, int h, int margin, u32 *out, const u32 *color3d, int with3d) {
+static void engine_output(const Eng *e, int index, int k, int w, int h, int margin, u32 *out, const u32 *color3d, int with3d, u32 *back, int is_bottom) {
     /* affinage : deux fois tant que c'est utile ; refait seulement si l'ecran a change */
     int f = k >= 3 ? 4 : k >= 2 ? 2 : 1;
     const u32 *fine = f == 4 ? fine_a[index] : f == 2 ? fine_b[index] : raw[index];
@@ -664,7 +687,13 @@ static void engine_output(const Eng *e, int index, int k, int w, int h, int marg
     u32 mb = *(const u16 *)(e->io + 0x6C);
     u32 bright = mb & 31;
     if (bright > 16) bright = 16;
-    Compose c = {fine, f, k, w, h, margin, with3d, color3d, out, mb >> 14, bright};
+    Compose c = {fine, f, k, w, h, margin, with3d, color3d, out, mb >> 14, bright, back};
+    if (back && with3d && f == 1) {
+        present_screen_info(is_bottom, 1, mb >> 14, bright);
+        gfx_parallel(layers_band, &c);
+        return;
+    }
+    if (back) present_screen_info(is_bottom, 0, 0, 0);
     gfx_parallel(compose_band, &c);
 }
 
@@ -687,7 +716,10 @@ static void render_once(void) {
         int w = ds_width * k, h = 192 * k;
         int margin = (w - 256 * k) / 2;
         present_back(&back_top, &back_bottom);
-        const u32 *color3d = gx_render(w, h, k, margin);
+        int gpu3d = present_gpu3d();
+        const u32 *color3d = gpu3d ? 0 : gx_render(w, h, k, margin);
+        u32 *layer_top = 0, *layer_bottom = 0;
+        if (gpu3d) present_back_layers(&layer_top, &layer_bottom);
         static const u8 *ext_a[4], *ext_b[4];
         for (int i = 0; i < 4; i++) {
             ext_a[i] = snap.has_bgext_a[i] ? snap.bgext_a[i] : 0;
@@ -699,8 +731,9 @@ static void render_once(void) {
         u32 *sa = (pow >> 15) ? back_top : back_bottom, *sb = (pow >> 15) ? back_bottom : back_top;
         EnginePair pair = {{&a, &b}, {0, 0}};
         gfx_parallel(engines_band, &pair); /* 2 fils (3DS) : un moteur chacun ; sinon tout dans la bande 0 */
-        engine_output(&a, 0, k, w, h, margin, sa, color3d, pair.with3d[0]);
-        engine_output(&b, 1, k, w, h, margin, sb, color3d, pair.with3d[1]);
+        u32 *la = (pow >> 15) ? layer_top : layer_bottom, *lb = (pow >> 15) ? layer_bottom : layer_top;
+        engine_output(&a, 0, k, w, h, margin, sa, color3d, pair.with3d[0], la, !(pow >> 15));
+        engine_output(&b, 1, k, w, h, margin, sb, color3d, pair.with3d[1], lb, (pow >> 15) != 0);
         present_flip(w, h, snap.frame);
         worker_busy = 0;
     }

@@ -2,6 +2,11 @@
  * Definition : --scale k (pixels par pixel DS), --dswidth n (largeur en pixels DS, 256 = 4:3, 341 = 16:9). */
 #include "nitro.h"
 
+/* pas de 3D par la GPU ici : gfx.c compose tout */
+int present_gpu3d(void) { return 0; }
+void present_back_layers(u32 **top, u32 **bottom) { *top = *bottom = 0; }
+void present_screen_info(int bottom, int layered, u32 bright_mode, u32 bright) {}
+
 static const char *dump_dir;
 static u32 every = 60, max_frames, dump_from;
 static int pipe_mode;

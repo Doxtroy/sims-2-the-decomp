@@ -1063,6 +1063,57 @@ const u32 *gx_render(int w, int h, int k, int margin) {
     return color_buf;
 }
 
+/* Dans le fil de rendu, a la place de gx_render : meme echange des listes, puis chaque polygone a fn */
+static u32 tex_gen = 1;
+int gx_scene(GxScene *sc, void (*fn)(const GxPoly *p, void *arg), void *arg) {
+    if (!tex_arena) tex_arena = os_mem_alloc(0, TEX_ARENA * 4);
+    while (__sync_lock_test_and_set(&list_lock, 1)) os_yield();
+    int fresh = list_fresh;
+    if (fresh) {
+        int t = list_shown;
+        list_shown = list_ready;
+        list_ready = t;
+        list_fresh = 0;
+    }
+    __sync_lock_release(&list_lock);
+    cur_state = &list_state[list_shown];
+    u32 used = tex_used;
+    tex_cache_check();
+    if (tex_used < used) tex_gen++;
+    sc->disp3d = cur_state->disp3d;
+    sc->clear = cur_state->clear;
+    sc->cdepth = cur_state->cdepth;
+    sc->aref = cur_state->aref;
+    sc->flags = cur_state->flags;
+    nds_copy(sc->toon, cur_state->toon, sizeof sc->toon);
+    sc->vx1 = cur_state->vx1;
+    sc->vy1 = cur_state->vy1;
+    sc->vx2 = cur_state->vx2;
+    sc->vy2 = cur_state->vy2;
+    sc->tex_gen = tex_gen;
+    const Poly *list = polys[list_shown];
+    int n = poly_count[list_shown];
+    sc->n = n;
+    static GxPoly g;
+    for (int pass = 0; pass < 2; pass++)
+        for (int i = 0; i < n; i++) {
+            const Poly *p = &list[i];
+            if (p->translucent != pass || ((p->attr >> 4) & 3) == 3) continue; /* ombres : non gerees, comme gx_render */
+            g.n = p->n;
+            for (int k = 0; k < p->n; k++) nds_copy(&g.v[k], &p->v[k], sizeof g.v[k]);
+            g.attr = p->attr;
+            g.tex = p->tex;
+            g.pal = p->pal;
+            g.translucent = p->translucent;
+            u32 fmt = (p->tex >> 26) & 7;
+            g.texels = (cur_state->disp3d & 1) && fmt ? tex_decoded(p->tex, p->pal) : 0;
+            g.tex_w = 8 << ((p->tex >> 20) & 7);
+            g.tex_h = 8 << ((p->tex >> 23) & 7);
+            fn(&g, arg);
+        }
+    return fresh;
+}
+
 u32 nds_swaps;
 
 /* appele a chaque VBlank par le fil du jeu : si le jeu a demande l'echange, sa liste part au dessin */

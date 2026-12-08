@@ -45,21 +45,30 @@ static int lang_fr;
 static u32 max_frames, dump_every;
 /* --autokeys image:touches,... (args.txt) : touches DS (bits de KEYINPUT, Start = 8, A = 1) tenues 6 images, pour les essais */
 static u32 auto_at[16], auto_keys[16], auto_n;
+/* --autotouch image:x:y,... : toucher l'ecran du bas (coordonnees DS) pendant 6 images */
+static u32 touch_at[32], touch_px[32], touch_py[32], touch_n;
 
 /* Presentation par la GPU (citro3d), sauf --cpu : chaque ecran DS devient une texture 256x256, dessinee en 320x240
- * (4:3, filtrage bilineaire ; --sharp : au plus proche) au centre de l'ecran du haut et sur tout l'ecran du bas. */
-static int use_cpu, sharp;
-static C3D_RenderTarget *target_top, *target_bottom;
-static C3D_Tex tex_screen[2];
+ * (4:3, filtrage bilineaire ; --sharp : au plus proche) au centre de l'ecran du haut et sur tout l'ecran du bas.
+ * La 3D du DS est dessinee par la GPU (sauf --cpu3d) a cette definition, entre deux couches 2D que gfx.c prepare
+ * (present_back_layers), et en relief avec le curseur 3D : chaque oeil voit la scene decalee selon la profondeur. */
+static int use_cpu, sharp, use_cpu3d;
+static C3D_RenderTarget *target_top, *target_right, *target_bottom;
+static C3D_Tex tex_screen[2], tex_back[2];
 static u32 *upload; /* memoire lineaire : image 256x256 en RGBA8 de la GPU, avant le passage en tuiles */
-static DVLB_s *shader_dvlb;
-static shaderProgram_s shader;
-static int u_projection;
+static DVLB_s *shader_dvlb, *shader3d_dvlb;
+static shaderProgram_s shader, shader3d;
+static int u_projection, u_mvp, u_stereo;
 static C3D_Mtx proj_top, proj_bottom;
 typedef struct { float x, y, z, u, v; } QuadVtx;
 static QuadVtx *quad; /* memoire lineaire : 2 quadrilateres (haut, bas) en bandes de 4 sommets */
 
+/* couches de gfx.c pour l'ecran qui montre la 3D : frames = dessus (alpha), layers_back = dessous */
+static u32 layers_back[2][2][STRIDE * PRESENT_H];
+static struct { int layered; u32 bright_mode, bright; } screen_info[2][2];
+
 #include "present_3ds_v.h"
+#include "present_3ds_3d_v.h"
 
 #define DISPLAY_FLAGS (GX_TRANSFER_FLIP_VERT(0) | GX_TRANSFER_OUT_TILED(0) | GX_TRANSFER_RAW_COPY(0) | \
                        GX_TRANSFER_IN_FORMAT(GX_TRANSFER_FMT_RGBA8) | GX_TRANSFER_OUT_FORMAT(GX_TRANSFER_FMT_RGB8) | \
@@ -68,8 +77,21 @@ static QuadVtx *quad; /* memoire lineaire : 2 quadrilateres (haut, bas) en bande
                        GX_TRANSFER_IN_FORMAT(GX_TRANSFER_FMT_RGBA8) | GX_TRANSFER_OUT_FORMAT(GX_TRANSFER_FMT_RGBA8) | \
                        GX_TRANSFER_SCALING(GX_TRANSFER_SCALE_NO))
 
+int present_gpu3d(void) { return !use_cpu && !use_cpu3d; }
+
+void present_back_layers(u32 **top, u32 **bottom) {
+    *top = layers_back[back_set][0];
+    *bottom = layers_back[back_set][1];
+}
+
+void present_screen_info(int bottom, int layered, u32 bright_mode, u32 bright) {
+    screen_info[back_set][bottom].layered = layered;
+    screen_info[back_set][bottom].bright_mode = bright_mode;
+    screen_info[back_set][bottom].bright = bright;
+}
+
 static void set_quad(QuadVtx *q, float x0, float y0, float x1, float y1) {
-    /* FLIP_VERT : la ligne 0 de l'image est en haut de la texture (t = 1), la ligne 191 a t = 64/256 */
+    /* FLIP_VERT : la ligne 0 de l'image se retrouve a t = 0 */
     const float t_top = 0.0f, t_bottom = (float)PRESENT_H / 256.0f, s_right = (float)PRESENT_W / 256.0f;
     q[0] = (QuadVtx){x0, y0, 0.5f, 0.0f, t_top};
     q[1] = (QuadVtx){x0, y1, 0.5f, 0.0f, t_bottom};
@@ -77,23 +99,215 @@ static void set_quad(QuadVtx *q, float x0, float y0, float x1, float y1) {
     q[3] = (QuadVtx){x1, y1, 0.5f, s_right, t_bottom};
 }
 
+/* ------------------------------------------------------------------ 3D du DS par la GPU */
+typedef struct { float x, y, z, w, r, g, b, a, s, t; } Vtx3;
+#define MAX_VTX3 (NDS_MAX_POLYS * 8 * 3)
+static Vtx3 *vtx3; /* memoire lineaire */
+static int n_vtx3;
+/* une suite de triangles qui se dessinent avec les memes reglages */
+typedef struct { int start, count; C3D_Tex *tex; u8 mode, blend, depth_write, alpha_tex; } Batch;
+static Batch batches[NDS_MAX_POLYS];
+static int n_batches;
+static float scene_w_sum;
+static int scene_w_n;
+
+/* textures du DS en textures de la GPU, retrouvees par l'adresse de leur image (gx_scene) */
+#define TEXC 1024
+static struct { const u32 *pixels; C3D_Tex tex; } texc[TEXC];
+static u32 texc_gen;
+
+static inline u32 morton8(u32 x, u32 y) {
+    return (x & 1) | ((y & 1) << 1) | ((x & 2) << 1) | ((y & 2) << 2) | ((x & 4) << 2) | ((y & 4) << 3);
+}
+
+static C3D_Tex *gpu_texture(const GxPoly *p, u32 gen) {
+    if (gen != texc_gen) {
+        for (int i = 0; i < TEXC; i++)
+            if (texc[i].pixels) { C3D_TexDelete(&texc[i].tex); texc[i].pixels = 0; }
+        texc_gen = gen;
+    }
+    u32 at = ((u32)(uptr)p->texels >> 4) * 2654435761u >> 22;
+    for (int probe = 0; probe < TEXC; probe++, at = (at + 1) & (TEXC - 1)) {
+        if (texc[at].pixels == p->texels) return &texc[at].tex;
+        if (texc[at].pixels) continue;
+        int w = p->tex_w, h = p->tex_h;
+        C3D_Tex *t = &texc[at].tex;
+        if (!C3D_TexInit(t, w, h, GPU_RGBA8)) return 0;
+        /* tuiles de 8x8 en ordre de Morton ; la GPU range les lignes de bas en haut (t = 0 en bas) */
+        u32 *dst = t->data;
+        for (int y = 0; y < h; y++) {
+            int ty = h - 1 - y;
+            for (int x = 0; x < w; x++)
+                dst[((ty >> 3) * (w >> 3) + (x >> 3)) * 64 + morton8(x & 7, ty & 7)] = __builtin_bswap32(p->texels[y * w + x]);
+        }
+        C3D_TexFlush(t);
+        u32 rs = (p->tex >> 16) & 1, rt = (p->tex >> 17) & 1, fs = (p->tex >> 18) & 1, ft = (p->tex >> 19) & 1;
+        C3D_TexSetWrap(t, rs ? (fs ? GPU_MIRRORED_REPEAT : GPU_REPEAT) : GPU_CLAMP_TO_EDGE,
+                       rt ? (ft ? GPU_MIRRORED_REPEAT : GPU_REPEAT) : GPU_CLAMP_TO_EDGE);
+        C3D_TexSetFilter(t, sharp ? GPU_NEAREST : GPU_LINEAR, GPU_NEAREST);
+        texc[at].pixels = p->texels;
+        return t;
+    }
+    return 0;
+}
+
+static GxScene scene;
+
+static void collect_poly(const GxPoly *p, void *arg) {
+    if (n_vtx3 + (p->n - 2) * 3 > MAX_VTX3) return;
+    u32 raw_alpha = (p->attr >> 16) & 31;
+    if (raw_alpha == 0) return; /* fil de fer : pas encore */
+    C3D_Tex *tex = p->texels ? gpu_texture(p, scene.tex_gen) : 0;
+    u32 mode = (p->attr >> 4) & 3;
+    u8 m = !tex ? 0 : mode == 1 ? 2 : 1; /* 0 couleur seule, 1 texture x couleur, 2 decalcomanie */
+    u8 blend = p->translucent;
+    u8 depth_write = !p->translucent || ((p->attr >> 11) & 1);
+    u32 fmt = (p->tex >> 26) & 7;
+    u8 alpha_tex = fmt == 1 || fmt == 6;
+    Batch *b = n_batches ? &batches[n_batches - 1] : 0;
+    if (!b || b->tex != tex || b->mode != m || b->blend != blend || b->depth_write != depth_write || b->alpha_tex != alpha_tex) {
+        if (n_batches >= NDS_MAX_POLYS) return;
+        b = &batches[n_batches++];
+        b->start = n_vtx3;
+        b->count = 0;
+        b->tex = tex;
+        b->mode = m;
+        b->blend = blend;
+        b->depth_write = depth_write;
+        b->alpha_tex = alpha_tex;
+    }
+    float a = raw_alpha / 31.0f;
+    float iw = 1.0f / p->tex_w, ih = 1.0f / p->tex_h;
+    for (int i = 1; i + 1 < p->n; i++) {
+        const GxVertex *tri[3] = {&p->v[0], &p->v[i], &p->v[i + 1]};
+        for (int k = 0; k < 3; k++) {
+            const GxVertex *v = tri[k];
+            Vtx3 *o = &vtx3[n_vtx3++];
+            o->x = v->x; o->y = v->y; o->z = v->z; o->w = v->w;
+            o->r = v->r / 31.0f; o->g = v->g / 31.0f; o->b = v->b / 31.0f; o->a = a;
+            o->s = v->s * iw; o->t = 1.0f - v->t * ih;
+        }
+    }
+    b->count += (p->n - 2) * 3;
+    for (int i = 0; i < p->n; i++) {
+        float w = p->v[i].w < 0 ? -p->v[i].w : p->v[i].w;
+        scene_w_sum += w;
+        scene_w_n++;
+    }
+}
+
+/* fenetre 3D du DS -> pixels de l'ecran (ox, 0, a l'echelle sc) -> decoupage de la 3DS ; profondeur DS [-1, 1] -> [0, 1] */
+static void scene_matrix(C3D_Mtx *out, const C3D_Mtx *proj, float ox, float sc) {
+    float vw = (float)(scene.vx2 - scene.vx1 + 1), vh = (float)(scene.vy2 - scene.vy1 + 1);
+    C3D_Mtx s;
+    Mtx_Zeros(&s);
+    s.r[0].x = vw * sc * 0.5f;
+    s.r[0].w = ox + (scene.vx1 + vw * 0.5f) * sc;
+    s.r[1].y = -vh * sc * 0.5f;
+    s.r[1].w = ((192 - scene.vy1) - vh * 0.5f) * sc;
+    s.r[2].z = 0.5f;
+    s.r[2].w = 0.5f;
+    s.r[3].w = 1.0f;
+    Mtx_Multiply(out, proj, &s);
+}
+
+static void env_texture(void) {
+    C3D_TexEnv *env = C3D_GetTexEnv(0);
+    C3D_TexEnvInit(env);
+    C3D_TexEnvSrc(env, C3D_Both, GPU_TEXTURE0, 0, 0);
+    C3D_TexEnvFunc(env, C3D_Both, GPU_REPLACE);
+}
+
+static void env_constant(u32 abgr) {
+    C3D_TexEnv *env = C3D_GetTexEnv(0);
+    C3D_TexEnvInit(env);
+    C3D_TexEnvSrc(env, C3D_Both, GPU_CONSTANT, 0, 0);
+    C3D_TexEnvFunc(env, C3D_Both, GPU_REPLACE);
+    C3D_TexEnvColor(env, abgr);
+}
+
+static void bind2d(const C3D_Mtx *proj) {
+    C3D_BindProgram(&shader);
+    C3D_AttrInfo *attr = C3D_GetAttrInfo();
+    AttrInfo_Init(attr);
+    AttrInfo_AddLoader(attr, 0, GPU_FLOAT, 3);
+    AttrInfo_AddLoader(attr, 1, GPU_FLOAT, 2);
+    C3D_BufInfo *buf = C3D_GetBufInfo();
+    BufInfo_Init(buf);
+    BufInfo_Add(buf, quad, sizeof(QuadVtx), 2, 0x10);
+    C3D_FVUnifMtx4x4(GPU_VERTEX_SHADER, u_projection, proj);
+    C3D_DepthTest(false, GPU_ALWAYS, GPU_WRITE_COLOR);
+    C3D_AlphaTest(false, GPU_ALWAYS, 0);
+}
+
+/* la scene du DS sur l'ecran courant ; eye : -1 gauche, 0 sans relief, 1 droite */
+static void draw_scene(const C3D_Mtx *proj, float ox, float sc, float eye) {
+    if (!n_batches) return;
+    C3D_Mtx mvp;
+    scene_matrix(&mvp, proj, ox, sc);
+    C3D_BindProgram(&shader3d);
+    C3D_AttrInfo *attr = C3D_GetAttrInfo();
+    AttrInfo_Init(attr);
+    AttrInfo_AddLoader(attr, 0, GPU_FLOAT, 4);
+    AttrInfo_AddLoader(attr, 1, GPU_FLOAT, 4);
+    AttrInfo_AddLoader(attr, 2, GPU_FLOAT, 2);
+    C3D_BufInfo *buf = C3D_GetBufInfo();
+    BufInfo_Init(buf);
+    BufInfo_Add(buf, vtx3, sizeof(Vtx3), 3, 0x210);
+    C3D_FVUnifMtx4x4(GPU_VERTEX_SHADER, u_mvp, &mvp);
+    /* relief : decalage nul a la profondeur moyenne de la scene, devant elle vers l'interieur, au fond vers l'exterieur */
+    float conv = scene_w_n ? scene_w_sum / scene_w_n : 1.0f;
+    float e = eye * osGet3DSliderState() * 0.04f;
+    C3D_FVUnifSet(GPU_VERTEX_SHADER, u_stereo, e, -e * conv, 0.0f, 0.0f);
+    u32 aref = (scene.disp3d & 4) ? scene.aref * 255 / 31 : 0;
+    for (int i = 0; i < n_batches; i++) {
+        const Batch *b = &batches[i];
+        C3D_TexEnv *env = C3D_GetTexEnv(0);
+        C3D_TexEnvInit(env);
+        if (b->mode == 0) {
+            C3D_TexEnvSrc(env, C3D_Both, GPU_PRIMARY_COLOR, 0, 0);
+            C3D_TexEnvFunc(env, C3D_Both, GPU_REPLACE);
+        } else if (b->mode == 1) {
+            C3D_TexEnvSrc(env, C3D_Both, GPU_TEXTURE0, GPU_PRIMARY_COLOR, 0);
+            C3D_TexEnvFunc(env, C3D_Both, GPU_MODULATE);
+        } else {
+            /* decalcomanie : couleur = texture sur la couleur du sommet selon l'alpha de la texture */
+            C3D_TexEnvSrc(env, C3D_RGB, GPU_TEXTURE0, GPU_PRIMARY_COLOR, GPU_TEXTURE0);
+            C3D_TexEnvOpRgb(env, GPU_TEVOP_RGB_SRC_COLOR, GPU_TEVOP_RGB_SRC_COLOR, GPU_TEVOP_RGB_SRC_ALPHA);
+            C3D_TexEnvFunc(env, C3D_RGB, GPU_INTERPOLATE);
+            C3D_TexEnvSrc(env, C3D_Alpha, GPU_PRIMARY_COLOR, 0, 0);
+            C3D_TexEnvFunc(env, C3D_Alpha, GPU_REPLACE);
+        }
+        if (b->tex) C3D_TexBind(0, b->tex);
+        /* texels a trous (formats sans alpha) : nets, comme gx_render (moins de la moitie : transparent) */
+        u32 ref = b->tex && !b->alpha_tex ? 127 : aref;
+        C3D_AlphaTest(true, GPU_GREATER, ref);
+        if (b->blend) C3D_AlphaBlend(GPU_BLEND_ADD, GPU_BLEND_ADD, GPU_SRC_ALPHA, GPU_ONE_MINUS_SRC_ALPHA, GPU_SRC_ALPHA, GPU_ONE_MINUS_SRC_ALPHA);
+        else C3D_AlphaBlend(GPU_BLEND_ADD, GPU_BLEND_ADD, GPU_ONE, GPU_ZERO, GPU_ONE, GPU_ZERO);
+        C3D_DepthTest(true, GPU_GREATER, b->depth_write ? GPU_WRITE_ALL : GPU_WRITE_COLOR);
+        C3D_DrawArrays(GPU_TRIANGLES, b->start, b->count);
+    }
+    C3D_AlphaBlend(GPU_BLEND_ADD, GPU_BLEND_ADD, GPU_SRC_ALPHA, GPU_ONE_MINUS_SRC_ALPHA, GPU_SRC_ALPHA, GPU_ONE_MINUS_SRC_ALPHA);
+}
+
 static void gpu_init(void) {
-    C3D_Init(C3D_DEFAULT_CMDBUF_SIZE);
+    C3D_Init(C3D_DEFAULT_CMDBUF_SIZE * 4);
     target_top = C3D_RenderTargetCreate(SCREEN_H, TOP_W, GPU_RB_RGBA8, GPU_RB_DEPTH24_STENCIL8);
+    target_right = C3D_RenderTargetCreate(SCREEN_H, TOP_W, GPU_RB_RGBA8, GPU_RB_DEPTH24_STENCIL8);
     target_bottom = C3D_RenderTargetCreate(SCREEN_H, BOTTOM_W, GPU_RB_RGBA8, GPU_RB_DEPTH24_STENCIL8);
     C3D_RenderTargetSetOutput(target_top, GFX_TOP, GFX_LEFT, DISPLAY_FLAGS);
+    C3D_RenderTargetSetOutput(target_right, GFX_TOP, GFX_RIGHT, DISPLAY_FLAGS);
     C3D_RenderTargetSetOutput(target_bottom, GFX_BOTTOM, GFX_LEFT, DISPLAY_FLAGS);
 
     shader_dvlb = DVLB_ParseFile((ctru_u32 *)present_3ds_v, sizeof present_3ds_v);
     shaderProgramInit(&shader);
     shaderProgramSetVsh(&shader, &shader_dvlb->DVLE[0]);
-    C3D_BindProgram(&shader);
     u_projection = shaderInstanceGetUniformLocation(shader.vertexShader, "projection");
-
-    C3D_AttrInfo *attr = C3D_GetAttrInfo();
-    AttrInfo_Init(attr);
-    AttrInfo_AddLoader(attr, 0, GPU_FLOAT, 3); /* position */
-    AttrInfo_AddLoader(attr, 1, GPU_FLOAT, 2); /* texture */
+    shader3d_dvlb = DVLB_ParseFile((ctru_u32 *)present_3ds_3d_v, sizeof present_3ds_3d_v);
+    shaderProgramInit(&shader3d);
+    shaderProgramSetVsh(&shader3d, &shader3d_dvlb->DVLE[0]);
+    u_mvp = shaderInstanceGetUniformLocation(shader3d.vertexShader, "mvp");
+    u_stereo = shaderInstanceGetUniformLocation(shader3d.vertexShader, "stereo");
 
     /* 0,0 en haut a gauche, en pixels de l'ecran (Tilt : les ecrans de la 3DS sont tournes) */
     Mtx_OrthoTilt(&proj_top, 0.0f, TOP_W, SCREEN_H, 0.0f, 0.0f, 1.0f, true);
@@ -103,25 +317,21 @@ static void gpu_init(void) {
     set_quad(quad, (TOP_W - 320) / 2.0f, 0.0f, (TOP_W + 320) / 2.0f, SCREEN_H);
     set_quad(quad + 4, 0.0f, 0.0f, BOTTOM_W, SCREEN_H);
     GSPGPU_FlushDataCache(quad, sizeof(QuadVtx) * 8);
-    C3D_BufInfo *buf = C3D_GetBufInfo();
-    BufInfo_Init(buf);
-    BufInfo_Add(buf, quad, sizeof(QuadVtx), 2, 0x10);
+    vtx3 = linearAlloc(sizeof(Vtx3) * MAX_VTX3);
 
     upload = linearAlloc(256 * 256 * 4);
     nds_zero(upload, 256 * 256 * 4);
     for (int i = 0; i < 2; i++) {
-        C3D_TexInit(&tex_screen[i], 256, 256, GPU_RGBA8);
         GPU_TEXTURE_FILTER_PARAM f = sharp ? GPU_NEAREST : GPU_LINEAR;
+        C3D_TexInit(&tex_screen[i], 256, 256, GPU_RGBA8);
         C3D_TexSetFilter(&tex_screen[i], f, f);
         C3D_TexSetWrap(&tex_screen[i], GPU_CLAMP_TO_EDGE, GPU_CLAMP_TO_EDGE);
+        C3D_TexInit(&tex_back[i], 256, 256, GPU_RGBA8);
+        C3D_TexSetFilter(&tex_back[i], f, f);
+        C3D_TexSetWrap(&tex_back[i], GPU_CLAMP_TO_EDGE, GPU_CLAMP_TO_EDGE);
     }
-
-    C3D_TexEnv *env = C3D_GetTexEnv(0);
-    C3D_TexEnvInit(env);
-    C3D_TexEnvSrc(env, C3D_Both, GPU_TEXTURE0, 0, 0);
-    C3D_TexEnvFunc(env, C3D_Both, GPU_REPLACE);
-    C3D_DepthTest(false, GPU_ALWAYS, GPU_WRITE_COLOR);
     C3D_CullFace(GPU_CULL_NONE);
+    C3D_AlphaBlend(GPU_BLEND_ADD, GPU_BLEND_ADD, GPU_SRC_ALPHA, GPU_ONE_MINUS_SRC_ALPHA, GPU_SRC_ALPHA, GPU_ONE_MINUS_SRC_ALPHA);
 }
 
 /* une image de gfx.c (octets R, G, B, A) dans la texture : RGBA8 de la GPU veut A, B, G, R, puis le passage en tuiles */
@@ -136,11 +346,11 @@ static void gpu_upload(C3D_Tex *tex, const u32 *src) {
 }
 
 /* --dumpfb n : ce que montrent vraiment les ecrans de la 3DS (sortie de la GPU), toutes les n images dessinees, en BMP
- * 400x480 (haut, puis bas centre) : fb_XXXXXX.bmp. Lit le tampon que libctru va redonner, donc une image d'avance. */
+ * 800x480 (haut : oeil gauche, oeil droit ; bas) : fb_XXXXXX.bmp. Lit le tampon que libctru va redonner, donc une image d'avance. */
 static u32 dumpfb_every;
 
 static void dump_fb(u32 frame) {
-    enum { W = TOP_W, H = SCREEN_H * 2 };
+    enum { W = TOP_W * 2, H = SCREEN_H * 2 };
     static u8 file[54 + W * 3 * H];
     u8 *d = file;
     nds_zero(d, sizeof file);
@@ -148,13 +358,15 @@ static void dump_fb(u32 frame) {
     *(u32 *)(d + 2) = sizeof file; *(u32 *)(d + 10) = 54; *(u32 *)(d + 14) = 40;
     *(u32 *)(d + 18) = W; *(u32 *)(d + 22) = H;
     *(u16 *)(d + 26) = 1; *(u16 *)(d + 28) = 24;
-    for (int s = 0; s < 2; s++) {
-        int sw = s ? BOTTOM_W : TOP_W, ox = s ? (TOP_W - BOTTOM_W) / 2 : 0;
-        const u8 *fb = gfxGetFramebuffer(s ? GFX_BOTTOM : GFX_TOP, GFX_LEFT, 0, 0); /* BGR8, colonnes de 240 de bas en haut */
+    /* oeil gauche, oeil droit (relief), puis l'ecran du bas */
+    for (int s = 0; s < 3; s++) {
+        int sw = s == 2 ? BOTTOM_W : TOP_W, ox = s == 2 ? (TOP_W - BOTTOM_W) / 2 : s * TOP_W, oy = s == 2 ? SCREEN_H : 0;
+        if (s == 1 && !gfxIs3D()) continue;
+        const u8 *fb = gfxGetFramebuffer(s == 2 ? GFX_BOTTOM : GFX_TOP, s == 1 ? GFX_RIGHT : GFX_LEFT, 0, 0); /* BGR8, colonnes de 240 de bas en haut */
         for (int y = 0; y < SCREEN_H; y++)
             for (int x = 0; x < sw; x++) {
                 const u8 *p = fb + (x * SCREEN_H + (SCREEN_H - 1 - y)) * 3;
-                int row = H - 1 - (s * SCREEN_H + y); /* BMP : de bas en haut */
+                int row = H - 1 - (oy + y); /* BMP : de bas en haut */
                 u8 *o = d + 54 + (row * W + ox + x) * 3;
                 o[0] = p[0]; o[1] = p[1]; o[2] = p[2];
             }
@@ -164,23 +376,70 @@ static void dump_fb(u32 frame) {
     os_file_save(name, file, sizeof file);
 }
 
+static inline u32 abgr15(u32 c, u32 a) {
+    u32 r = (c & 31) * 255 / 31, g = ((c >> 5) & 31) * 255 / 31, b = ((c >> 10) & 31) * 255 / 31;
+    return r | g << 8 | b << 16 | a << 24;
+}
+
+/* un ecran : 2D seule, ou dessous + fond de la 3D + 3D + dessus + luminosite */
+static void draw_screen(int s, const C3D_Mtx *proj, int first_vtx, float ox, float eye) {
+    int layered = screen_info[back_set][s].layered;
+    bind2d(proj);
+    if (layered) {
+        env_texture();
+        C3D_TexBind(0, &tex_back[s]);
+        C3D_DrawArrays(GPU_TRIANGLE_STRIP, first_vtx, 4);
+        /* fond de la 3D : couleur et alpha de CLEAR_COLOR la ou rien n'est dessine */
+        u32 c = scene.clear, ca = ((c >> 16) & 31) * 255 / 31;
+        if (ca) {
+            env_constant(abgr15(c, ca));
+            C3D_DrawArrays(GPU_TRIANGLE_STRIP, first_vtx, 4);
+        }
+        draw_scene(proj, ox, 1.25f, eye);
+        bind2d(proj);
+    }
+    env_texture();
+    C3D_TexBind(0, &tex_screen[s]);
+    C3D_DrawArrays(GPU_TRIANGLE_STRIP, first_vtx, 4);
+    u32 bm = screen_info[back_set][s].bright_mode, br = screen_info[back_set][s].bright;
+    if (layered && (bm == 1 || bm == 2) && br) {
+        env_constant((bm == 1 ? 0xFFFFFFu : 0) | (br * 255 / 16) << 24);
+        C3D_DrawArrays(GPU_TRIANGLE_STRIP, first_vtx, 4);
+    }
+}
+
 static void gpu_present(const u32 *top, const u32 *bottom) {
     static int ready;
     if (!ready) { gpu_init(); ready = 1; }
     if (dumpfb_every && flips % dumpfb_every == dumpfb_every - 1) dump_fb(flips);
+    /* back_set : l'image que gfx.c vient de faire (present_flip le change apres) */
+    int any_layered = screen_info[back_set][0].layered || screen_info[back_set][1].layered;
+    n_vtx3 = n_batches = 0;
+    scene_w_sum = 0;
+    scene_w_n = 0;
+    if (any_layered) {
+        gx_scene(&scene, collect_poly, 0);
+        GSPGPU_FlushDataCache(vtx3, sizeof(Vtx3) * (n_vtx3 ? n_vtx3 : 1));
+    }
     gpu_upload(&tex_screen[0], top);
     gpu_upload(&tex_screen[1], bottom);
+    if (screen_info[back_set][0].layered) gpu_upload(&tex_back[0], layers_back[back_set][0]);
+    if (screen_info[back_set][1].layered) gpu_upload(&tex_back[1], layers_back[back_set][1]);
+    static int stereo_on = -1;
+    int stereo = osGet3DSliderState() > 0.0f && screen_info[back_set][0].layered;
+    if (stereo != stereo_on) { gfxSet3D(stereo); stereo_on = stereo; } /* sans relief, un seul oeil */
     C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
     C3D_RenderTargetClear(target_top, C3D_CLEAR_ALL, 0x000000FF, 0);
     C3D_RenderTargetClear(target_bottom, C3D_CLEAR_ALL, 0x000000FF, 0);
     C3D_FrameDrawOn(target_top);
-    C3D_FVUnifMtx4x4(GPU_VERTEX_SHADER, u_projection, &proj_top);
-    C3D_TexBind(0, &tex_screen[0]);
-    C3D_DrawArrays(GPU_TRIANGLE_STRIP, 0, 4);
+    draw_screen(0, &proj_top, 0, (TOP_W - 320) / 2.0f, stereo ? -1.0f : 0.0f);
+    if (stereo) {
+        C3D_RenderTargetClear(target_right, C3D_CLEAR_ALL, 0x000000FF, 0);
+        C3D_FrameDrawOn(target_right);
+        draw_screen(0, &proj_top, 0, (TOP_W - 320) / 2.0f, 1.0f);
+    }
     C3D_FrameDrawOn(target_bottom);
-    C3D_FVUnifMtx4x4(GPU_VERTEX_SHADER, u_projection, &proj_bottom);
-    C3D_TexBind(0, &tex_screen[1]);
-    C3D_DrawArrays(GPU_TRIANGLE_STRIP, 4, 4);
+    draw_screen(1, &proj_bottom, 4, 0.0f, 0.0f);
     C3D_FrameEnd(0);
 }
 
@@ -188,6 +447,7 @@ void present_init(void) {
     const char *v;
     use_cpu = nds_arg("--cpu", 0);
     sharp = nds_arg("--sharp", 0);
+    use_cpu3d = nds_arg("--cpu3d", 0);
     gfxInitDefault();
     if (use_cpu) {
         gfxSetScreenFormat(GFX_TOP, GSP_RGBA8_OES);
@@ -199,6 +459,19 @@ void present_init(void) {
     if (nds_arg("--frames", &v) && v) { while (*v) max_frames = max_frames * 10 + *v++ - '0'; }
     if (nds_arg("--dump", &v) && v) { while (*v) dump_every = dump_every * 10 + *v++ - '0'; }
     if (nds_arg("--dumpfb", &v) && v) { while (*v) dumpfb_every = dumpfb_every * 10 + *v++ - '0'; }
+    if (nds_arg("--autotouch", &v) && v)
+        while (*v && touch_n < 32) {
+            u32 f = 0, x = 0, y = 0;
+            while (*v >= '0' && *v <= '9') f = f * 10 + *v++ - '0';
+            if (*v == ':') v++;
+            while (*v >= '0' && *v <= '9') x = x * 10 + *v++ - '0';
+            if (*v == ':') v++;
+            while (*v >= '0' && *v <= '9') y = y * 10 + *v++ - '0';
+            if (*v == ',') v++;
+            touch_at[touch_n] = f;
+            touch_px[touch_n] = x;
+            touch_py[touch_n++] = y;
+        }
     if (nds_arg("--autokeys", &v) && v)
         while (*v && auto_n < 16) {
             u32 f = 0, k = 0;
@@ -293,6 +566,8 @@ void present_frame(void) {
     } else {
         touch_down = 0;
     }
+    for (u32 i = 0; i < touch_n; i++)
+        if (nds_frame - touch_at[i] < 6) { touch_down = 1; touch_x = (int)touch_px[i]; touch_y = (int)touch_py[i]; }
     {
         u32 xy = 0x2C00; /* X = bit 10, Y = bit 11, debogage = bit 13 : relaches a 1 ; bit 15 a 0 = couvercle ouvert */
         u32 for_game = nds_mods_input_taken ? 0 : keys_now;
