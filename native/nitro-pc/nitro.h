@@ -173,6 +173,8 @@ typedef struct {
 int gx_scene(GxScene *sc, void (*fn)(const GxPoly *p, void *arg), void *arg);
 
 /* gfx.c */
+int gfx_idle(void);    /* le jeu attend une interruption : une etape de la copie du VBlank ; 1 s'il en reste */
+void gfx_resume(void); /* le jeu reprend : cette copie ne vaut plus */
 void gfx_render(void);
 void vram_cnt_changed(void);
 u8 *vram_bank(int index);

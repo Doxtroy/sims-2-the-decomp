@@ -235,10 +235,12 @@ void io_wait_irq(void) {
         int want = (REG32(IO + 0x210) & if_state) != 0;
         CLOSE();
         if (want) {
+            gfx_resume();
             if (!(nds_cpsr & 0x80)) irq_deliver();
             return;
         }
         idle_since_vblank = 1;
+        if (gfx_idle()) continue;
         if (!nds_fixed_clock) {
             s64 z0 = prof_io > 0 ? os_time_now() : 0;
             os_sleep(1);

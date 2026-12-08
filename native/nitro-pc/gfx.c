@@ -139,28 +139,30 @@ static int copy_diff(void *dst, const void *src, u32 n) {
 
 /* VRAM des moteurs : un bloc sans banque est nul (vram_cnt_changed l'a vide quand la banque est partie) ; il suffit alors
  * de verifier qu'il l'est encore (une lecture au lieu de deux), le jeu peut y avoir ecrit. */
-static int copy_vram(u8 *dst, u32 addr, u32 n, u8 *zeroed) {
-    int diff = 0;
-    for (u32 o = 0; o < n; o += 4096) {
-        u32 a = addr + o;
-        int mapped = 0;
-        for (int b = 0; b < 9 && !mapped; b++) mapped = bank_cpu[b] && a - bank_cpu[b] < bank_size[b];
-        if (!mapped) {
-            const u32 *w = (const u32 *)DS(a);
-            u32 any = 0;
-            for (int i = 0; i < 1024 && !any; i += 8) any = w[i] | w[i + 1] | w[i + 2] | w[i + 3] | w[i + 4] | w[i + 5] | w[i + 6] | w[i + 7];
-            if (!any) {
-                if (!zeroed[o / 4096]) { nds_zero(dst + o, 4096); zeroed[o / 4096] = 1; diff = 1; }
-                continue;
-            }
+static int copy_vram_block(u8 *dst, u32 a, u8 *zeroed) {
+    int mapped = 0;
+    for (int b = 0; b < 9 && !mapped; b++) mapped = bank_cpu[b] && a - bank_cpu[b] < bank_size[b];
+    if (!mapped) {
+        const u32 *w = (const u32 *)DS(a);
+        u32 any = 0;
+        for (int i = 0; i < 1024 && !any; i += 8) any = w[i] | w[i + 1] | w[i + 2] | w[i + 3] | w[i + 4] | w[i + 5] | w[i + 6] | w[i + 7];
+        if (!any) {
+            if (*zeroed) return 0;
+            nds_zero(dst, 4096);
+            *zeroed = 1;
+            return 1;
         }
-        zeroed[o / 4096] = 0;
-        diff |= copy_diff(dst + o, DS(a), 4096);
     }
-    return diff;
+    *zeroed = 0;
+    return copy_diff(dst, DS(a), 4096);
 }
 
-static void snapshot_take(void) {
+/* La copie se fait par etapes (snap_pos) : 0 = registres, palettes, OAM, palettes etendues ; puis un bloc de 4 Ko de VRAM
+ * par etape. Ce qui a change s'accumule dans snap_pend jusqu'a la fin, meme si une copie commencee est reprise du debut. */
+enum { SNAP_BLOCKS = (KB(512) + KB(128) + KB(256) + KB(128)) / 4096 };
+static int snap_pos, snap_pend[2];
+
+static void snapshot_small(void) {
     Snapshot *s = &snap;
     const u8 *io = DS(IO);
     int da = 0, db = 0;
@@ -176,11 +178,6 @@ static void snapshot_take(void) {
     db |= copy_diff(s->pal + 0x400, pal + 0x400, 0x400);
     da |= copy_diff(s->oam, oam, 0x400);
     db |= copy_diff(s->oam + 0x400, oam + 0x400, 0x400);
-    static u8 z_bg_a[128], z_bg_b[32], z_obj_a[64], z_obj_b[32];
-    da |= copy_vram(s->bg_a, 0x06000000u, KB(512), z_bg_a);
-    db |= copy_vram(s->bg_b, 0x06200000u, KB(128), z_bg_b);
-    da |= copy_vram(s->obj_a, 0x06400000u, KB(256), z_obj_a);
-    db |= copy_vram(s->obj_b, 0x06600000u, KB(128), z_obj_b);
     for (int i = 0; i < 4; i++) {
         if (s->has_bgext_a[i] != (bgext_a[i] != 0)) da = 1;
         s->has_bgext_a[i] = bgext_a[i] != 0;
@@ -201,9 +198,37 @@ static void snapshot_take(void) {
         u32 b = (REG32(IO) >> 18) & 3;
         da |= copy_diff(s->lcdc[b], bank_cpu[b] == lcdc_addr[b] ? DS(lcdc_addr[b]) : bank_store[b], KB(128));
     }
-    snap_dirty[0] |= da;
-    snap_dirty[1] |= db;
-    s->frame = nds_frame;
+    snap_pend[0] |= da;
+    snap_pend[1] |= db;
+}
+
+/* jusqu'a `steps` etapes ; 1 quand la copie est complete */
+static int snapshot_steps(int steps) {
+    static u8 zeroed[SNAP_BLOCKS];
+    Snapshot *s = &snap;
+    for (; steps > 0 && snap_pos <= SNAP_BLOCKS; steps--, snap_pos++) {
+        if (snap_pos == 0) { snapshot_small(); continue; }
+        int i = snap_pos - 1;
+        u8 *dst;
+        u32 a;
+        int eng;
+        if (i < 128) { dst = s->bg_a + i * 4096; a = 0x06000000u + i * 4096; eng = 0; }
+        else if (i < 160) { dst = s->bg_b + (i - 128) * 4096; a = 0x06200000u + (i - 128) * 4096; eng = 1; }
+        else if (i < 224) { dst = s->obj_a + (i - 160) * 4096; a = 0x06400000u + (i - 160) * 4096; eng = 0; }
+        else { dst = s->obj_b + (i - 224) * 4096; a = 0x06600000u + (i - 224) * 4096; eng = 1; }
+        snap_pend[eng] |= copy_vram_block(dst, a, &zeroed[i]);
+    }
+    return snap_pos > SNAP_BLOCKS;
+}
+
+/* termine la copie commencee (ou la fait entiere) et la donne au rendu */
+static void snapshot_take(void) {
+    snapshot_steps(SNAP_BLOCKS + 1);
+    snap_dirty[0] |= snap_pend[0];
+    snap_dirty[1] |= snap_pend[1];
+    snap_pend[0] = snap_pend[1] = 0;
+    snap_pos = 0;
+    snap.frame = nds_frame;
 }
 
 /* ------------------------------------------------------------------ une ligne 2D */
@@ -838,9 +863,21 @@ static void render_once(void) {
     }
 }
 
+/* La copie du VBlank prise d'avance, par petites etapes, pendant que le jeu attend une interruption (io_wait_irq) : rien
+ * ne change tant qu'il attend, ce qui est copie vaut pour le VBlank s'il arrive avant que le jeu ne reprenne ; s'il
+ * reprend, gfx_resume fait recommencer la copie. Renvoie 1 tant qu'il reste a copier (le fil ne dort pas). */
+static int started;
+
+int gfx_idle(void) {
+    if (!started || nds_fixed_clock || worker_busy || snap_pos > SNAP_BLOCKS) return 0;
+    snapshot_steps(16);
+    return 1;
+}
+
+void gfx_resume(void) { snap_pos = 0; }
+
 /* appele au VBlank par le fil du jeu */
 void gfx_render(void) {
-    static int started;
     if (!started) {
         started = 1;
         for (int i = 0; i < 32; i++) to8[i] = (u8)(i * 255 / 31);
