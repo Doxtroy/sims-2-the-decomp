@@ -72,6 +72,7 @@ void nds_fatal(const char *fmt, ...) {
 #ifdef NDS_INSTRUMENT
     { extern u32 nds_ring[4096], nds_ring_pos; extern u32 nds_pc; nds_log("arm=%x, derniers appels :", nds_pc);
       extern u32 nds_ring_c[4096]; for (int i = 0; i < 4096; i++) nds_log("  appel %8x de %8x", nds_ring[(nds_ring_pos + i) & 4095], nds_ring_c[(nds_ring_pos + i) & 4095]); }
+    { extern void nds_calls_dump(void); nds_calls_dump(); } /* --calls : les comptes jusqu'au plantage servent aussi */
 #endif
     nds_mods_crash_note();
     os_exit(3);
@@ -108,7 +109,28 @@ void nds_watch_hit(u32 a, u32 v) {
     if (v && hits++ < 40) nds_log("ecriture %x = %x par arm=%x, r0=%x r1=%x r2=%x r3=%x image %u", a, v, nds_pc, nds_r[0], nds_r[1], nds_r[2], nds_r[3], nds_frame);
 }
 u32 nds_ring[4096], nds_ring_c[4096], nds_ring_pos;
-void __cyg_profile_func_enter(void *f, void *c) { nds_ring_c[nds_ring_pos & 4095] = (u32)(uptr)c; nds_ring[nds_ring_pos++ & 4095] = (u32)(uptr)f; } /* 64 bits : 32 bits bas */
+/* --calls : nombre d'appels de chaque fonction traduite (adresse hote -> compte), ecrit a la fin de --frames
+ * (nds_calls_dump) ; sert a classer le travail du decomp selon ce que le portage execute vraiment */
+enum { CALLS_N = 1 << 15 };
+u32 nds_calls_on, nds_calls_f[CALLS_N], nds_calls_n[CALLS_N];
+void __cyg_profile_func_enter(void *f, void *c) {
+    nds_ring_c[nds_ring_pos & 4095] = (u32)(uptr)c; nds_ring[nds_ring_pos++ & 4095] = (u32)(uptr)f; /* 64 bits : 32 bits bas */
+    if (nds_calls_on) {
+        u32 a = (u32)(uptr)f, h = ((a >> 2) * 2654435761u) >> 17;
+        for (u32 k = 0; k < CALLS_N; k++, h = (h + 1) & (CALLS_N - 1)) {
+            if (nds_calls_f[h] == a) break;
+            if (!nds_calls_f[h]) { nds_calls_f[h] = a; break; }
+        }
+        nds_calls_n[h]++;
+    }
+}
+void nds_calls_dump(void) {
+    if (!nds_calls_on) return;
+    u32 n = 0;
+    for (u32 h = 0; h < CALLS_N; h++)
+        if (nds_calls_f[h]) { nds_log("appels %8x %u", nds_calls_f[h], nds_calls_n[h]); n++; }
+    nds_log("appels : %u fonctions", n);
+}
 void __cyg_profile_func_exit(void *f, void *c) {}
 #if !NDS_IDENTITY
 /* HOST2DS des versions instrumentees : un pointeur hors de la fenetre veut dire du code du jeu sur une pile etrangere */
@@ -616,6 +638,9 @@ void nds_start(void) {
             nds_watch = v & ~3u;
         }
     }
+#endif
+#ifdef NDS_INSTRUMENT
+    { extern u32 nds_calls_on; nds_calls_on = nds_arg("--calls", 0); }
 #endif
     if (nds_arg("--prof", 0)) {
         main_thread = os_thread_self();

@@ -180,6 +180,9 @@ void present_frame(void) {
     if (max_frames && nds_frame >= max_frames) {
         extern u32 nds_swaps;
         nds_log("%u images, %u dessinees, %u echanges 3D", nds_frame, flips, nds_swaps);
+#ifdef NDS_INSTRUMENT
+        { extern void nds_calls_dump(void); nds_calls_dump(); }
+#endif
         os_exit(0);
     }
 }
