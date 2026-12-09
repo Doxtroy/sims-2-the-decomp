@@ -3374,3 +3374,11 @@ src/auto/func_020d0ac8.c 1.2/sp2p3 -thumb
 src/auto/func_020e72e0.c 1.2/sp3
 src/auto/func_0200cbc8.c 1.2/sp2p3
 src/auto/func_0201ee38.c 1.2/sp2p3
+src/auto/func_020de448.c 1.2/sp2p3 -nointerworking
+src/auto/func_020d8cb4.c 1.2/sp2p3 -pragma "opt_strength_reduction off"
+src/auto/func_020d6048.cpp 1.2/sp2p3
+src/auto/func_0204fa4c.cpp 1.2/sp2p3
+src/auto/func_020bb704.cpp 1.2/sp2p3
+src/auto/func_01ffb98c.cpp 1.2/sp2p3
+src/auto/func_020d2d1c.c 1.2/sp2p3 -thumb
+src/auto/func_020d38f4.c 1.2/sp2p3 -thumb

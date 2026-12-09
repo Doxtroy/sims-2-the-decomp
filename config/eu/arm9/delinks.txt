@@ -26981,3 +26981,31 @@ src/auto/func_0200cbc8.c:
 src/auto/func_0201ee38.c:
     complete
     .text       start:0x0201ee38 end:0x0201ef68
+
+src/auto/func_020de448.c:
+    complete
+    .text       start:0x020de448 end:0x020de6a4
+
+src/auto/func_020d8cb4.c:
+    complete
+    .text       start:0x020d8cb4 end:0x020d8ea0
+
+src/auto/func_020d6048.cpp:
+    complete
+    .text       start:0x020d6048 end:0x020d62a0
+
+src/auto/func_0204fa4c.cpp:
+    complete
+    .text       start:0x0204fa4c end:0x0204fcc0
+
+src/auto/func_020bb704.cpp:
+    complete
+    .text       start:0x020bb704 end:0x020bb914
+
+src/auto/func_020d2d1c.c:
+    complete
+    .text       start:0x020d2d1c end:0x020d2f00
+
+src/auto/func_020d38f4.c:
+    complete
+    .text       start:0x020d38f4 end:0x020d3b54
