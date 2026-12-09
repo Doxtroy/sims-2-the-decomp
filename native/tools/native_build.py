@@ -37,16 +37,47 @@ for bin_dir in (os.environ.get("NDSGS_COMPILER_BIN", ""), str(TOOLCHAIN_BIN), WI
     if bin_dir and os.path.isdir(bin_dir):
         os.environ["PATH"] = bin_dir + os.pathsep + os.environ["PATH"]
         break
-# Couche systeme du runtime (nitro-pc/os.h) : les sources propres a chaque plateforme, les autres sont communes
-OS_SOURCES = {"win32": ["os_win32.c"], "darwin": ["os_posix.c", "audio_coreaudio.c"]}
+# Couche systeme du runtime (nitro-pc/os.h) : les sources propres a chaque plateforme, les autres sont communes.
+# Cle : sys.platform de la machine qui compile, ou une cible croisee (CROSS ci-dessous).
+OS_SOURCES = {"win32": ["os_win32.c"], "darwin": ["os_posix.c", "audio_coreaudio.c"], "3ds": ["os_3ds.c"]}
 PLATFORM_SOURCES = {name for names in OS_SOURCES.values() for name in names}
 
 
-def runtime_sources():
-    own = OS_SOURCES.get(sys.platform)
+def runtime_sources(platform=None):
+    platform = platform or sys.platform
+    own = OS_SOURCES.get(platform)
     if not own:
-        sys.exit("pas de couche systeme nitro-pc pour la plateforme %s" % sys.platform)
+        sys.exit("pas de couche systeme nitro-pc pour la plateforme %s" % platform)
     return sorted(p for p in RUNTIME.glob("*.c") if p.name not in PLATFORM_SOURCES or p.name in own)
+
+
+def _devkitpro():
+    return os.environ.get("DEVKITPRO", "/opt/devkitpro")
+
+
+# Cibles croisees : compilateur et options, quelle que soit la machine qui compile. Memoire DS a decalage constant
+# (NDS_MEM_BASE de nitro.h), mode traduit seulement (pas de --with-c), fonctions du jeu prefixees ds_ comme sur Mac.
+# 3ds : devkitARM + libctru (DEVKITPRO, /opt/devkitpro par defaut ; l'image Docker devkitpro/devkitarm convient).
+CROSS = {
+    "3ds": {
+        "cc": lambda: [os.path.join(_devkitpro(), "devkitARM", "bin", "arm-none-eabi-gcc")]
+        if os.path.isdir(os.path.join(_devkitpro(), "devkitARM", "bin")) else ["arm-none-eabi-gcc"],
+        "arch": ["-march=armv6k", "-mtune=mpcore", "-mfloat-abi=hard", "-mtp=soft", "-marm", "-D__3DS__",
+                 "-ffunction-sections"],
+        "includes": lambda: ["-isystem", os.path.join(_devkitpro(), "libctru", "include")],
+        "runtime": ["-std=gnu11", "-O2", "-Wall", "-Wno-unused", "-fno-strict-aliasing", "-ffp-contract=off",
+                    "-fno-stack-protector", "-Werror=pointer-to-int-cast", "-Werror=int-to-pointer-cast",
+                    "-Wno-maybe-uninitialized"],  # faux positifs de gcc dans gx3d.c (draw_poly inline)
+        "lift": ["-std=gnu89", "-O1", "-w", "-fwrapv", "-fno-strict-aliasing", "-ffp-contract=off",
+                 "-fno-stack-protector"],
+    },
+}
+
+
+def cross_cc(platform, kind="runtime"):
+    """Commande de compilation (sans -c ni -o) d'une cible croisee : kind = runtime (nitro-pc) ou lift (code traduit)."""
+    t = CROSS[platform]
+    return t["cc"]() + t["arch"] + t["includes"]() + t[kind]
 
 
 IDLE = 0x4000 | 0x08000000  # priorite basse, le PC reste utilisable ; pas de console quand le launcher nous lance

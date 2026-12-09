@@ -11,7 +11,7 @@ u32 nds_cpsr = 0x1F;
 u32 nds_pc, nds_r[6]; /* derniere instruction ARM et registres, dans les versions de debug */
 u8 *nds_rom;
 u32 nds_rom_size;
-#if !NDS_IDENTITY
+#if !NDS_IDENTITY && !NDS_COMPACT
 uptr nds_mem; /* base de la fenetre DS, fixee par nds_start */
 #endif
 
@@ -326,7 +326,7 @@ typedef u64 (*Fn)();
 
 /* piles de l'hote dans la fenetre, au-dessus de la zone DS, jamais sous 0x01000000 que le code traduit reserve au miroir ITCM.
  * Le code traduit y prend sp = HOST2DS(&stack_[n]) : tout code du jeu doit tourner sur une de ces piles. */
-static u32 next_stack = 0x20000000u; /* adresse DS */
+static u32 next_stack = NDS_STACK_BASE; /* adresse DS */
 static u8 *stack_alloc(u32 size) {
     u8 *p = os_mem_alloc(DS(next_stack), size);
     /* une zone deja prise (pile d'un fil de l'hote, bibliotheque) : on essaie plus loin */
@@ -554,17 +554,27 @@ void nds_start(void) {
     parse_args();
     nds_fixed_clock = nds_arg("--fixed-clock", 0);
     os_fault_install(on_exception);
-#if !NDS_IDENTITY
+#if !NDS_IDENTITY && !NDS_COMPACT
     nds_mem = (uptr)os_mem_window();
     if (!nds_mem) nds_fatal("fenetre de memoire DS impossible a reserver");
 #endif
     reserve(0x01FF0000u, 0x10000);   /* ITCM (0x01FF8000), reservation alignee sur 64 Ko */
+#if NDS_COMPACT
+    /* memoire engagee pour de vrai (pas de pages a zero gratuites) : la RAM principale et ses miroirs jusqu'a la DTCM
+     * et la zone partagee (0x027FF000), la WRAM partagee, la WRAM de l'ARM7 */
+    reserve(0x02000000u, 0x00800000u);
+    reserve(0x03000000u, 0x00010000u);
+    reserve(0x037F0000u, 0x00020000u);
+#else
     reserve(0x02000000u, 0x02000000u); /* RAM principale, miroirs, WRAM partagee et ARM7 */
+#endif
     reserve(0x04000000u, 0x00200000u); /* registres */
     reserve(0x05000000u, 0x00001000u); /* palettes */
     reserve(0x06000000u, 0x00A00000u); /* VRAM */
     reserve(0x07000000u, 0x00001000u); /* OAM */
+#if !NDS_COMPACT
     reserve(0x08000000u, 0x02010000u); /* slot GBA : vide */
+#endif
     const char *rom = argc_ > 1 ? argv_[1] : 0;
     if (!rom) nds_fatal("usage : jeu.exe <rom.nds>");
     load_file(rom);
@@ -597,7 +607,7 @@ void nds_start(void) {
         os_thread_start(prof_thread, 0, 0x10000);
     }
     /* grande pile, allouee apres la memoire DS pour ne pas la gener */
-    enum { MAIN_STACK = 16 << 20 };
+    enum { MAIN_STACK = NDS_MAIN_STACK };
     u8 *stack = stack_alloc(MAIN_STACK);
     os_set_stack_bounds((uptr)stack, (uptr)(stack + MAIN_STACK));
     /* marge : une fonction traduite lit ses STACK_ARGS arguments, jusqu'a 32 mots ("stack_args") ; 64 octets par defaut */
