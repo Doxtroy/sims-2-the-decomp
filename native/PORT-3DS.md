@@ -53,6 +53,10 @@ La versión de PC (`native/build/ASJP/ASJP.exe`) también acepta `--dumptex` y e
 
 Paquete recomendado: modelo 4x-UltraSharp a `--scale 2`, dejando originales las texturas de menos de 64 px, las caras de los Sims, los cuadros y fotos con personas, los NPC y los iconos de las burbujas de pensamiento (con `--skip`).
 
+### Paquete dentro del CIA o del .3dsx
+
+Las texturas también se leen de `romfs:/textures/`; si la misma textura está en la SD, gana la de la SD. Para meterlas en el ejecutable, pon icono (`icon.smdh`, con `smdhtool`), banner (`banner.png` de 256x128 y `banner.wav`) y una carpeta `romfs/textures/` con el paquete junto a `native/tools/cia/sims2.rsf` y `crear_cia.ps1` (usa makerom de 3DSGuy/Project_CTR y bannertool), y lanza el script. Para el .3dsx: `3dsxtool ASJP.elf sims2.3dsx --smdh=icon.smdh --romfs=romfs`. La ROM sigue en `sdmc:/3ds/sims2/rom.nds`. El CIA y el .3dsx salen de tu ROM: no los compartas.
+
 ## Opciones de prueba
 
 | Opción | Efecto |

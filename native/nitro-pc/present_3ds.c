@@ -136,10 +136,12 @@ static inline u32 morton8(u32 x, u32 y) {
 /* ------------------------------------------------------------------ textures de remplacement */
 /* sims2/textures/XXXXXXXX.bmp (empreinte de la texture decodee, en hexadecimal) remplace la texture du jeu, a n'importe
  * quelle taille en puissance de deux jusqu'a 1024 (BMP 24 ou 32 bits, le 4e octet est l'alpha). --dumptex ecrit chaque
- * texture rencontree dans sims2/textures/dump/ sous ce nom : la copier dans textures/, l'agrandir, la retoucher. */
+ * texture rencontree dans sims2/textures/dump/ sous ce nom : la copier dans textures/, l'agrandir, la retoucher.
+ * Un paquet peut aussi etre livre dans le RomFS (romfs:/textures, CIA) ; la carte SD passe avant. */
 #define TEX_DIR "sdmc:/3ds/sims2/textures"
+#define TEX_ROMFS "romfs:/textures"
 static int dumptex;
-static u32 *pack, pack_n, *dumped, dumped_n;
+static u32 *pack, pack_n, *pack_rom, pack_rom_n, *dumped, dumped_n;
 
 static u32 tex_hash(const u32 *t, int w, int h) {
     u32 x = 2166136261u ^ (u32)w * 31 ^ (u32)h * 131071;
@@ -161,21 +163,27 @@ static int hex8(const char *n, u32 *out) {
 
 static int cmp_u32(const void *a, const void *b) { u32 x = *(const u32 *)a, y = *(const u32 *)b; return x < y ? -1 : x > y; }
 
-static void pack_init(void) {
-    DIR *d = opendir(TEX_DIR);
-    if (d) {
-        u32 cap = 0;
-        struct dirent *e;
-        while ((e = readdir(d))) {
-            u32 h;
-            if (strlen(e->d_name) != 12 || strcasecmp(e->d_name + 8, ".bmp") || !hex8(e->d_name, &h)) continue;
-            if (pack_n == cap) { cap = cap ? cap * 2 : 256; pack = realloc(pack, cap * 4); }
-            pack[pack_n++] = h;
-        }
-        closedir(d);
-        if (pack_n) qsort(pack, pack_n, 4, cmp_u32);
-        if (pack_n) nds_log("textures de remplacement : %u", pack_n);
+static u32 *pack_scan(const char *dir, u32 *n) {
+    u32 *list = 0, cap = 0;
+    *n = 0;
+    DIR *d = opendir(dir);
+    if (!d) return 0;
+    struct dirent *e;
+    while ((e = readdir(d))) {
+        u32 h;
+        if (strlen(e->d_name) != 12 || strcasecmp(e->d_name + 8, ".bmp") || !hex8(e->d_name, &h)) continue;
+        if (*n == cap) { cap = cap ? cap * 2 : 256; list = realloc(list, cap * 4); }
+        list[(*n)++] = h;
     }
+    closedir(d);
+    if (*n) qsort(list, *n, 4, cmp_u32);
+    return list;
+}
+
+static void pack_init(void) {
+    pack = pack_scan(TEX_DIR, &pack_n);
+    if (R_SUCCEEDED(romfsInit())) pack_rom = pack_scan(TEX_ROMFS, &pack_rom_n);
+    if (pack_n || pack_rom_n) nds_log("textures de remplacement : %u (SD) + %u (RomFS)", pack_n, pack_rom_n);
     if (dumptex) {
         mkdir(TEX_DIR, 0777);
         mkdir(TEX_DIR "/dump", 0777);
@@ -183,9 +191,9 @@ static void pack_init(void) {
     }
 }
 
-static int pack_has(u32 h) {
-    u32 lo = 0, hi = pack_n;
-    while (lo < hi) { u32 m = (lo + hi) / 2; if (pack[m] < h) lo = m + 1; else if (pack[m] > h) hi = m; else return 1; }
+static int pack_find(const u32 *list, u32 n, u32 h) {
+    u32 lo = 0, hi = n;
+    while (lo < hi) { u32 m = (lo + hi) / 2; if (list[m] < h) lo = m + 1; else if (list[m] > h) hi = m; else return 1; }
     return 0;
 }
 
@@ -256,11 +264,12 @@ static C3D_Tex *gpu_texture(const GxPoly *p, u32 gen) {
         int w = p->tex_w, h = p->tex_h;
         const u32 *src = p->texels;
         u32 *repl = 0;
-        if (pack_n || dumped) {
+        if (pack_n || pack_rom_n || dumped) {
             u32 hash = tex_hash(src, w, h);
             char path[64];
-            if (pack_has(hash)) {
-                snprintf(path, sizeof path, TEX_DIR "/%08lx.bmp", (unsigned long)hash);
+            const char *dir = pack_find(pack, pack_n, hash) ? TEX_DIR : pack_find(pack_rom, pack_rom_n, hash) ? TEX_ROMFS : 0;
+            if (dir) {
+                snprintf(path, sizeof path, "%s/%08lx.bmp", dir, (unsigned long)hash);
                 int rw, rh;
                 repl = bmp_load(path, &rw, &rh);
                 if (repl) { src = repl; w = rw; h = rh; }
