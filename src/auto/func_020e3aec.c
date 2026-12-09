@@ -1,7 +1,6 @@
 /* compiler: 1.2/sp3 */
+#include "globals.h"
 #include "m2c.h"
-
-extern M2C_UNK data_02128dc0;
 
 void func_020e3aec(s32 arg0, void *arg1, s32 arg2, u32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     u32 temp_r3;

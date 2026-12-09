@@ -1,7 +1,7 @@
+#include "globals.h"
 #include "m2c.h"
 
 /* Uses instructions the compiler never generates: written in assembly. */
-extern char data_02146270[];
 // clang-format off
 asm void func_020fb6bc(void) {
     ldr r1, =data_02146270

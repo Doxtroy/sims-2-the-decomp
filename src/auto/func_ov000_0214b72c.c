@@ -1,12 +1,10 @@
 /* compiler: 1.2/sp2p3 */
+#include "globals.h"
 #include "m2c.h"
 typedef struct {
     s32 x;
     s32 y;
 } Vec;
-
-extern u8 data_ov000_0214e98c;
-extern u32 data_027e110c;
 
 void *func_0204688c(s32, s32, s32);
 void *func_020170c4(void *, s32);

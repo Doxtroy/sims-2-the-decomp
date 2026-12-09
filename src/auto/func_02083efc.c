@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp2p3  */
+#include "globals.h"
 #include "m2c.h"
 
 M2C_UNK func_02083e18(void *);                      /* extern */
 M2C_UNK func_0210823c(void *, M2C_UNK *);           /* extern */
-extern M2C_UNK data_02132d78;
 
 void *func_02083efc(void *arg0) {
     void *var_lr;

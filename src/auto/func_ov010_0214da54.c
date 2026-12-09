@@ -1,8 +1,6 @@
 /* compiler: 1.2/sp2p3 */
+#include "globals.h"
 #include "m2c.h"
-
-extern u8 data_ov010_02152ee0;
-extern u8 data_ov010_02152ee4;
 
 u8 func_ov010_0214da54(u8 *arg0) {
     u8 *bp;

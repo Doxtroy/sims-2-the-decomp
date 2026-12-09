@@ -1,9 +1,6 @@
 /* compiler: 1.2/sp2p3 */
+#include "globals.h"
 #include "m2c.h"
-
-extern s32 data_02142eb8;
-extern s32 data_02142eb4;
-extern s32 data_02142ebc;
 
 #pragma define_section INIT ".init" \
                             ".init"

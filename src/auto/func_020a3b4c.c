@@ -1,4 +1,5 @@
 /* compiler: 1.2/sp2p3 */
+#include "globals.h"
 #include "m2c.h"
 
 typedef struct Unk020a3b4c {
@@ -6,8 +7,6 @@ typedef struct Unk020a3b4c {
     u16 cells[0x300];
     s32 count;
 } Unk020a3b4c;
-
-extern u8 data_0212525c[24][32];
 
 void func_020a3b4c(Unk020a3b4c *obj) {
     s32 y, x;

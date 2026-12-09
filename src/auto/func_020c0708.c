@@ -1,10 +1,10 @@
 /* compiler: 1.2/sp2p3 */
+#include "globals.h"
 #include "m2c.h"
 
 M2C_UNK func_02016708(void *, M2C_UNK *);
 void *func_0204456c(u16);
 M2C_UNK func_020d59bc(s32);
-extern M2C_UNK data_02127884;
 
 void func_020c0708(void *arg0) {
     volatile s32 tmp[6];

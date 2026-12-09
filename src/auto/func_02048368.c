@@ -1,12 +1,11 @@
 /* compiler: 1.2/sp2p3  */
+#include "globals.h"
 #include "m2c.h"
 
 M2C_UNK func_020f6604(M2C_UNK);                     /* extern */
 M2C_UNK _Z24EnableSpecificInterruptsj(M2C_UNK);                     /* extern */
 M2C_UNK func_020f9b40(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_020fbe8c(M2C_UNK, u16);                /* extern */
-extern s32 data_027e10fc;
-extern s32 data_027e1100;
 
 void func_02048368(void *arg0, M2C_UNK arg1) {
     u16 temp_r1;

@@ -1,8 +1,6 @@
 /* compiler: 1.2/sp2p3 -pragma "opt_strength_reduction off" */
+#include "globals.h"
 #include "m2c.h"
-
-extern const u16 data_021287d8[];
-extern const s8 data_021287c8[];
 
 void func_020d7028(void *dst, u32 *src, u32 n, s32 is16) {
     u32 i;

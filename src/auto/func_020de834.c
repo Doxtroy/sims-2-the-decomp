@@ -1,7 +1,6 @@
 /* compiler: 1.2/sp2p3 -nointerworking */
+#include "globals.h"
 #include "m2c.h"
-
-extern u8 data_02142f08;
 
 void func_020de834(u8 *arg0) {
     u8 *var_r0;

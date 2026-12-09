@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
+#include "globals.h"
 #include "m2c.h"
 
-extern u8 data_ov009_0214c140[];
 void func_020d5604(s32 arg0);
 void func_0201814c(void *arg0);
 void func_02046844(void *arg0);

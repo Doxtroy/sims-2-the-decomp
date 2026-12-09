@@ -1,7 +1,5 @@
+#include "globals.h"
 #include "m2c.h"
-
-extern M2C_UNK data_02132744;
-extern M2C_UNK data_02132750;
 
 void func_02071ddc(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &data_02132744;

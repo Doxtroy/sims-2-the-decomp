@@ -1,8 +1,5 @@
+#include "globals.h"
 #include "m2c.h"
-
-extern s32 data_02142eb4;
-extern s32 data_02142eb8;
-extern s32 data_02142ebc;
 
 void func_020dae58(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0)    = 0;

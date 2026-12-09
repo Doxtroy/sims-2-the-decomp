@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
+#include "globals.h"
 #include "m2c.h"
 M2C_UNK func_02016708(void *, void *);
-extern M2C_UNK data_0211f97c;
 void func_02070be8(void *arg0, u8 arg1) {
     s32 temp_lr;
     void *temp_ip;

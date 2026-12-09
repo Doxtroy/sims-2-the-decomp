@@ -1,7 +1,6 @@
 /* compiler: 1.2/sp2p3  */
+#include "globals.h"
 #include "m2c.h"
-
-extern M2C_UNK data_02124790;
 
 M2C_UNK *func_020940dc(void *arg0) {
     u8 temp_r1;

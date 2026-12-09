@@ -1,4 +1,5 @@
 /* compiler: 1.2/sp2p3 */
+#include "globals.h"
 #include "m2c.h"
 typedef struct Node {
     u8 pad[0xc];
@@ -10,7 +11,6 @@ typedef struct KV {
 } KV;
 s32 func_020433e8(void *, u16 *, Node **, u8 *, u8 *);
 u8 *func_02043934(void *, s32, u8, u8, KV *);
-extern s32 data_02131764;
 u8 *func_0204319c(void *m, u16 *key) {
     u8 b4;
     u8 b5;
