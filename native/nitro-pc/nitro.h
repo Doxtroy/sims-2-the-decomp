@@ -17,7 +17,7 @@ typedef __UINTPTR_TYPE__ uptr; /* entier de la taille d'un pointeur de l'hote */
  * DS(a) : adresse DS -> pointeur de l'hote. HOST2DS(p) : pointeur de l'hote dans la fenetre -> adresse DS.
  * Meme definitions dans le PRELUDE de tools/arm2c.py. */
 #if defined(__3DS__) && !defined(NDS_MEM_BASE)
-#define NDS_MEM_BASE 0x07810000u /* adresse DS 0x01FF0000 -> 0x09800000, apres le tas de newlib (os_3ds.c) */
+#define NDS_MEM_BASE 0x06010000u /* adresse DS 0x01FF0000 -> 0x08000000 : toute la zone du tas (os_3ds.c) */
 #endif
 #if defined(_WIN32) && defined(__i386__)
 #define NDS_IDENTITY 1

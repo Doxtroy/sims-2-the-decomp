@@ -18,6 +18,7 @@
 #include <3ds.h>
 #include <citro3d.h>
 #include <dirent.h>
+#include <malloc.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/stat.h>
@@ -642,6 +643,10 @@ static void gpu_present(const u32 *top, const u32 *bottom) {
             u64 f = SYSCLOCK_ARM11 / 10000 * n;
             nds_log("prof gpu : scene %d, envoi %d, attente %d, dessin %d (1/10 ms), %u triangles/image", (int)(acc[0] / f),
                     (int)(acc[1] / f), (int)(acc[2] / f), (int)(acc[3] / f), polys / n);
+            struct mallinfo mi = mallinfo();
+            nds_log("prof memoire : newlib %u Ko pris (pic %u Ko), lineaire libre %u Ko, appli libre %u Ko sur %u Ko",
+                    (u32)mi.uordblks / 1024, (u32)mi.arena / 1024, (u32)linearSpaceFree() / 1024,
+                    (u32)osGetMemRegionFree(MEMREGION_APPLICATION) / 1024, (u32)osGetMemRegionSize(MEMREGION_APPLICATION) / 1024);
             n = polys = 0; acc[0] = acc[1] = acc[2] = acc[3] = 0;
         }
     }

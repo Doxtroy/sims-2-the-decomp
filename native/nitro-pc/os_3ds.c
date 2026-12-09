@@ -43,14 +43,30 @@ _Static_assert(sizeof(void *) == 4, "os_3ds.c : 32 bits");
 #endif
 
 /* ------------------------------------------------------------------ tas de libctru */
-/* libctru prend par defaut tout le tas de l'application a 0x08000000 : on lui en laisse 24 Mo (newlib : malloc, gros
- * tampons du runtime), 32 Mo de memoire lineaire (GPU, son), et le reste reste libre pour la memoire DS, a partir de
- * 0x08000000 + 24 Mo = 0x09800000 (NDS_MEM_BASE + 0x01FF0000). */
+/* La zone du tas de l'application ne va que de 0x08000000 a 0x0E000000 (96 Mo ; au-dela la vraie console refuse
+ * svcControlMemory, Azahar non) et la memoire DS a decalage constant en prend 0x01FF0000..0x07800000 (piles comprises).
+ * libctru y met d'habitude le tas de newlib : on le met en memoire lineaire, avec la memoire lineaire de la GPU et du son,
+ * et la zone du tas reste entiere pour la memoire DS (NDS_MEM_BASE + 0x01FF0000 = 0x08000000). */
 #define NEWLIB_HEAP (24u << 20)
-ctru_u32 __ctru_heap_size = NEWLIB_HEAP;
-ctru_u32 __ctru_linear_heap_size = 32u << 20;
-_Static_assert(NDS_MEM_BASE + 0x01FF0000u >= 0x08000000u + NEWLIB_HEAP, "memoire DS sur le tas de newlib");
-_Static_assert(NDS_MEM_BASE + 0x08000000u <= 0x10000000u, "piles DS hors de la zone du tas");
+#define LINEAR_HEAP (32u << 20)
+_Static_assert(NDS_MEM_BASE + 0x01FF0000u >= 0x08000000u, "memoire DS sous la zone du tas");
+_Static_assert(NDS_MEM_BASE + 0x07800000u <= 0x0E000000u, "piles DS hors de la zone du tas");
+extern char *fake_heap_start, *fake_heap_end;
+extern ctru_u32 __ctru_heap, __ctru_heap_size, __ctru_linear_heap, __ctru_linear_heap_size;
+void __system_allocateHeaps(void) {
+    ctru_u32 heap = 0, linear = 0;
+    if (R_FAILED(svcControlMemory(&heap, 0, 0, NEWLIB_HEAP, MEMOP_ALLOC_LINEAR, MEMPERM_READ | MEMPERM_WRITE)))
+        svcBreak(USERBREAK_PANIC);
+    if (R_FAILED(svcControlMemory(&linear, 0, 0, LINEAR_HEAP, MEMOP_ALLOC_LINEAR, MEMPERM_READ | MEMPERM_WRITE)))
+        svcBreak(USERBREAK_PANIC);
+    __ctru_heap = heap;
+    __ctru_heap_size = NEWLIB_HEAP;
+    __ctru_linear_heap = linear;
+    __ctru_linear_heap_size = LINEAR_HEAP;
+    mappableInit(OS_MAP_AREA_BEGIN, OS_MAP_AREA_END);
+    fake_heap_start = (char *)heap;
+    fake_heap_end = fake_heap_start + NEWLIB_HEAP;
+}
 
 /* ------------------------------------------------------------------ point d'entree */
 #ifndef OS_NO_MAIN

@@ -337,6 +337,7 @@ static u8 *stack_alloc(u32 size) {
     }
     if (!p) nds_fatal("pile impossible a %x", next_stack);
     next_stack += (size + 0xFFFF) & ~0xFFFFu;
+    nds_log("pile DS jusqu'a %x", next_stack);
     return p;
 }
 

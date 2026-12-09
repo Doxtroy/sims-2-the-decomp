@@ -38,7 +38,7 @@ typedef unsigned char u8; typedef signed char s8; typedef unsigned long long u64
 typedef __UINTPTR_TYPE__ uptr;
 /* memoire DS a nds_mem + adresse DS (nitro.h) ; Windows 32 bits : nds_mem = 0, le code genere ne change pas */
 #if defined(__3DS__) && !defined(NDS_MEM_BASE)
-#define NDS_MEM_BASE 0x07810000u
+#define NDS_MEM_BASE 0x06010000u
 #endif
 #if defined(_WIN32) && defined(__i386__)
 #define nds_mem ((uptr)0)
