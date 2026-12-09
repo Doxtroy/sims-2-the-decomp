@@ -1,11 +1,11 @@
 /* compiler: 1.2/sp2p3 */
+#include "globals.h"
 #include "m2c.h"
 
 typedef struct {
     u8 x, y, c, on;
 } Cell;
 extern Cell (*data_0213e6d0)[4];
-extern u8 data_02124b90[][4][8];
 s32 func_0204cbb4(s32, s32);
 
 void func_0209f0e8(void) {

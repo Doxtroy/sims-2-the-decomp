@@ -1,4 +1,5 @@
 /* compiler: 1.2/sp2p3 */
+#include "globals.h"
 #include "m2c.h"
 
 typedef struct {
@@ -17,10 +18,6 @@ typedef struct {
     u8 d;
 } U8Four;
 
-extern u16 data_ov003_0215092c;
-extern u16 data_ov003_02150924;
-extern u16 data_ov003_02150928;
-extern u16 data_ov003_02150920;
 void func_0203d208(s32, U16One);
 void func_0203e23c(s32, s32, s32, s32, s32, s32, U16Pair, U8Four, s32);
 void func_0205077c(s32, s32, s32, s32, s32);

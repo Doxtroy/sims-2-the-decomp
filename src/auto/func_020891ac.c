@@ -1,4 +1,5 @@
 /* compiler: 1.2/sp2p3 */
+#include "globals.h"
 #include "m2c.h"
 typedef struct V2 {
     s32 x;
@@ -8,7 +9,6 @@ void func_0203cc08(s32, s32);
 u8 *func_0208afe8(s32);
 u8 *func_02052258(s32);
 void func_02051338(s32, s32, s32, u8 *, s32);
-extern s32 data_0212294c[];
 void func_020891ac(u8 *o) {
     volatile V2 t;
     u8 *p;

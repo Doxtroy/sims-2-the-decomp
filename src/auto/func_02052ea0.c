@@ -1,7 +1,6 @@
 /* compiler: 1.2/sp2p3 */
+#include "globals.h"
 #include "m2c.h"
-
-extern u8 data_0211e7e0;
 
 typedef struct {
     void *a;

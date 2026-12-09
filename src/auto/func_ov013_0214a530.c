@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp2p3 */
+#include "globals.h"
 #include "m2c.h"
 
 s32 func_0204ca70(u16);                             /* extern */
 M2C_UNK func_ov013_0214a454(s32, s32, M2C_UNK);     /* extern */
-extern u8 data_ov013_0214adb8;
 
 void func_ov013_0214a530(s32 arg0) {
     s32 temp_r1;

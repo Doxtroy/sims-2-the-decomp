@@ -1,6 +1,5 @@
+#include "globals.h"
 #include "m2c.h"
-
-extern s32 data_02142eb0;
 
 #pragma define_section INIT ".init" \
                             ".init"

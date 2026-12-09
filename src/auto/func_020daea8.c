@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3 -nointerworking */
+#include "globals.h"
 #include "m2c.h"
 
 extern unsigned long long func_020fb864();
-extern unsigned long long data_02142ec0;
 
 unsigned int func_020daea8(void) {
     unsigned long long v;

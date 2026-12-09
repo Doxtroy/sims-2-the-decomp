@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
+#include "globals.h"
 #include "m2c.h"
 
-extern u16 data_ov005_0214aac4[];
 void func_02016688(void *, u16, s32);
 
 void func_ov005_0214a9d4(void *arg0, s32 arg1) {

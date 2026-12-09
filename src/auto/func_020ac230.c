@@ -1,7 +1,6 @@
 /* compiler: 1.2/sp2p3 */
+#include "globals.h"
 #include "m2c.h"
-extern u8 data_021259e4;
-extern u8 data_02125a1c;
 void func_0203d514(void *, u8, s32);
 void func_0203d584(void *, u8);
 

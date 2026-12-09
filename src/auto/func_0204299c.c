@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 */
+#include "globals.h"
 #include "m2c.h"
-extern M2C_UNK data_0211e4f0;
 void func_0204299c(u32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK (*f)(M2C_UNK, M2C_UNK);
     if (arg0 >= 0x52U) {

@@ -1,4 +1,5 @@
 /* compiler: 1.2/sp2p3 */
+#include "globals.h"
 #include "m2c.h"
 
 typedef struct Raw {
@@ -36,7 +37,6 @@ typedef struct Obj {
 } Obj;
 
 Bank *func_0204456c(u16);
-extern u8 data_0211e4b4[][4];
 
 s32 func_02016468(Obj *o) {
     Bank *bank;

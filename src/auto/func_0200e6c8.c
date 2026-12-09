@@ -1,10 +1,10 @@
 /* compiler: 1.2/sp2p3 */
+#include "globals.h"
 #include "m2c.h"
 typedef struct {
     u16 a, b, c, d;
 } H4;
 M2C_UNK func_0200dc20(void *, M2C_UNK, u16);
-extern u16 data_0212fbbc[];
 void func_0200e6c8(void *arg0, u16 arg1, s32 arg2) {
     H4 sp;
     volatile s32 *p;

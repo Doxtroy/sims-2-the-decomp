@@ -1,8 +1,6 @@
 /* compiler: 1.2/sp2p3 */
+#include "globals.h"
 #include "m2c.h"
-
-extern u8 data_021317c4;
-extern u8 data_021317f4;
 
 void func_0204499c(u8 *arg0) {
     volatile s32 t[6];

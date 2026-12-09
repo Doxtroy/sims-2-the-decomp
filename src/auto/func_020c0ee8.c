@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp2p3  */
+#include "globals.h"
 #include "m2c.h"
 
 M2C_UNK func_02016708(void *, M2C_UNK *);           /* extern */
 M2C_UNK func_020d59bc(M2C_UNK);                     /* extern */
-extern M2C_UNK data_0212789c;
 
 void func_020c0ee8(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x94) == 0) {

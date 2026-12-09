@@ -1,9 +1,8 @@
 /* compiler: 1.2/sp2p3  */
+#include "globals.h"
 #include "m2c.h"
 
 M2C_UNK func_02046844(void *);                      /* extern */
-extern M2C_UNK data_02131bd4;
-extern M2C_UNK data_02131c28;
 
 void *func_02055540(void *arg0) {
     void **temp_r0;

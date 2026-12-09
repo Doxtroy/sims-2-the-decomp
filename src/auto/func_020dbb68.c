@@ -1,7 +1,6 @@
 /* compiler: 1.2/sp3 */
+#include "globals.h"
 #include "m2c.h"
-
-extern s32 data_02142ed0;
 
 u32 func_020daea8(void);
 u32 func_020ff7c4(void *, u32, u32);

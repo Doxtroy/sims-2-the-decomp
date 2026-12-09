@@ -1,12 +1,9 @@
 /* compiler: 1.2/sp2p3 */
+#include "globals.h"
 #include "m2c.h"
 
 M2C_UNK func_ov003_0214a464(void *, M2C_UNK);       /* extern */
 M2C_UNK func_ov003_0214e4ec(void *, s32);           /* extern */
-extern u8 data_ov003_0215023c;
-extern u8 data_ov003_02150248;
-extern u8 data_ov003_021502b4;
-extern u8 data_ov003_021502c0;
 
 void func_ov003_0214e100(void *arg0, s32 arg1) {
     s32 var_r4;

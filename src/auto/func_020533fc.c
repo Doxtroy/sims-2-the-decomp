@@ -1,8 +1,6 @@
 /* compiler: 1.2/sp2p3  */
+#include "globals.h"
 #include "m2c.h"
-
-extern M2C_UNK data_02131a24;
-extern void *data_0213e3d4;
 
 void *func_020533fc(void *arg0, s8 arg1, s32 arg2) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &data_02131a24;
