@@ -1,7 +1,7 @@
 BasicInfo:
   Title                   : "SIMS2-3DS"
   ProductCode             : "CTR-P-SIM2"
-  Logo                    : Homebrew
+  Logo                    : Nintendo
 
 RomFs:
   RootPath                : romfs
