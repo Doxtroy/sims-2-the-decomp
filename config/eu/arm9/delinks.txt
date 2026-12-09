@@ -27009,3 +27009,7 @@ src/auto/func_020d2d1c.c:
 src/auto/func_020d38f4.c:
     complete
     .text       start:0x020d38f4 end:0x020d3b54
+
+src/auto/func_020e03c8.c:
+    complete
+    .text       start:0x020e03c8 end:0x020e05dc

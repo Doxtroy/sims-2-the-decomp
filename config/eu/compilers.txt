@@ -3382,3 +3382,4 @@ src/auto/func_020bb704.cpp 1.2/sp2p3
 src/auto/func_01ffb98c.cpp 1.2/sp2p3
 src/auto/func_020d2d1c.c 1.2/sp2p3 -thumb
 src/auto/func_020d38f4.c 1.2/sp2p3 -thumb
+src/auto/func_020e03c8.c 1.2/sp2p3 -nointerworking
