@@ -3366,3 +3366,9 @@ src/auto/func_020d2720.c 1.2/sp2 -thumb
 src/auto/func_020d29a0.c 1.2/sp2 -thumb
 src/auto/func_020d23a4.c 1.2/sp2p3 -thumb
 src/auto/func_020db8c4.c 1.2/sp3
+src/auto/func_0203f308.c 1.2/sp2p3
+src/auto/func_020e2690.c 1.2/sp3 -nointerworking
+src/auto/func_020e30dc.c 1.2/sp3 -nointerworking
+src/auto/func_020e2bf8.c 1.2/sp3 -nointerworking
+src/auto/func_020d0ac8.c 1.2/sp2p3 -thumb
+src/auto/func_020e72e0.c 1.2/sp3

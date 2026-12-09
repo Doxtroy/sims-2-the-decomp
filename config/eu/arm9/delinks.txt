@@ -26949,3 +26949,27 @@ src/auto/func_020d23a4.c:
 src/auto/func_020db8c4.c:
     complete
     .text       start:0x020db8c4 end:0x020dba28
+
+src/auto/func_0203f308.c:
+    complete
+    .text       start:0x0203f308 end:0x0203f514
+
+src/auto/func_020e2690.c:
+    complete
+    .text       start:0x020e2690 end:0x020e2898
+
+src/auto/func_020e30dc.c:
+    complete
+    .text       start:0x020e30dc end:0x020e3328
+
+src/auto/func_020e2bf8.c:
+    complete
+    .text       start:0x020e2bf8 end:0x020e2e5c
+
+src/auto/func_020d0ac8.c:
+    complete
+    .text       start:0x020d0ac8 end:0x020d0d14
+
+src/auto/func_020e72e0.c:
+    complete
+    .text       start:0x020e72e0 end:0x020e7534
