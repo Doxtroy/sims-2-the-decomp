@@ -657,6 +657,7 @@ void present_init(void) {
     if (!use_cpu && !use_cpu3d) pack_init();
     use_cpu3d = nds_arg("--cpu3d", 0);
     gfxInitDefault();
+    { extern int os_3ds_gfx_up; os_3ds_gfx_up = 1; }
     if (use_cpu) {
         gfxSetScreenFormat(GFX_TOP, GSP_RGBA8_OES);
         gfxSetScreenFormat(GFX_BOTTOM, GSP_RGBA8_OES);

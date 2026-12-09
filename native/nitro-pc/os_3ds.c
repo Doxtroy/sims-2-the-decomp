@@ -21,6 +21,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <time.h>
 #undef u8
 #undef u16
@@ -216,16 +217,48 @@ void os_rom_read(u32 pos, void *dst, u32 size) {
 }
 
 /* ------------------------------------------------------------------ processus */
-void os_exit(u32 code) { exit((int)code); }
+/* une erreur fatale (rom absente, memoire...) s'affiche a l'ecran au lieu de rendre la main au menu sans rien dire */
+int os_3ds_gfx_up; /* present_init a fait gfxInitDefault */
+static char last_line[256];
+void os_exit(u32 code) {
+    if (code && !os_3ds_gfx_up) {
+        gfxInitDefault();
+        consoleInit(GFX_TOP, 0);
+        printf("\n Los Sims 2 (port 3DS): error\n\n %s\n\n Carpeta del juego: %s/\n (rom.nds, args.txt, log.txt)\n\n"
+               " Pulsa START para salir.\n", last_line, OS_3DS_DIR);
+        while (aptMainLoop()) {
+            hidScanInput();
+            if (hidKeysDown() & KEY_START) break;
+            gfxFlushBuffers();
+            gfxSwapBuffers();
+            gspWaitForVBlank();
+        }
+        gfxExit();
+    } else if (code) {
+        errorConf e;
+        errorInit(&e, ERROR_TEXT_WORD_WRAP, CFG_LANGUAGE_EN);
+        errorText(&e, last_line);
+        errorDisp(&e);
+    }
+    exit((int)code);
+}
 
 /* journal : le debogueur (Luma, Citra/Azahar) et OS_3DS_DIR/log.txt */
 void os_stderr_write(const void *buf, u32 size) {
     static FILE *log;
     static int tried;
     svcOutputDebugString(buf, (s32)size);
+    {
+        u32 n = size < sizeof last_line - 1 ? size : sizeof last_line - 1;
+        const char *b = buf;
+        while (n && (b[n - 1] == 10 || b[n - 1] == 13)) n--;
+        if (n) { memcpy(last_line, b, n); last_line[n] = 0; }
+    }
     if (!tried) {
         char path[256];
         tried = 1;
+        mkdir("sdmc:/3ds", 0777);
+        mkdir(OS_3DS_DIR, 0777);
         snprintf(path, sizeof path, "%s/log.txt", OS_3DS_DIR);
         log = fopen(path, "w");
     }
