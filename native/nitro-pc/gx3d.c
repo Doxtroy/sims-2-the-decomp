@@ -644,6 +644,40 @@ static void tex_cache_check(void) {
     tex_used = 0;
 }
 
+/* --dumptex (PC) : chaque texture decodee dans textures/dump/XXXXXXXX.bmp, meme empreinte que les textures de
+ * remplacement du port 3DS (present_3ds.c), pour preparer un paquet sans passer par la console */
+#if !defined(__3DS__)
+static void tex_dump(const u32 *t, u32 w, u32 h) {
+    static int on = -1;
+    static u32 *seen, n_seen;
+    static u8 *file;
+    if (on < 0) on = nds_arg("--dumptex", 0);
+    if (!on || w * h > 1024 * 1024) return;
+    if (!file) { file = os_mem_alloc(0, 54 + 1024 * 1024 * 4); seen = os_mem_alloc(0, 65536 * 4); }
+    u32 x = 2166136261u ^ w * 31 ^ h * 131071;
+    for (u32 i = 0; i < w * h; i++) x = (x ^ t[i]) * 16777619u;
+    for (u32 i = 0; i < n_seen; i++) if (seen[i] == x) return;
+    if (n_seen < 65536) seen[n_seen++] = x;
+    u32 size = 54 + w * h * 4;
+    nds_zero(file, 54);
+    file[0] = 'B'; file[1] = 'M';
+    *(u32 *)(file + 2) = size; *(u32 *)(file + 10) = 54; *(u32 *)(file + 14) = 40;
+    *(u32 *)(file + 18) = w; *(u32 *)(file + 22) = h;
+    *(u16 *)(file + 26) = 1; *(u16 *)(file + 28) = 32;
+    for (u32 y = 0; y < h; y++)
+        for (u32 c = 0; c < w; c++) {
+            u32 v = t[(h - 1 - y) * w + c];
+            u8 *o = file + 54 + (y * w + c) * 4;
+            o[0] = (u8)(v >> 16); o[1] = (u8)(v >> 8); o[2] = (u8)v; o[3] = (u8)(v >> 24);
+        }
+    char name[] = "textures/dump/00000000.bmp";
+    for (int i = 0; i < 8; i++) name[14 + i] = "0123456789abcdef"[(x >> (28 - 4 * i)) & 15];
+    os_file_save(name, file, size);
+}
+#else
+static void tex_dump(const u32 *t, u32 w, u32 h) {}
+#endif
+
 /* Une texture en RGBA 8 bits ; 0 si elle ne tient plus dans le cache. Appele avant le dessin, par un seul fil. */
 static const u32 *tex_decoded(u32 texparam, u32 pal) {
     u32 key = texparam & 0x3FF0FFFFu; /* sans repetition ni miroir, qui se font a la lecture */
@@ -665,6 +699,7 @@ static const u32 *tex_decoded(u32 texparam, u32 pal) {
             }
         }
         tex_used += w * h;
+        tex_dump(out, w, h);
         e->key = key;
         e->pal = pal;
         e->pixels = out;

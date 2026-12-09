@@ -49,6 +49,10 @@ Agranda x4 (hasta 1024; `--scale 2` al doble, `--pth modelo.pth` cualquier model
 
 El nombre es una huella de la textura ya decodificada. Si el juego cambia la paleta de una textura, el resultado cuenta como otra textura distinta.
 
+La versión de PC (`native/build/ASJP/ASJP.exe`) también acepta `--dumptex` y escribe `textures/dump/` con las mismas huellas, así que el volcado se puede hacer en el PC, sin la consola y con `--keys` para jugar solo, y el paquete resultante sirve tal cual en la 3DS.
+
+Paquete recomendado: modelo 4x-UltraSharp a `--scale 2`, dejando originales las texturas de menos de 64 px, las caras de los Sims, los cuadros y fotos con personas, los NPC y los iconos de las burbujas de pensamiento (con `--skip`).
+
 ## Opciones de prueba
 
 | Opción | Efecto |
