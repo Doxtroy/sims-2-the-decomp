@@ -5,6 +5,7 @@ extern void func_01ffe190(s32, s32, s32, s32);
 extern void func_020fc15c(s32, s32, u32, s32);
 
 s32 func_01ffe1e0(s32 arg0, s32 arg1, u32 arg2) {
+    // volatile: DMA channel control register (0x040000B8 + ch * 12), busy bit polled
     volatile u32 *reg;
     u32 n;
     u32 c;
