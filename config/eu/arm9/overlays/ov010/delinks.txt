@@ -519,3 +519,11 @@ src/auto/func_ov010_02149e7c.c:
 src/auto/func_ov010_0214fd38.c:
     complete
     .text       start:0x0214fd38 end:0x0214fdec
+
+src/auto/func_ov010_0214b9a0.c:
+    complete
+    .text       start:0x0214b9a0 end:0x0214baf0
+
+src/auto/func_ov010_0214ecfc.c:
+    complete
+    .text       start:0x0214ecfc end:0x0214ee58

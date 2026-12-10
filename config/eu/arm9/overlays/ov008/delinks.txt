@@ -196,3 +196,7 @@ src/auto/func_ov008_0214af98.c:
 src/auto/func_ov008_0214afa8.c:
     complete
     .text       start:0x0214afa8 end:0x0214afb8
+
+src/auto/func_ov008_0214a0d4.c:
+    complete
+    .text       start:0x0214a0d4 end:0x0214a230

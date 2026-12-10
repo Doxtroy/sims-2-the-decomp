@@ -3474,3 +3474,11 @@ src/auto/func_ov000_0214ba40.cpp 1.2/sp2p3
 src/auto/func_01ffbe34.cpp 1.2/sp2p3
 src/auto/func_01ffbf5c.cpp 1.2/sp2p3
 src/auto/main.cpp 1.2/sp2p3
+src/auto/func_01ffc084.cpp 1.2/sp2p3
+src/auto/func_ov010_0214b9a0.c 1.2/sp2p3
+src/auto/func_ov008_0214a0d4.c 1.2/sp2p3
+src/auto/func_ov010_0214ecfc.c 1.2/sp2p3
+src/auto/func_01ffb598.cpp 1.2/sp2p3
+src/auto/func_02089a68.c 1.2/sp2p3
+src/auto/func_ov017_02149b8c.c 1.2/sp2p3
+src/auto/func_ov000_0214a114.cpp 1.2/sp2p3
