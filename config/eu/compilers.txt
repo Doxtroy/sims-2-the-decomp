@@ -3468,3 +3468,4 @@ src/auto/func_0202fd30.c 1.2/sp2p3
 src/auto/func_0209cf74.c 1.2/sp2p3
 src/auto/func_0208387c.cpp 1.2/sp2p3
 src/auto/func_02054564.c 1.2/sp2p3
+src/auto/func_020e2e5c.c 1.2/sp3 -nointerworking
