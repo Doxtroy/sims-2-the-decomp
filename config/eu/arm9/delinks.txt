@@ -27013,3 +27013,19 @@ src/auto/func_020d38f4.c:
 src/auto/func_020e03c8.c:
     complete
     .text       start:0x020e03c8 end:0x020e05dc
+
+src/auto/func_0204150c.c:
+    complete
+    .text       start:0x0204150c end:0x020416c0
+
+src/auto/func_0204db94.c:
+    complete
+    .text       start:0x0204db94 end:0x0204ddcc
+
+src/auto/func_020d67f8.c:
+    complete
+    .text       start:0x020d67f8 end:0x020d6a00
+
+src/auto/func_020d3f48.c:
+    complete
+    .text       start:0x020d3f48 end:0x020d4138
