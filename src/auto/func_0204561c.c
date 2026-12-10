@@ -1,5 +1,11 @@
-#include "m2c.h"
+#include "globals.h"
+
+typedef struct Func0204561cObj {
+    s32 unk_00;
+    s32 unk_04;
+} Func0204561cObj;
 
 s32 func_0204561c(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4);
+    Func0204561cObj *obj = arg0;
+    return obj->unk_04;
 }
