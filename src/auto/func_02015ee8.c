@@ -1,6 +1,11 @@
 #include "m2c.h"
 
-void func_02015ee8(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 4);
+typedef struct Func02015EE8Pair {
+    s32 unk_00;
+    s32 unk_04;
+} Func02015EE8Pair;
+
+void func_02015ee8(Func02015EE8Pair *arg0, Func02015EE8Pair *arg1) {
+    arg0->unk_00 = arg1->unk_00;
+    arg0->unk_04 = arg1->unk_04;
 }

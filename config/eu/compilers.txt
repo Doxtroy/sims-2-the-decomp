@@ -3436,3 +3436,8 @@ src/auto/func_020d11c4.c 1.2/sp2 -thumb
 src/auto/func_020af620.c 1.2/sp2p3
 src/auto/func_02009240.cpp 1.2/sp2p3
 src/auto/func_0200bee8.cpp 1.2/sp2p3
+src/auto/func_020cddac.c 1.2/sp2p3
+src/auto/func_020a3f40.cpp 1.2/sp2p3
+src/auto/func_02021ac4.c 1.2/sp2p3
+src/auto/func_020bb920.c 1.2/sp2p3
+src/auto/func_02082268.cpp 1.2/sp2p3
