@@ -3454,3 +3454,9 @@ src/auto/func_020730dc.c 1.2/sp2p3
 src/auto/func_02075788.c 1.2/sp2p3
 src/auto/func_0202be84.c 1.2/sp2p3
 src/auto/func_020894fc.cpp 1.2/sp2p3
+src/auto/func_0209ed6c.c 1.2/sp2p3
+src/auto/func_0201ea94.cpp 1.2/sp2p3
+src/auto/func_02062988.c 1.2/sp2p3
+src/auto/func_0207e390.cpp 1.2/sp2p3
+src/auto/func_0203de9c.c 1.2/sp2p3
+src/auto/func_020c0f38.c 1.2/sp2p3
