@@ -3423,3 +3423,11 @@ src/auto/func_0209d1ec.c 1.2/sp2p3
 src/auto/func_01ffb234.c 1.2/sp2p3 -pragma "opt_strength_reduction off"
 src/auto/func_02007a50.cpp 1.2/sp2p3
 src/auto/func_0202b74c.c 1.2/sp2p3
+src/auto/func_020c7bb4.c 1.2/sp2p3 -pragma "opt_propagation off"
+src/auto/func_020da808.cpp 1.2/sp2p3
+src/auto/func_0200a724.cpp 1.2/sp2p3
+src/auto/func_0200fc08.cpp 1.2/sp2p3
+src/auto/func_02044a8c.cpp 1.2/sp2p3
+src/auto/func_020b9edc.cpp 1.2/sp2p3
+src/auto/func_02086bf0.cpp 1.2/sp2p3
+src/auto/func_020c849c.c 1.2/sp2p3
