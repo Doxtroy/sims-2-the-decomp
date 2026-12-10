@@ -1,46 +1,46 @@
 /* compiler: 1.2/sp2p3 -nointerworking */
 #include "m2c.h"
 
-typedef struct Ent Ent;
-struct Ent {
-    s32 (*fn0)(Ent *);
-    s32 (*fn4)(Ent *, u8 **, u32 *);
-    void (*fn8)(Ent *, u32);
-    u8 pad0C[0x2C - 0x0C];
+typedef struct Func020DE448Ent Func020DE448Ent;
+struct Func020DE448Ent {
+    s32 (*fn0)(Func020DE448Ent *);
+    s32 (*fn4)(Func020DE448Ent *, u8 **, u32 *);
+    void (*fn8)(Func020DE448Ent *, u32);
+    u8 unk_0C[0x2C - 0x0C];
     u8 *start;
     u8 *end;
-    u8 pad34[4];
+    u8 unk_34[4];
     u8 *wp;
-    u8 pad3C[4];
+    u8 unk_3C[4];
     u32 remain;
     s32 flag;
     s32 x48;
-    u8 pad4C[0x54 - 0x4C];
+    u8 unk_4C[0x54 - 0x4C];
     u32 thresh;
     s32 mask;
-    u8 pad5C[0x17C - 0x5C];
+    u8 unk_5C[0x17C - 0x5C];
 };
 
-typedef struct Obj {
-    u8 pad00[0xC];
+typedef struct Func020DE448Obj {
+    u8 unk_00[0xC];
     s32 cur;
-    u8 pad10[0x2E8 - 0x10];
+    u8 unk_10[0x2E8 - 0x10];
     u32 count;
-    u8 pad2EC[4];
-    Ent *ents;
-} Obj;
+    u8 unk_2EC[4];
+    Func020DE448Ent *ents;
+} Func020DE448Obj;
 
 u8 *func_020de774(u8 *, u8 *, u32);
 void *func_0210816c(void *, const void *, u32);
 
-void func_020de448(Obj *arg0) {
+void func_020de448(Func020DE448Obj *arg0) {
     u32 i;
     u32 avail;
     u8 *buf;
     u32 len;
-    Ent *e;
+    Func020DE448Ent *e;
 
-    if (*(void **) ((u8 *) arg0->ents + (arg0->count - 1) * sizeof(Ent)) == 0) {
+    if (*(void **) ((u8 *) arg0->ents + (arg0->count - 1) * sizeof(Func020DE448Ent)) == 0) {
         return;
     }
     for (i = 0; i < arg0->count; i++) {

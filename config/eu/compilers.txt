@@ -3482,3 +3482,8 @@ src/auto/func_01ffb598.cpp 1.2/sp2p3
 src/auto/func_02089a68.c 1.2/sp2p3
 src/auto/func_ov017_02149b8c.c 1.2/sp2p3
 src/auto/func_ov000_0214a114.cpp 1.2/sp2p3
+src/auto/func_ov010_0214baf0.c 1.2/sp2p3
+src/auto/func_01ffac40.c 1.2/sp2p3 -pragma "opt_propagation off"
+src/auto/func_ov003_0214b454.cpp 1.2/sp2p3
+src/auto/func_ov014_02149d78.cpp 1.2/sp2p3 -pragma "opt_strength_reduction off" -pragma "opt_common_subs off"
+src/auto/func_ov009_02149b70.cpp 1.2/sp2p3
