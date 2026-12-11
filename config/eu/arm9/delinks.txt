@@ -27337,3 +27337,11 @@ src/auto/main.cpp:
 src/auto/func_02089a68.c:
     complete
     .text       start:0x02089a68 end:0x02089d54
+
+src/auto/func_0203bca8.c:
+    complete
+    .text       start:0x0203bca8 end:0x0203be64
+
+src/auto/func_02050014.c:
+    complete
+    .text       start:0x02050014 end:0x02050218
