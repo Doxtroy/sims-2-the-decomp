@@ -27569,3 +27569,11 @@ src/auto/func_020cdfd8.c:
 src/auto/func_0202c76c.c:
     complete
     .text       start:0x0202c76c end:0x0202c9e8
+
+src/auto/func_02046c24.cpp:
+    complete
+    .text       start:0x02046c24 end:0x02047b94
+
+src/auto/func_020b60d8.c:
+    complete
+    .text       start:0x020b60d8 end:0x020b6210

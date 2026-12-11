@@ -1,21 +1,33 @@
 #include "m2c.h"
 
-void *func_020ece7c(void *arg0, void *arg1, void *arg2) {
-    void *var_r3;
+typedef struct Func020ece7cNode Func020ece7cNode;
+struct Func020ece7cNode {
+    u8 unk_00[0x8];
+    Func020ece7cNode *unk_08;
+    Func020ece7cNode *unk_0C;
+};
 
-    M2C_FIELD(arg1, void **, 8) = arg2;
+typedef struct Func020ece7cList {
+    Func020ece7cNode *unk_00;
+    Func020ece7cNode *unk_04;
+} Func020ece7cList;
+
+Func020ece7cNode *func_020ece7c(Func020ece7cList *arg0, Func020ece7cNode *arg1, Func020ece7cNode *arg2) {
+    Func020ece7cNode *var_r3;
+
+    arg1->unk_08 = arg2;
     if (arg2 != NULL) {
-        var_r3                        = M2C_FIELD(arg2, void **, 0xC);
-        M2C_FIELD(arg2, void **, 0xC) = arg1;
+        var_r3       = arg2->unk_0C;
+        arg2->unk_0C = arg1;
     } else {
-        var_r3                      = M2C_FIELD(arg0, void **, 0);
-        M2C_FIELD(arg0, void **, 0) = arg1;
+        var_r3       = arg0->unk_00;
+        arg0->unk_00 = arg1;
     }
-    M2C_FIELD(arg1, void **, 0xC) = var_r3;
+    arg1->unk_0C = var_r3;
     if (var_r3 != NULL) {
-        M2C_FIELD(var_r3, void **, 8) = arg1;
+        var_r3->unk_08 = arg1;
     } else {
-        M2C_FIELD(arg0, void **, 4) = arg1;
+        arg0->unk_04 = arg1;
     }
     return arg1;
 }
