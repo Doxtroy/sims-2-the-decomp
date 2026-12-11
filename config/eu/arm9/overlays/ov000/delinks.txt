@@ -160,3 +160,7 @@ src/auto/func_ov000_0214ba40.cpp:
 src/auto/func_ov000_0214a114.cpp:
     complete
     .text       start:0x0214a114 end:0x0214a2a0
+
+src/auto/func_ov000_0214a910.cpp:
+    complete
+    .text       start:0x0214a910 end:0x0214aab8
