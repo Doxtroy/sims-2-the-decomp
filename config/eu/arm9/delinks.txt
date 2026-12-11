@@ -27493,3 +27493,35 @@ src/auto/func_020d5814.c:
 src/auto/func_020eadd8.c:
     complete
     .text       start:0x020eadd8 end:0x020eb118
+
+src/auto/func_020cdc00.c:
+    complete
+    .text       start:0x020cdc00 end:0x020cddac
+
+src/auto/func_020cda54.c:
+    complete
+    .text       start:0x020cda54 end:0x020cdc00
+
+src/auto/func_0200d9cc.cpp:
+    complete
+    .text       start:0x0200d9cc end:0x0200db84
+
+src/auto/func_0202b4f4.c:
+    complete
+    .text       start:0x0202b4f4 end:0x0202b6ac
+
+src/auto/func_0207fcfc.cpp:
+    complete
+    .text       start:0x0207fcfc end:0x0207feb4
+
+src/auto/func_0204c76c.c:
+    complete
+    .text       start:0x0204c76c end:0x0204c928
+
+src/auto/func_020074e4.cpp:
+    complete
+    .text       start:0x020074e4 end:0x020076a4
+
+src/auto/func_0202cbfc.cpp:
+    complete
+    .text       start:0x0202cbfc end:0x0202cdc4

@@ -3532,3 +3532,11 @@ src/auto/func_020acb90.c 1.2/sp2p3
 src/auto/func_020a2280.cpp 1.2/sp2p3
 src/auto/func_020d5814.c 1.2/sp2p3
 src/auto/func_020eadd8.c 1.2/sp3
+src/auto/func_020cdc00.c 1.2/sp2p3
+src/auto/func_020cda54.c 1.2/sp2p3
+src/auto/func_0200d9cc.cpp 1.2/sp2p3
+src/auto/func_0202b4f4.c 1.2/sp2p3
+src/auto/func_0207fcfc.cpp 1.2/sp2p3
+src/auto/func_0204c76c.c 1.2/sp2p3
+src/auto/func_020074e4.cpp 1.2/sp2p3
+src/auto/func_0202cbfc.cpp 1.2/sp2p3
