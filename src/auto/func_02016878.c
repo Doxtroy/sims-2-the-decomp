@@ -3,7 +3,14 @@
 
 s16 func_02050014(M2C_UNK, u16, u32);               /* extern */
 
-void func_02016878(void *arg0, M2C_UNK arg1) {
-    M2C_FIELD(arg0, s16 *, 0x46) =
-        func_02050014(arg1, M2C_FIELD(arg0, u16 *, 0x44), (u32) (M2C_FIELD(arg0, s32 *, 0x10) << 0x12) >> 0x1F);
+typedef struct Func02016878Obj {
+    u8 unk_00[0x10];
+    s32 unk_10;
+    u8 unk_14[0x30];
+    u16 unk_44;
+    s16 unk_46;
+} Func02016878Obj;
+
+void func_02016878(Func02016878Obj *arg0, M2C_UNK arg1) {
+    arg0->unk_46 = func_02050014(arg1, arg0->unk_44, (u32) (arg0->unk_10 << 0x12) >> 0x1F);
 }
