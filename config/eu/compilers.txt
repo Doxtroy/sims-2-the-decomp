@@ -3571,3 +3571,7 @@ src/auto/func_020dff58.c 1.2/sp2p3 -nointerworking
 src/auto/func_020d6a00.c 1.2/sp2p3
 src/auto/func_020d498c.c 1.2/sp2p3
 src/auto/func_020d2f00.c 1.2/sp2p3 -thumb
+src/auto/func_020d3270.c 1.2/sp2p3 -thumb
+src/auto/func_ov016_0214a15c.c 1.2/sp2p3 -pragma "opt_common_subs off"
+src/auto/func_020dfc24.c 1.2/sp2p3 -nointerworking
+src/auto/func_02056554.cpp 1.2/sp2p3 -pragma "opt_strength_reduction off"

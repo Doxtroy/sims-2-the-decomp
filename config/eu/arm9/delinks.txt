@@ -27629,3 +27629,15 @@ src/auto/func_020d498c.c:
 src/auto/func_020d2f00.c:
     complete
     .text       start:0x020d2f00 end:0x020d3270
+
+src/auto/func_020d3270.c:
+    complete
+    .text       start:0x020d3270 end:0x020d38f4
+
+src/auto/func_020dfc24.c:
+    complete
+    .text       start:0x020dfc24 end:0x020dff58
+
+src/auto/func_02056554.cpp:
+    complete
+    .text       start:0x02056554 end:0x02056bf0
