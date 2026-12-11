@@ -1,18 +1,18 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-typedef struct {
+typedef struct Func020451e4Pad {
     u8 disabled;
-    u8 pad;
+    u8 unk_01;
     u16 cont;
     u16 old;
     u16 trg;
     u16 rel;
-} Pad;
+} Func020451e4Pad;
 
 void func_02046384(void *p, s32 v, s32 n);
 
-void func_020451e4(Pad *p) {
+void func_020451e4(Func020451e4Pad *p) {
     u32 keys;
     if (p->disabled) {
         func_02046384(&p->cont, 0, 8);
