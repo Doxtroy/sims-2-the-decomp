@@ -27641,3 +27641,11 @@ src/auto/func_020dfc24.c:
 src/auto/func_02056554.cpp:
     complete
     .text       start:0x02056554 end:0x02056bf0
+
+src/auto/func_020dbdb8.c:
+    complete
+    .text       start:0x020dbdb8 end:0x020dc090
+
+src/auto/func_020dcdbc.c:
+    complete
+    .text       start:0x020dcdbc end:0x020dd15c
