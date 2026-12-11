@@ -1,20 +1,33 @@
 #include "m2c.h"
 
-void *func_020eceac(void *arg0, void *arg1) {
-    void *temp_r1;
-    void *temp_r2;
+typedef struct Func020ECEACNode {
+    u8 unk_00[8];
+    struct Func020ECEACNode *unk_08;
+    struct Func020ECEACNode *unk_0C;
+} Func020ECEACNode;
 
-    temp_r2 = M2C_FIELD(arg1, void **, 8);
-    temp_r1 = M2C_FIELD(arg1, void **, 0xC);
-    if (temp_r2 != NULL) {
-        M2C_FIELD(temp_r2, void **, 0xC) = temp_r1;
+typedef struct Func020ECEACList {
+    Func020ECEACNode *unk_00;
+    Func020ECEACNode *unk_04;
+} Func020ECEACList;
+
+void *func_020eceac(void *arg0, void *arg1) {
+    Func020ECEACList *list = (Func020ECEACList *) arg0;
+    Func020ECEACNode *node = (Func020ECEACNode *) arg1;
+    Func020ECEACNode *prev;
+    Func020ECEACNode *next;
+
+    prev = node->unk_08;
+    next = node->unk_0C;
+    if (prev != NULL) {
+        prev->unk_0C = next;
     } else {
-        M2C_FIELD(arg0, void **, 0) = temp_r1;
+        list->unk_00 = next;
     }
-    if (temp_r1 != NULL) {
-        M2C_FIELD(temp_r1, void **, 8) = temp_r2;
+    if (next != NULL) {
+        next->unk_08 = prev;
     } else {
-        M2C_FIELD(arg0, void **, 4) = temp_r2;
+        list->unk_04 = prev;
     }
-    return temp_r2;
+    return prev;
 }
