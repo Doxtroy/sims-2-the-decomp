@@ -27345,3 +27345,19 @@ src/auto/func_0203bca8.c:
 src/auto/func_02050014.c:
     complete
     .text       start:0x02050014 end:0x02050218
+
+src/auto/func_020d8a70.c:
+    complete
+    .text       start:0x020d8a70 end:0x020d8cb4
+
+src/auto/func_020b96f8.cpp:
+    complete
+    .text       start:0x020b96f8 end:0x020b98f4
+
+src/auto/func_02015f04.c:
+    complete
+    .text       start:0x02015f04 end:0x02016358
+
+src/auto/func_020b8da8.cpp:
+    complete
+    .text       start:0x020b8da8 end:0x020b8e58

@@ -240,3 +240,7 @@ src/auto/func_01ffb598.cpp:
 src/auto/func_01ffac40.c:
     complete
     .text       start:0x01ffac40 end:0x01ffaddc
+
+src/auto/func_01ffcf38.c:
+    complete
+    .text       start:0x01ffcf38 end:0x01ffd380
