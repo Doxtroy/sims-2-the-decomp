@@ -19,7 +19,6 @@ void func_020ea308(s32 n, s32 lvl, s32 *buf, s32 *st, s32 *tmp) {
     s32 a1;
     s32 m;
     s32 k;
-    s32 ip;
     s32 fp;
     s32 x;
     s32 y;

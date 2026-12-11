@@ -3,91 +3,77 @@
 
 extern void func_020fcbb0(u8 *a, u8 *b);
 
-u8 *func_020bb378(u8 *arg0, u8 *arg1) {
-    volatile s32 tmp[0x17];
+typedef struct Func020bb378Fx {
     s32 v;
+} Func020bb378Fx;
 
-    v                      = *(s32 *) (arg1 + 0x0);
-    tmp[0x8]               = v;
-    *(s32 *) (arg0 + 0x0)  = v;
-    v                      = *(s32 *) (arg1 + 0x4);
-    tmp[0x9]               = v;
-    *(s32 *) (arg0 + 0x4)  = v;
-    v                      = *(s32 *) (arg1 + 0x8);
-    tmp[0xa]               = v;
-    *(s32 *) (arg0 + 0x8)  = v;
-    v                      = *(s32 *) (arg1 + 0xc);
-    tmp[0xb]               = v;
-    *(s32 *) (arg0 + 0xc)  = v;
-    v                      = *(s32 *) (arg1 + 0x10);
-    tmp[0xc]               = v;
-    *(s32 *) (arg0 + 0x10) = v;
-    v                      = *(s32 *) (arg1 + 0x14);
-    tmp[0xd]               = v;
-    *(s32 *) (arg0 + 0x14) = v;
-    v                      = *(s32 *) (arg1 + 0x18);
-    tmp[0xe]               = v;
-    *(s32 *) (arg0 + 0x18) = v;
-    v                      = *(s32 *) (arg1 + 0x1c);
-    tmp[0xf]               = v;
-    *(s32 *) (arg0 + 0x1c) = v;
-    v                      = *(s32 *) (arg1 + 0x20);
-    tmp[0x10]              = v;
-    *(s32 *) (arg0 + 0x20) = v;
-    v                      = *(s32 *) (arg1 + 0x24);
-    tmp[0x13]              = v;
-    *(s32 *) (arg0 + 0x24) = v;
-    v                      = *(s32 *) (arg1 + 0x28);
-    tmp[0x14]              = v;
-    *(s32 *) (arg0 + 0x28) = v;
-    v                      = *(s32 *) (arg1 + 0x2c);
-    tmp[0x15]              = v;
-    *(s32 *) (arg0 + 0x2c) = v;
-    func_020fcbb0(arg1 + 0x30, arg0 + 0x30);
-    func_020fcbb0(arg1 + 0x70, arg0 + 0x70);
-    func_020fcbb0(arg1 + 0xb0, arg0 + 0xb0);
-    func_020fcbb0(arg1 + 0xf0, arg0 + 0xf0);
-    func_020fcbb0(arg1 + 0x130, arg0 + 0x130);
-    v                       = *(s32 *) (arg1 + 0x170);
-    tmp[0x0]                = v;
-    *(s32 *) (arg0 + 0x170) = v;
-    v                       = *(s32 *) (arg1 + 0x174);
-    tmp[0x1]                = v;
-    *(s32 *) (arg0 + 0x174) = v;
-    v                       = *(s32 *) (arg1 + 0x178);
-    tmp[0x2]                = v;
-    *(s32 *) (arg0 + 0x178) = v;
-    v                       = *(s32 *) (arg1 + 0x17c);
-    tmp[0x3]                = v;
-    *(s32 *) (arg0 + 0x17c) = v;
-    v                       = *(s32 *) (arg1 + 0x180);
-    *(s32 *) (arg0 + 0x180) = v;
-    v                       = *(s32 *) (arg1 + 0x184);
-    *(s32 *) (arg0 + 0x184) = v;
-    v                       = *(s32 *) (arg1 + 0x188);
-    *(s32 *) (arg0 + 0x188) = v;
-    v                       = *(s32 *) (arg1 + 0x18c);
-    *(s32 *) (arg0 + 0x18c) = v;
-    v                       = *(s32 *) (arg1 + 0x190);
-    *(s32 *) (arg0 + 0x190) = v;
-    v                       = *(s32 *) (arg1 + 0x194);
-    tmp[0x11]               = v;
-    *(s32 *) (arg0 + 0x194) = v;
-    v                       = *(s32 *) (arg1 + 0x198);
-    tmp[0x12]               = v;
-    *(s32 *) (arg0 + 0x198) = v;
-    v                       = *(s32 *) (arg1 + 0x19c);
-    tmp[0x4]                = v;
-    *(s32 *) (arg0 + 0x19c) = v;
-    v                       = *(s32 *) (arg1 + 0x1a0);
-    tmp[0x5]                = v;
-    *(s32 *) (arg0 + 0x1a0) = v;
-    v                       = *(s32 *) (arg1 + 0x1a4);
-    tmp[0x6]                = v;
-    *(s32 *) (arg0 + 0x1a4) = v;
-    v                       = *(s32 *) (arg1 + 0x1a8);
-    tmp[0x7]                = v;
-    *(s32 *) (arg0 + 0x1a8) = v;
-    arg0[0x1ac]             = arg1[0x1ac];
+typedef struct Func020bb378Obj {
+    Func020bb378Fx unk_00[9];
+    Func020bb378Fx unk_24[3];
+    u8 unk_30[5][0x40];
+    Func020bb378Fx unk_170[4];
+    s32 unk_180[5];
+    Func020bb378Fx unk_194[2];
+    Func020bb378Fx unk_19C[4];
+    u8 unk_1AC;
+} Func020bb378Obj;
+
+static inline void Func020bb378Set(Func020bb378Fx *d, Func020bb378Fx s) {
+    d->v = s.v;
+}
+
+static inline void Func020bb378Copy00(Func020bb378Fx *d, const Func020bb378Fx *s) {
+    Func020bb378Set(&d[0], s[0]);
+    Func020bb378Set(&d[1], s[1]);
+    Func020bb378Set(&d[2], s[2]);
+    Func020bb378Set(&d[3], s[3]);
+    Func020bb378Set(&d[4], s[4]);
+    Func020bb378Set(&d[5], s[5]);
+    Func020bb378Set(&d[6], s[6]);
+    Func020bb378Set(&d[7], s[7]);
+    Func020bb378Set(&d[8], s[8]);
+}
+
+static inline void Func020bb378Copy194(Func020bb378Fx *d, const Func020bb378Fx *s) {
+    Func020bb378Set(&d[0], s[0]);
+    Func020bb378Set(&d[1], s[1]);
+}
+
+static inline void Func020bb378Copy24(Func020bb378Fx *d, const Func020bb378Fx *s) {
+    Func020bb378Set(&d[0], s[0]);
+    Func020bb378Set(&d[1], s[1]);
+    Func020bb378Set(&d[2], s[2]);
+}
+
+static inline void Func020bb378Copy24L2(Func020bb378Fx *d, const Func020bb378Fx *s) {
+    Func020bb378Copy24(d, s);
+}
+
+u8 *func_020bb378(u8 *arg0, u8 *arg1) {
+    Func020bb378Obj *d = (Func020bb378Obj *) arg0;
+    Func020bb378Obj *s = (Func020bb378Obj *) arg1;
+
+    Func020bb378Copy00(d->unk_00, s->unk_00);
+    Func020bb378Copy24L2(d->unk_24, s->unk_24);
+    func_020fcbb0(s->unk_30[0], d->unk_30[0]);
+    func_020fcbb0(s->unk_30[1], d->unk_30[1]);
+    func_020fcbb0(s->unk_30[2], d->unk_30[2]);
+    func_020fcbb0(s->unk_30[3], d->unk_30[3]);
+    func_020fcbb0(s->unk_30[4], d->unk_30[4]);
+    Func020bb378Set(&d->unk_170[0], s->unk_170[0]);
+    Func020bb378Set(&d->unk_170[1], s->unk_170[1]);
+    Func020bb378Set(&d->unk_170[2], s->unk_170[2]);
+    Func020bb378Set(&d->unk_170[3], s->unk_170[3]);
+    d->unk_180[0] = s->unk_180[0];
+    d->unk_180[1] = s->unk_180[1];
+    d->unk_180[2] = s->unk_180[2];
+    d->unk_180[3] = s->unk_180[3];
+    d->unk_180[4] = s->unk_180[4];
+    Func020bb378Copy194(d->unk_194, s->unk_194);
+    Func020bb378Set(&d->unk_19C[0], s->unk_19C[0]);
+    Func020bb378Set(&d->unk_19C[1], s->unk_19C[1]);
+    Func020bb378Set(&d->unk_19C[2], s->unk_19C[2]);
+    Func020bb378Set(&d->unk_19C[3], s->unk_19C[3]);
+    d->unk_1AC = s->unk_1AC;
     return arg0;
 }

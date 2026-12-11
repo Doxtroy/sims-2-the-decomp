@@ -27433,3 +27433,19 @@ src/auto/func_020044d4.cpp:
 src/auto/func_020e23e4.c:
     complete
     .text       start:0x020e23e4 end:0x020e2690
+
+src/auto/func_02082fe4.c:
+    complete
+    .text       start:0x02082fe4 end:0x020830a0
+
+src/auto/func_02024a00.c:
+    complete
+    .text       start:0x02024a00 end:0x02024ac4
+
+src/auto/func_020b3cbc.c:
+    complete
+    .text       start:0x020b3cbc end:0x020b3d90
+
+src/auto/func_020b8994.c:
+    complete
+    .text       start:0x020b8994 end:0x020b8a9c
