@@ -1,30 +1,30 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-typedef struct Nd {
+typedef struct Func020ecb6cNd {
     s32 w0;
     u32 size;
     s32 w8;
-    struct Nd *next;
-} Nd;
+    struct Func020ecb6cNd *next;
+} Func020ecb6cNd;
 
-typedef struct {
-    Nd *head;
-    u8 pad[0x12 - 4];
+typedef struct Func020ecb6cHeap {
+    Func020ecb6cNd *head;
+    u8 unk_04[0xE];
     u16 f;
-} H;
+} Func020ecb6cHeap;
 
-typedef struct {
-    u8 pad[0x24];
-    H h;
-} S;
+typedef struct Func020ecb6cObj {
+    u8 unk_00[0x24];
+    Func020ecb6cHeap h;
+} Func020ecb6cObj;
 
-s32 func_020ecc34(H *, Nd *, u32, u32, s32);
+s32 func_020ecc34(Func020ecb6cHeap *, Func020ecb6cNd *, u32, u32, s32);
 
-s32 func_020ecb6c(S *p, u32 a, s32 align) {
-    H *h = &p->h;
-    Nd *n;
-    Nd *found;
+s32 func_020ecb6c(Func020ecb6cObj *p, u32 a, s32 align) {
+    Func020ecb6cHeap *h = &p->h;
+    Func020ecb6cNd *n;
+    Func020ecb6cNd *found;
     u32 best;
     u32 bestpos;
     s32 nofirst;

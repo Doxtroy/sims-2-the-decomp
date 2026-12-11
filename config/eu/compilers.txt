@@ -3564,3 +3564,6 @@ src/auto/func_020d43ec.c 1.2/sp2p3
 src/auto/func_020bddbc.cpp 1.2/sp2p3
 src/auto/func_01ffba84.cpp 1.2/sp2p3
 src/auto/func_020baa58.c 1.2/sp2p3 -pragma "opt_propagation off"
+src/auto/func_020eb694.c 1.2/sp2p3 -nointerworking
+src/auto/func_020ba1f0.c 1.2/sp2p3
+src/auto/func_020e705c.c 1.2/sp3

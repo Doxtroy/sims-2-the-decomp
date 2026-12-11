@@ -27601,3 +27601,15 @@ src/auto/func_020bddbc.cpp:
 src/auto/func_020baa58.c:
     complete
     .text       start:0x020baa58 end:0x020bb378
+
+src/auto/func_020eb694.c:
+    complete
+    .text       start:0x020eb694 end:0x020ebb68
+
+src/auto/func_020ba1f0.c:
+    complete
+    .text       start:0x020ba1f0 end:0x020ba598
+
+src/auto/func_020e705c.c:
+    complete
+    .text       start:0x020e705c end:0x020e72e0
