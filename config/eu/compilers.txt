@@ -3521,3 +3521,9 @@ src/auto/func_02082fe4.c 1.2/sp2p3
 src/auto/func_02024a00.c 1.2/sp2p3
 src/auto/func_020b3cbc.c 1.2/sp2p3
 src/auto/func_020b8994.c 1.2/sp2p3 -pragma "opt_common_subs off"
+src/auto/func_020c1c64.cpp 1.2/sp2p3
+src/auto/func_020b38f8.c 1.2/sp2p3
+src/auto/func_020b79c0.c 1.2/sp2p3
+src/auto/func_020c1d80.cpp 1.2/sp2p3
+src/auto/func_0206c444.cpp 1.2/sp2p3
+src/auto/func_020abad4.cpp 1.2/sp2p3

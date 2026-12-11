@@ -27449,3 +27449,27 @@ src/auto/func_020b3cbc.c:
 src/auto/func_020b8994.c:
     complete
     .text       start:0x020b8994 end:0x020b8a9c
+
+src/auto/func_020c1c64.cpp:
+    complete
+    .text       start:0x020c1c64 end:0x020c1d80
+
+src/auto/func_020b38f8.c:
+    complete
+    .text       start:0x020b38f8 end:0x020b3a20
+
+src/auto/func_020b79c0.c:
+    complete
+    .text       start:0x020b79c0 end:0x020b7af0
+
+src/auto/func_020c1d80.cpp:
+    complete
+    .text       start:0x020c1d80 end:0x020c1eb4
+
+src/auto/func_0206c444.cpp:
+    complete
+    .text       start:0x0206c444 end:0x0206c5bc
+
+src/auto/func_020abad4.cpp:
+    complete
+    .text       start:0x020abad4 end:0x020abc64
