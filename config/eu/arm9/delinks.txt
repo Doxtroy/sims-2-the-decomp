@@ -27381,3 +27381,15 @@ src/auto/func_02043ea0.c:
 src/auto/func_020181e4.c:
     complete
     .text       start:0x020181e4 end:0x02018458
+
+src/auto/func_02054f00.cpp:
+    complete
+    .text       start:0x02054f00 end:0x02055148
+
+src/auto/func_02017380.cpp:
+    complete
+    .text       start:0x02017380 end:0x02017454
+
+src/auto/func_0204ccf8.c:
+    complete
+    .text       start:0x0204ccf8 end:0x0204ce0c
