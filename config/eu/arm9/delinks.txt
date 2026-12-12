@@ -27649,3 +27649,7 @@ src/auto/func_020dbdb8.c:
 src/auto/func_020dcdbc.c:
     complete
     .text       start:0x020dcdbc end:0x020dd15c
+
+src/auto/func_020df1b0.c:
+    complete
+    .text       start:0x020df1b0 end:0x020df558

@@ -3577,3 +3577,5 @@ src/auto/func_020dfc24.c 1.2/sp2p3 -nointerworking
 src/auto/func_02056554.cpp 1.2/sp2p3 -pragma "opt_strength_reduction off"
 src/auto/func_020dbdb8.c 1.2/sp2p3 -nointerworking
 src/auto/func_020dcdbc.c 1.2/sp3 -pragma "opt_propagation off"
+src/auto/func_020df1b0.c 1.2/sp2p3 -nointerworking
+src/auto/func_ov003_0214b100.cpp 1.2/sp2p3
