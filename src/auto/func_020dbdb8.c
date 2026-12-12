@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 -nointerworking */
 #include "m2c.h"
 
-typedef struct Sub {
+typedef struct Func020dbdb8Sub {
     u8 unk_00[0x40];
     // volatile: stream fill position, shared with the reader side (func_020dc120)
     volatile u32 unk_40;
@@ -14,9 +14,9 @@ typedef struct Sub {
     u32 unk_50;
     u32 unk_54;
     u32 unk_58;
-} Sub;
+} Func020dbdb8Sub;
 
-typedef struct Obj {
+typedef struct Func020dbdb8Obj {
     u8 unk_00[0x20];
     // volatile: end-of-stream flag, polled by the consumer
     volatile s32 unk_20;
@@ -35,7 +35,7 @@ typedef struct Obj {
     // volatile: buffered byte count, filled by the producer func_020dbb68
     volatile u32 unk_4C;
     s32 unk_50;
-    Sub unk_54;
+    Func020dbdb8Sub unk_54;
     // volatile: user file handle, reread on every use (see func_020dbb68)
     void *volatile unk_B0;
     // volatile: file base offset, set by func_020dba28
@@ -43,16 +43,15 @@ typedef struct Obj {
     // volatile: stream length, set by func_020dbd5c from another context
     volatile u32 unk_B8;
     s32 unk_BC;
-} Obj;
+} Func020dbdb8Obj;
 
 u32 func_020daea8(void);
 void *func_0210816c(void *, const void *, u32);
 void func_020ff758(void *, s32, s32);
 u32 func_020ff7c4(void *, void *, u32);
-void func_020dc090(Obj *, u32, u32);
+void func_020dc090(Func020dbdb8Obj *, u32, u32);
 
-u32 func_020dbdb8(Obj *o, s32 unused, u32 pos, u8 *dst, u32 size) {
-    void *volatile sp[2];
+u32 func_020dbdb8(Func020dbdb8Obj *o, s32 unused, u32 pos, u8 *dst, u32 size) {
     u32 n;
     u32 t0;
     u32 t1;
@@ -61,7 +60,7 @@ u32 func_020dbdb8(Obj *o, s32 unused, u32 pos, u8 *dst, u32 size) {
     u32 c;
     u32 k;
     u32 got;
-    Sub *s;
+    Func020dbdb8Sub *s;
 
     n = 0;
     if (o->unk_20 != 0) {
@@ -72,7 +71,7 @@ u32 func_020dbdb8(Obj *o, s32 unused, u32 pos, u8 *dst, u32 size) {
         if (pos > o->unk_54.unk_44 && pos <= o->unk_54.unk_40) {
             d                = pos - o->unk_54.unk_44;
             o->unk_54.unk_44 = pos;
-            s                = (Sub *) (void *) &o->unk_54;
+            s                = (Func020dbdb8Sub *) (void *) &o->unk_54;
             s->unk_4C += d;
             o->unk_4C -= d;
             s->unk_48 += d;
@@ -80,12 +79,7 @@ u32 func_020dbdb8(Obj *o, s32 unused, u32 pos, u8 *dst, u32 size) {
                 s->unk_48 -= o->unk_40;
             }
         } else {
-            if (o->unk_B0 != 0) {
-                sp[0] = o->unk_B0;
-            } else {
-                sp[0] = &o->unk_54;
-            }
-            func_020ff758(sp[0], pos + o->unk_B4, 0);
+            func_020ff758(o->unk_B0 != 0 ? o->unk_B0 : &o->unk_54, pos + o->unk_B4, 0);
             o->unk_54.unk_40 = pos;
             o->unk_54.unk_44 = pos;
             o->unk_54.unk_4C = o->unk_40;
@@ -99,7 +93,7 @@ u32 func_020dbdb8(Obj *o, s32 unused, u32 pos, u8 *dst, u32 size) {
         if (c > size) {
             c = size;
         }
-        s = (Sub *) (void *) &o->unk_54;
+        s = (Func020dbdb8Sub *) (void *) &o->unk_54;
         s->unk_44 += c;
         k = o->unk_54.unk_54 - o->unk_54.unk_48;
         size -= c;
@@ -109,7 +103,7 @@ u32 func_020dbdb8(Obj *o, s32 unused, u32 pos, u8 *dst, u32 size) {
             o->unk_54.unk_48 = o->unk_54.unk_50;
             dst += k;
             o->unk_4C -= k;
-            s = (Sub *) (void *) &o->unk_54;
+            s = (Func020dbdb8Sub *) (void *) &o->unk_54;
             s->unk_4C += k;
             c -= k;
             if (c == 0) {
@@ -117,7 +111,7 @@ u32 func_020dbdb8(Obj *o, s32 unused, u32 pos, u8 *dst, u32 size) {
             }
         }
         func_0210816c(dst, (void *) o->unk_54.unk_48, c);
-        s = (Sub *) (void *) &o->unk_54;
+        s = (Func020dbdb8Sub *) (void *) &o->unk_54;
         s->unk_48 += c;
         dst += c;
         o->unk_4C -= c;
@@ -125,17 +119,12 @@ u32 func_020dbdb8(Obj *o, s32 unused, u32 pos, u8 *dst, u32 size) {
     }
 done:
     if (size != 0) {
-        t1 = func_020daea8();
-        if (o->unk_B0 != 0) {
-            sp[1] = o->unk_B0;
-        } else {
-            sp[1] = &o->unk_54;
-        }
-        got = func_020ff7c4(sp[1], dst, size);
+        t1  = func_020daea8();
+        got = func_020ff7c4(o->unk_B0 != 0 ? o->unk_B0 : &o->unk_54, dst, size);
         if (got < size) {
             o->unk_20 = 1;
         }
-        s = (Sub *) (void *) &o->unk_54;
+        s = (Func020dbdb8Sub *) (void *) &o->unk_54;
         n += got;
         s->unk_40 += got;
         s->unk_44 += got;

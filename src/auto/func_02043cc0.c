@@ -1,27 +1,34 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
-void func_02043cc0(void *arg0, void **arg1) {
-    s32 temp_r3_2;
-    void *temp_r2;
-    void *temp_r3;
+typedef struct Func02043cc0Node {
+    struct Func02043cc0Node *left;
+    struct Func02043cc0Node *right;
+    u32 parent;
+} Func02043cc0Node;
 
-    temp_r2 = M2C_FIELD(arg0, void **, 0);
-    if (*arg1 == arg0) {
-        *arg1 = temp_r2;
+void func_02043cc0(void *arg0, void **arg1) {
+    Func02043cc0Node *x = arg0;
+    Func02043cc0Node *y;
+    Func02043cc0Node *c;
+    Func02043cc0Node *p;
+
+    y = x->left;
+    if (*arg1 == x) {
+        *arg1 = y;
     }
-    M2C_FIELD(arg0, void **, 0) = (void *) M2C_FIELD(temp_r2, void **, 4);
-    temp_r3                     = M2C_FIELD(temp_r2, void **, 4);
-    if (temp_r3 != NULL) {
-        M2C_FIELD(temp_r3, s32 *, 8) = (s32) ((s32) arg0 | (M2C_FIELD(temp_r3, s32 *, 8) & 1));
+    x->left = y->right;
+    c       = y->right;
+    if (c != NULL) {
+        c->parent = (u32) x | (c->parent & 1);
     }
-    M2C_FIELD(temp_r2, s32 *, 8) = (s32) ((M2C_FIELD(arg0, s32 *, 8) & ~1) | (M2C_FIELD(temp_r2, s32 *, 8) & 1));
-    temp_r3_2                    = M2C_FIELD(arg0, s32 *, 8) & ~1;
-    if (arg0 == M2C_FIELD(temp_r3_2, void **, 0)) {
-        M2C_FIELD(temp_r3_2, void **, 0) = temp_r2;
+    y->parent = (x->parent & ~1) | (y->parent & 1);
+    p         = (Func02043cc0Node *) (x->parent & ~1);
+    if (x == p->left) {
+        p->left = y;
     } else {
-        M2C_FIELD(temp_r3_2, void **, 4) = temp_r2;
+        p->right = y;
     }
-    M2C_FIELD(temp_r2, void **, 4) = arg0;
-    M2C_FIELD(arg0, s32 *, 8)      = (s32) ((s32) temp_r2 | (M2C_FIELD(arg0, s32 *, 8) & 1));
+    y->right  = x;
+    x->parent = (u32) y | (x->parent & 1);
 }

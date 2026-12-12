@@ -27653,3 +27653,11 @@ src/auto/func_020dcdbc.c:
 src/auto/func_020df1b0.c:
     complete
     .text       start:0x020df1b0 end:0x020df558
+
+src/auto/func_0204345c.c:
+    complete
+    .text       start:0x0204345c end:0x02043934
+
+src/auto/func_02050c08.c:
+    complete
+    .text       start:0x02050c08 end:0x02051338
