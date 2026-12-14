@@ -2,9 +2,17 @@
 #include "globals.h"
 #include "m2c.h"
 
+typedef struct Func020ecf00Obj {
+    void *unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0C;
+} Func020ecf00Obj;
+
 void func_020ecf00(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_0212b260;
-    M2C_FIELD(arg0, s32 *, 4)      = arg1;
-    M2C_FIELD(arg0, s32 *, 8)      = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC)    = 0;
+    Func020ecf00Obj *obj = arg0;
+    obj->unk_00          = &data_0212b260;
+    obj->unk_04          = arg1;
+    obj->unk_08          = arg2;
+    obj->unk_0C          = 0;
 }
