@@ -3590,3 +3590,7 @@ src/auto/func_ov009_0214badc.cpp 1.2/sp2p3
 src/auto/func_ov006_0214a370.cpp 1.2/sp2p3
 src/auto/func_02076f00.cpp 1.2/sp2p3
 src/auto/func_020b3154.cpp 1.2/sp2p3
+src/auto/func_02003b94.c 1.2/sp2p3
+src/auto/func_02057a14.c 1.2/sp2p3
+src/auto/func_0208a13c.c 1.2/sp2p3
+src/auto/func_020682ec.cpp 1.2/sp2p3
