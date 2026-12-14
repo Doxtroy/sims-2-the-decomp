@@ -17,22 +17,23 @@ typedef struct Func02045438Obj {
     u8 unk_32;
 } Func02045438Obj;
 
-s32 func_02045438(Func02045438Obj *arg0, s32 arg1) {
+s32 func_02045438(void *arg0, s32 arg1) {
+    Func02045438Obj *obj = arg0;
     Func02045438Node *prev;
     u16 r4;
     Func02045438Node *cur;
-    cur          = arg0->unk_0C[arg1];
-    r4           = 1;
-    arg0->unk_20 = cur;
-    if ((s32) arg0->unk_32 > 1) {
+    cur         = obj->unk_0C[arg1];
+    r4          = 1;
+    obj->unk_20 = cur;
+    if ((s32) obj->unk_32 > 1) {
         do {
             prev         = cur;
-            cur          = arg0->unk_0C[arg1] + r4;
+            cur          = obj->unk_0C[arg1] + r4;
             prev->unk_04 = cur;
             r4           = (u16) (r4 + 1);
-        } while ((s32) r4 < (s32) arg0->unk_32);
+        } while ((s32) r4 < (s32) obj->unk_32);
     }
-    arg0->unk_24 = cur;
-    arg0->unk_28 = (u16) (arg0->unk_28 + arg0->unk_32);
+    obj->unk_24 = cur;
+    obj->unk_28 = (u16) (obj->unk_28 + obj->unk_32);
     return 1;
 }

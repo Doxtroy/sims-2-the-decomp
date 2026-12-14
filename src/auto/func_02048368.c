@@ -14,12 +14,13 @@ typedef struct Func02048368Obj {
     s8 unk_30;
 } Func02048368Obj;
 
-void func_02048368(Func02048368Obj *arg0, M2C_UNK arg1) {
+void func_02048368(void *arg0, M2C_UNK arg1) {
+    Func02048368Obj *obj = arg0;
     u16 temp_r1;
 
-    arg0->unk_30  = 1;
-    data_027e10fc = arg0->unk_28;
-    data_027e1100 = arg0->unk_2C;
+    obj->unk_30   = 1;
+    data_027e10fc = obj->unk_28;
+    data_027e1100 = obj->unk_2C;
     func_020f6604(1);
     func_020f9b40(2, arg1);
     _Z24EnableSpecificInterruptsj(2);
