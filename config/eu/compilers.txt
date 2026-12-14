@@ -3601,3 +3601,7 @@ src/auto/func_020d907c.c 1.2/sp2p3
 src/auto/func_020ea004.c 1.2/sp2p3 -nointerworking
 src/auto/func_020bcf94.cpp 1.2/sp2p3
 src/auto/func_02065ae0.c 1.2/sp2p3
+src/auto/func_02085954.c 1.2/sp2p3
+src/auto/func_02064f18.cpp 1.2/sp2p3
+src/auto/func_0200eb18.c 1.2/sp2p3
+src/auto/func_0200ad3c.c 1.2/sp2p3
