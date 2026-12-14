@@ -27745,3 +27745,15 @@ src/auto/func_0200eb18.c:
 src/auto/func_0200ad3c.c:
     complete
     .text       start:0x0200ad3c end:0x0200b448
+
+src/auto/func_020c1970.cpp:
+    complete
+    .text       start:0x020c1970 end:0x020c1c64
+
+src/auto/func_020572c8.c:
+    complete
+    .text       start:0x020572c8 end:0x020577e4
+
+src/auto/func_020702e8.cpp:
+    complete
+    .text       start:0x020702e8 end:0x020708e0
