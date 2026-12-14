@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-typedef struct Obj {
-    u8 pad[0x1a4];
+typedef struct Func0200dc20Obj {
+    u8 unk_00[0x1a4];
     u8 f1a4[0x226 - 0x1a4];
     u16 f226;
     u16 f228;
@@ -13,7 +13,7 @@ typedef struct Obj {
     u16 f232;
     u16 f234;
     u16 f236;
-} Obj;
+} Func0200dc20Obj;
 
 u8 *func_0204456c(u16);
 void func_020bbcf0(u8 *a, s32 b, u8 *c, s32 d, s32 e, s32 f);
@@ -27,7 +27,7 @@ static inline s32 HwRem(u32 num, u32 den) {
     return *(volatile s32 *) 0x40002a8;
 }
 
-void func_0200dc20(Obj *o, s32 sel, u16 id) {
+void func_0200dc20(Func0200dc20Obj *o, s32 sel, u16 id) {
     s32 mode = 0;
     s32 size = 0;
     s32 ofs  = 0;
