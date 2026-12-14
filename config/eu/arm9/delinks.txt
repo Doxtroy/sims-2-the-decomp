@@ -27817,3 +27817,11 @@ src/auto/func_020be8bc.c:
 src/auto/func_0206b6b0.c:
     complete
     .text       start:0x0206b6b0 end:0x0206bb80
+
+src/auto/func_02067cd4.c:
+    complete
+    .text       start:0x02067cd4 end:0x020681d4
+
+src/auto/func_020ccb48.c:
+    complete
+    .text       start:0x020ccb48 end:0x020cd050
