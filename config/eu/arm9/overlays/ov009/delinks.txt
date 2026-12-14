@@ -192,3 +192,7 @@ src/auto/func_ov009_02149b70.cpp:
 src/auto/func_ov009_0214a814.cpp:
     complete
     .text       start:0x0214a814 end:0x0214a89c
+
+src/auto/func_ov009_0214badc.cpp:
+    complete
+    .text       start:0x0214badc end:0x0214c04c
