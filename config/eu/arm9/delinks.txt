@@ -27809,3 +27809,11 @@ src/auto/func_0208ab54.cpp:
 src/auto/func_0208b754.cpp:
     complete
     .text       start:0x0208b754 end:0x0208bb98
+
+src/auto/func_020be8bc.c:
+    complete
+    .text       start:0x020be8bc end:0x020bed68
+
+src/auto/func_0206b6b0.c:
+    complete
+    .text       start:0x0206b6b0 end:0x0206bb80
