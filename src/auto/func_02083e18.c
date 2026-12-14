@@ -2,15 +2,27 @@
 #include "m2c.h"
 
 s64 func_020fbfdc(void);
-typedef struct {
-    u8 pad[0x5c];
+typedef struct Func02083e18Obj {
+    u8 unk_00[0x5c];
     s32 a[5];
-} TS;
+} Func02083e18Obj;
+
+typedef struct Func02083e18Fx {
+    s32 v;
+} Func02083e18Fx;
+
+static inline void Func02083e18Init(Func02083e18Fx *p, s32 v) {
+    p->v = v;
+}
+
+static inline s32 Func02083e18Get(Func02083e18Fx b) {
+    return b.v;
+}
 
 void func_02083e18(u8 *arg0) {
     s32 r2, r1, r2b, r1b;
-    u8 *t0, *t1, *t2, *t3;
-    volatile s32 f[4];
+    Func02083e18Fx x;
+    Func02083e18Fx y;
     s64 t;
 
     for (r2 = 0; r2 < 4; r2++) {
@@ -27,7 +39,7 @@ void func_02083e18(u8 *arg0) {
     *(s32 *) (arg0 + 0x1c) = (s32) t;
     *(s32 *) (arg0 + 0x20) = (s32) (t >> 32);
     for (r1b = 0; r1b < 5; r1b++) {
-        ((TS *) arg0)->a[r1b] = 0;
+        ((Func02083e18Obj *) arg0)->a[r1b] = 0;
     }
     r2                       = 0;
     *(u32 *) (arg0 + 0x28)   = 0x80000000;
@@ -41,10 +53,8 @@ void func_02083e18(u8 *arg0) {
     *(s32 *) (arg0 + 0x2144) = r2;
     arg0[0x2141]             = r2;
     arg0[0x2140]             = r2;
-    f[0]                     = 0x64000;
-    f[2]                     = 0x64000;
-    *(s32 *) arg0            = 0x64000;
-    f[1]                     = 0x64000;
-    f[3]                     = 0x64000;
-    *(s32 *) (arg0 + 4)      = 0x64000;
+    Func02083e18Init(&x, 0x64000);
+    *(s32 *) arg0 = Func02083e18Get(x);
+    Func02083e18Init(&y, 0x64000);
+    *(s32 *) (arg0 + 4) = Func02083e18Get(y);
 }
