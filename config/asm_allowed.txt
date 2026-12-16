@@ -93,3 +93,6 @@ func_020d05b8  C++ this-adjust thunk the compiler emits itself; it has no C name
 _u32_div_f  soft division runtime: add pc,pc,r2,lsl #2 into unrolled adcs chain (asm in tom-and-jerry-tales too)
 func_0210fee0  soft-float _ddiv: code-embedded table via sub r4,pc (asm in tom-and-jerry-tales too)
 func_02110474  C++ runtime __rethrow: prologue-only fragment, saves r4-r11/ip/lr and branches out (asm in sm64ds-decomp too)
+func_020013a8  qadd saturation (never emitted by mwcc) + computed `add pc, pc, r4, lsl #2` entry; same bytes as Lego SW II func_02000e20 (2026-12-15 tour)
+func_0200160c  qadd/qdadd (never emitted by mwcc) + `subne lr, pc` jump into the unrolled loop; same bytes as Lego SW II func_02001084 (2026-12-15 tour)
+func_02112228  fragment: C++ exception landing pad (owner's r11 frame, no prologue), same bytes as func_02111f7c (2026-12-15 tour)
