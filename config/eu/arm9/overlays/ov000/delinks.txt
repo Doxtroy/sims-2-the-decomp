@@ -152,3 +152,7 @@ src/auto/func_ov000_0214e274.c:
 src/auto/func_ov000_0214dba0.cpp:
     complete
     .text       start:0x0214dba0 end:0x0214dd74
+
+src/auto/__sinit_ov000_0214ead8.c:
+    complete
+    .init       start:0x0214ead8 end:0x0214eb48
