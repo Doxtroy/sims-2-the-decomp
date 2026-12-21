@@ -6,7 +6,6 @@ void func_0204681c(s32);
 void func_02045624(u8 *arg0) {
     u8 n;
     u8 i;
-    s32 *q;
 
     n = (s32) * (u16 *) (arg0 + 0x28) / (s32) arg0[0x32];
     i = 0;

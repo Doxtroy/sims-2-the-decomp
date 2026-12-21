@@ -4,21 +4,30 @@
 extern void func_020eeb24(s32, u16);
 extern void func_020eeb38(s32, s16, s16, s16);
 
-void func_020bc86c(s32 arg0) {
-    s32 var_r5;
-    u16 *var_r4;
-    void *temp_r3;
+typedef struct Func020bc86cLight {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    u16 unk_0C;
+    u8 unk_0E;
+    u8 unk_0F;
+} Func020bc86cLight;
 
-    var_r4 = (u16 *) (arg0 + 0x1CC);
-    var_r5 = 0;
-    do {
-        temp_r3 = (void *) (arg0 + (var_r5 * 0x10));
-        if (*(u8 *) ((char *) temp_r3 + 0x1CE) == 1) {
-            func_020eeb38(var_r5, (s16) * (s32 *) ((char *) temp_r3 + 0x1C0), (s16) * (s32 *) ((char *) temp_r3 + 0x1C4),
-                          (s16) * (s32 *) ((char *) temp_r3 + 0x1C8));
-            func_020eeb24(var_r5, *var_r4);
+typedef struct Func020bc86cObj {
+    u8 unk_000[0x1C0];
+    Func020bc86cLight unk_1C0[4];
+} Func020bc86cObj;
+
+void func_020bc86c(Func020bc86cObj *arg0) {
+    s32 i;
+    u16 *col;
+
+    col = &arg0->unk_1C0[0].unk_0C;
+    for (i = 0; i < 4; i++) {
+        if (arg0->unk_1C0[i].unk_0E == 1) {
+            func_020eeb38(i, (s16) arg0->unk_1C0[i].unk_00, (s16) arg0->unk_1C0[i].unk_04, (s16) arg0->unk_1C0[i].unk_08);
+            func_020eeb24(i, *col);
         }
-        var_r5 += 1;
-        var_r4 = (u16 *) ((char *) var_r4 + 0x10);
-    } while (var_r5 < 4);
+        col += 8;
+    }
 }

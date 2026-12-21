@@ -1,41 +1,66 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct Func0208930cItem {
+    u8 unk_00[0x50];
+    s32 unk_50;
+    s32 unk_54;
+} Func0208930cItem;
+
+typedef struct Func0208930cObj {
+    u8 unk_00[0x18];
+    Func0208930cItem *unk_18[17];
+    u8 unk_5C[0x16];
+    s16 unk_72;
+    s16 unk_74;
+    u8 unk_76[0x36];
+    u8 unk_AC[0x10];
+    u8 unk_BC;
+    u8 unk_BD;
+    u8 unk_BE[2];
+    u8 unk_C0;
+} Func0208930cObj;
+
+typedef struct Func0208930cArgs {
+    u8 *str;
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0C;
+    s32 unk_10;
+} Func0208930cArgs;
+
 void func_02051a50(s32 a, s32 b, s32 c);
-void *func_02018578(volatile s32 *a);
+void *func_02018578(Func0208930cArgs *args);
 void func_020168a4(void *a, s32 b);
-u8 func_020518a4(volatile s32 *a);
+s32 func_020518a4(u8 *s);
 
 void func_0208930c(void *arg0, u8 *arg1) {
-    u8 *p;
-    volatile s32 sp[6];
-    volatile u8 *sb;
-    s32 r1;
-    s32 r0;
-    void *obj;
+    Func0208930cObj *p;
+    u8 buf[2];
+    Func0208930cArgs args;
+    s32 v;
 
-    p = (u8 *) arg0;
-    if (p[0xBC] >= p[0xBD]) {
+    p = (Func0208930cObj *) arg0;
+    if (p->unk_BC >= p->unk_BD) {
         return;
     }
-    *(volatile u8 *) &sp[0]       = arg1[0];
-    *((volatile u8 *) &sp[0] + 1) = 0;
-    (p + p[0xBC])[0x5C]           = *(volatile u8 *) &sp[0];
-    (p + (p[0xBC] + 1))[0x5C]     = 0;
+    buf[0]                   = arg1[0];
+    buf[1]                   = 0;
+    p->unk_5C[p->unk_BC]     = buf[0];
+    p->unk_5C[p->unk_BC + 1] = 0;
     func_02051a50(3, 0, 0);
-    sp[1]                                                        = (s32) sp;
-    obj                                                          = func_02018578(&sp[1]);
-    *(void **) (p + p[0xBC] * 4 + 0x18)                          = obj;
-    r1                                                           = (*(s16 *) (p + 0x72)) << 12;
-    sp[2]                                                        = r1;
-    sp[4]                                                        = r1;
-    *(s32 *) ((u8 *) *(void **) (p + p[0xBC] * 4 + 0x18) + 0x50) = r1;
-    r1                                                           = (*(s16 *) (p + 0x74)) << 12;
-    sp[3]                                                        = r1;
-    sp[5]                                                        = r1;
-    *(s32 *) ((u8 *) *(void **) (p + p[0xBC] * 4 + 0x18) + 0x54) = r1;
-    func_020168a4(*(void **) (p + p[0xBC] * 4 + 0x18), p[0xC0]);
-    (p + p[0xBC])[0xAC] = func_020518a4(sp);
-    *(s16 *) (p + 0x72) = (s16) ((*(s16 *) (p + 0x72)) + (p + p[0xBC])[0xAC]);
-    p[0xBC]             = p[0xBC] + 1;
+    args.str                     = buf;
+    p->unk_18[p->unk_BC]         = func_02018578(&args);
+    v                            = p->unk_72 << 12;
+    args.unk_04                  = v;
+    args.unk_0C                  = v;
+    p->unk_18[p->unk_BC]->unk_50 = v;
+    v                            = p->unk_74 << 12;
+    args.unk_08                  = v;
+    args.unk_10                  = v;
+    p->unk_18[p->unk_BC]->unk_54 = v;
+    func_020168a4(p->unk_18[p->unk_BC], p->unk_C0);
+    p->unk_AC[p->unk_BC] = func_020518a4(buf);
+    p->unk_72            = p->unk_72 + p->unk_AC[p->unk_BC];
+    p->unk_BC            = p->unk_BC + 1;
 }

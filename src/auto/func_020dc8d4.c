@@ -45,7 +45,10 @@ typedef struct C {
     s32 f128;
     s32 f12c;
     u8 p130[0x8];
-    u32 f138;
+    union {
+        u32 u;
+        s32 s;
+    } f138;
     u32 f13c;
     u8 p140[0x104];
     s32 *f244;
@@ -246,8 +249,8 @@ s32 func_020dc8d4(C *c) {
         }
         if (c->fe8 == 0 && c->f114 == 0) {
             lim = c->fd4;
-            if (lim >= c->f138) {
-                lim = *(volatile u32 *) &c->f138;
+            if (lim >= c->f138.u) {
+                lim = c->f138.s;
             }
             if (c->f13c < (lim * 3) >> 2) {
                 c->f100((u8 *) c + 0xf0);

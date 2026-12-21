@@ -1,8 +1,18 @@
 /* compiler: 1.2/sp3 */
 #include "globals.h"
-#include "m2c.h"
+
+typedef struct Func020e3aecObj {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0C;
+    u8 unk_10[0x18];
+    s32 unk_28;
+    s32 unk_2C;
+} Func020e3aecObj;
 
 void func_020e3aec(s32 arg0, void *arg1, s32 arg2, u32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    Func020e3aecObj *obj = arg1;
     u32 temp_r3;
     u8 var_r2;
 
@@ -32,14 +42,14 @@ void func_020e3aec(s32 arg0, void *arg1, s32 arg2, u32 arg3, s32 arg4, s32 arg5,
     } else {
         var_r2 = 8;
     }
-    *(s32 *) ((u8 *) arg1 + 0x28) = (s32) var_r2;
-    *(s32 *) ((u8 *) arg1 + 0)    = 0;
-    *(s32 *) ((u8 *) arg1 + 4)    = 0;
-    *(s32 *) ((u8 *) arg1 + 8)    = arg4;
+    obj->unk_28 = (s32) var_r2;
+    obj->unk_00 = 0;
+    obj->unk_04 = 0;
+    obj->unk_08 = arg4;
     if (arg6 != 0) {
-        *(s32 *) ((u8 *) arg1 + 0xC) = (s32) (1 << (arg4 - 1));
+        obj->unk_0C = (s32) (1 << (arg4 - 1));
     } else {
-        *(s32 *) ((u8 *) arg1 + 0xC) = 0;
+        obj->unk_0C = 0;
     }
-    *(s32 *) ((u8 *) arg1 + 0x2C) = arg0;
+    obj->unk_2C = arg0;
 }

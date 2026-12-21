@@ -8,7 +8,6 @@ void func_020be0c0(u8 *arg0) {
     s32 a0;
     s32 a1;
     s32 a2;
-    s64 t;
 
     if (((u32) (*(s32 *) (arg0 + 0x180)) << 28) >> 31 == 0) {
         return;

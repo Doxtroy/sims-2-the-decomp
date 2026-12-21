@@ -1,34 +1,34 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
-typedef struct Node {
-    struct Node *left, *right;
+typedef struct Func02043a44Node {
+    struct Func02043a44Node *left, *right;
     u32 parent;
-} Node;
+} Func02043a44Node;
 
-static inline Node *Parent(Node *n) {
-    return (Node *) (n->parent & ~1);
+static inline Func02043a44Node *Parent(Func02043a44Node *n) {
+    return (Func02043a44Node *) (n->parent & ~1);
 }
 
-extern void func_02043c48(Node *, void **), func_02043cc0(Node *, void **);
+extern void func_02043c48(Func02043a44Node *, void **), func_02043cc0(Func02043a44Node *, void **);
 
-static inline int Red(Node *n) {
+static inline int Red(Func02043a44Node *n) {
     return (n->parent & 1) ? 1 : 0;
 }
 
-static inline void Black(Node *n) {
+static inline void Black(Func02043a44Node *n) {
     n->parent &= ~1;
 }
 
-static inline void Paint(Node *n) {
+static inline void Paint(Func02043a44Node *n) {
     n->parent |= 1;
 }
 
-void func_02043a44(Node *n, void *volatile root) {
+void func_02043a44(Func02043a44Node *n, void *root) {
     Paint(n);
     while (n != root && Red(Parent(n)) == 1) {
-        Node *p = Parent(n), *g = Parent(p);
+        Func02043a44Node *p = Parent(n), *g = Parent(p);
         if (p == g->left) {
-            Node *u = (Node *) g->right;
+            Func02043a44Node *u = (Func02043a44Node *) g->right;
             if (u && Red(u) == 1) {
                 Black(p);
                 Black(u);
@@ -44,7 +44,7 @@ void func_02043a44(Node *n, void *volatile root) {
                 func_02043cc0(Parent(Parent(n)), (void **) &root);
             }
         } else {
-            Node *u = (Node *) g->left;
+            Func02043a44Node *u = (Func02043a44Node *) g->left;
             if (u && Red(u) == 1) {
                 Black(p);
                 Black(u);
@@ -61,5 +61,5 @@ void func_02043a44(Node *n, void *volatile root) {
             }
         }
     }
-    Black((Node *) root);
+    Black(*(Func02043a44Node **) &root);
 }

@@ -1,20 +1,29 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
-M2C_UNK func_020fda14();                            /* extern */
-void *func_020fda5c(M2C_UNK);                       /* extern */
+typedef struct Func020fd11cMsg {
+    u8 unk_00[4];
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0C;
+    s32 unk_10;
+    s32 unk_14;
+} Func020fd11cMsg;
+
+Func020fd11cMsg *func_020fda5c(s32);
+void func_020fda14();
 
 void func_020fd11c(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void *temp_r0;
+    Func020fd11cMsg *msg;
 
-    temp_r0 = func_020fda5c(1);
-    if (temp_r0 == NULL) {
+    msg = func_020fda5c(1);
+    if (msg == NULL) {
         return;
     }
-    M2C_FIELD(temp_r0, s32 *, 4)    = arg0;
-    M2C_FIELD(temp_r0, s32 *, 8)    = arg1;
-    M2C_FIELD(temp_r0, s32 *, 0xC)  = arg2;
-    M2C_FIELD(temp_r0, s32 *, 0x10) = arg3;
-    M2C_FIELD(temp_r0, s32 *, 0x14) = arg4;
+    msg->unk_04 = arg0;
+    msg->unk_08 = arg1;
+    msg->unk_0C = arg2;
+    msg->unk_10 = arg3;
+    msg->unk_14 = arg4;
     func_020fda14();
 }

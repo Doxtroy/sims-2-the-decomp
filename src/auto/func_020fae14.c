@@ -1,7 +1,14 @@
 #include "m2c.h"
 
-void func_020fae14(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+typedef struct Func020fae14Obj {
+    s16 unk_00;
+    u8 unk_02[0x2];
+    s32 unk_04;
+    s32 unk_08;
+} Func020fae14Obj;
+
+void func_020fae14(Func020fae14Obj *arg0) {
+    arg0->unk_00 = 0;
+    arg0->unk_04 = 0;
+    arg0->unk_08 = 0;
 }

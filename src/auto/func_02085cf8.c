@@ -1,16 +1,28 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
-void func_02085cf8(u8 *arg0, u8 *arg1) {
-    volatile s32 tmp[3];
+
+typedef struct Func02085cf8Fx {
     s32 v;
-    *(u16 *) arg0         = *(u16 *) arg1;
-    v                     = *(s32 *) (arg1 + 0x4);
-    tmp[0]                = v;
-    *(s32 *) (arg0 + 0x4) = v;
-    v                     = *(s32 *) (arg1 + 0x8);
-    tmp[1]                = v;
-    *(s32 *) (arg0 + 0x8) = v;
-    v                     = *(s32 *) (arg1 + 0xC);
-    tmp[2]                = v;
-    *(s32 *) (arg0 + 0xC) = v;
+} Func02085cf8Fx;
+
+typedef struct Func02085cf8Obj {
+    u16 unk_00;
+    u8 unk_02[0x2];
+    Func02085cf8Fx unk_04;
+    Func02085cf8Fx unk_08;
+    Func02085cf8Fx unk_0C;
+} Func02085cf8Obj;
+
+static inline s32 Func02085cf8Get(Func02085cf8Fx b) {
+    return b.v;
+}
+
+void func_02085cf8(u8 *arg0, u8 *arg1) {
+    Func02085cf8Obj *dst = (Func02085cf8Obj *) arg0;
+    Func02085cf8Obj *src = (Func02085cf8Obj *) arg1;
+
+    dst->unk_00   = src->unk_00;
+    dst->unk_04.v = Func02085cf8Get(src->unk_04);
+    dst->unk_08.v = Func02085cf8Get(src->unk_08);
+    dst->unk_0C.v = Func02085cf8Get(src->unk_0C);
 }

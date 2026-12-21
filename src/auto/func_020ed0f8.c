@@ -1,5 +1,11 @@
 #include "m2c.h"
 
-s32 func_020ed0f8(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0) + (M2C_FIELD(arg0, u16 *, 0xA) * 0x10);
+typedef struct Func020ed0f8Obj {
+    s32 unk_00;
+    u8 unk_04[0x6];
+    u16 unk_0A;
+} Func020ed0f8Obj;
+
+s32 func_020ed0f8(Func020ed0f8Obj *arg0) {
+    return arg0->unk_00 + (arg0->unk_0A * 0x10);
 }

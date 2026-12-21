@@ -3374,6 +3374,271 @@ src/auto/func_020d0ac8.c 1.2/sp2p3 -thumb
 src/auto/func_020e72e0.c 1.2/sp3
 src/auto/func_0200cbc8.c 1.2/sp2p3
 src/auto/func_0201ee38.c 1.2/sp2p3
+src/auto/func_020de448.c 1.2/sp2p3 -nointerworking
+src/auto/func_020d8cb4.c 1.2/sp2p3 -pragma "opt_strength_reduction off"
+src/auto/func_020d6048.cpp 1.2/sp2p3
+src/auto/func_0204fa4c.cpp 1.2/sp2p3
+src/auto/func_020bb704.cpp 1.2/sp2p3
+src/auto/func_01ffb98c.cpp 1.2/sp2p3
+src/auto/func_020d2d1c.c 1.2/sp2p3 -thumb
+src/auto/func_020d38f4.c 1.2/sp2p3 -thumb
+src/auto/func_020e03c8.c 1.2/sp2p3 -nointerworking
+src/auto/func_0204150c.c 1.2/sp2p3
+src/auto/func_ov014_0214acb4.cpp 1.2/sp2p3
+src/auto/func_01ffc328.cpp 1.2/sp2p3
+src/auto/func_0204db94.c 1.2/sp2p3
+src/auto/func_020d67f8.c 1.2/sp2p3
+src/auto/func_020d3f48.c 1.2/sp2p3
+src/auto/func_ov013_02149d70.c 1.2/sp2p3
+src/auto/func_01ffe28c.c 1.2/sp2p3
+src/auto/func_02071e44.c 1.2/sp2p3
+src/auto/func_0206e6e4.c 1.2/sp2p3
+src/auto/func_0208b4fc.cpp 1.2/sp2p3
+src/auto/func_020a9788.c 1.2/sp2p3
+src/auto/func_020b2c6c.c 1.2/sp2p3
+src/auto/func_02093c8c.c 1.2/sp2p3
+src/auto/func_0209432c.c 1.2/sp2p3
+src/auto/func_0206b118.cpp 1.2/sp2p3 -O4,s
+src/auto/func_0200367c.c 1.2/sp2p3
+src/auto/func_ov013_02149f1c.cpp 1.2/sp2p3
+src/auto/func_ov001_0214a980.c 1.2/sp2p3
+src/auto/func_0206d6e0.cpp 1.2/sp2p3
+src/auto/func_02041bd8.cpp 1.2/sp2p3
+src/auto/func_02074978.c 1.2/sp2p3
+src/auto/func_0209f204.c 1.2/sp2p3
+src/auto/func_0200c728.c 1.2/sp2p3
+src/auto/func_02021724.cpp 1.2/sp2p3
+src/auto/func_0207697c.cpp 1.2/sp2p3
+src/auto/func_020a33ec.c 1.2/sp2p3
+src/auto/func_020a3bd4.cpp 1.2/sp2p3
+src/auto/func_02008458.cpp 1.2/sp2p3
+src/auto/func_020daa24.cpp 1.2/sp2p3
+src/auto/func_0203fa50.c 1.2/sp2p3
+src/auto/func_02008ca0.cpp 1.2/sp2p3
+src/auto/func_02076d00.cpp 1.2/sp2p3
+src/auto/func_0202339c.cpp 1.2/sp2p3
+src/auto/func_0202a798.cpp 1.2/sp2p3
+src/auto/func_02064d0c.cpp 1.2/sp2p3 -pragma "opt_propagation off"
+src/auto/func_0209d1ec.c 1.2/sp2p3
+src/auto/func_01ffb234.c 1.2/sp2p3 -pragma "opt_strength_reduction off"
+src/auto/func_02007a50.cpp 1.2/sp2p3
+src/auto/func_0202b74c.c 1.2/sp2p3
+src/auto/func_020c7bb4.c 1.2/sp2p3 -pragma "opt_propagation off"
+src/auto/func_020da808.cpp 1.2/sp2p3
+src/auto/func_0200a724.cpp 1.2/sp2p3
+src/auto/func_0200fc08.cpp 1.2/sp2p3
+src/auto/func_02044a8c.cpp 1.2/sp2p3
+src/auto/func_020b9edc.cpp 1.2/sp2p3
+src/auto/func_02086bf0.cpp 1.2/sp2p3
+src/auto/func_020c849c.c 1.2/sp2p3
+src/auto/func_0201d224.cpp 1.2/sp2p3
+src/auto/func_020d11c4.c 1.2/sp2 -thumb
+src/auto/func_020af620.c 1.2/sp2p3
+src/auto/func_02009240.cpp 1.2/sp2p3
+src/auto/func_0200bee8.cpp 1.2/sp2p3
+src/auto/func_020cddac.c 1.2/sp2p3
+src/auto/func_020a3f40.cpp 1.2/sp2p3
+src/auto/func_02021ac4.c 1.2/sp2p3
+src/auto/func_020bb920.c 1.2/sp2p3
+src/auto/func_02082268.cpp 1.2/sp2p3
+src/auto/func_02007810.cpp 1.2/sp2p3
+src/auto/func_020cd814.c 1.2/sp2p3
+src/auto/func_020b2f08.cpp 1.2/sp2p3
+src/auto/func_020c91f8.c 1.2/sp2p3
+src/auto/func_02033e64.cpp 1.2/sp2p3
+src/auto/func_02010380.cpp 1.2/sp2p3
+src/auto/func_0203f628.cpp 1.2/sp2p3
+src/auto/func_02047bf0.cpp 1.2/sp2p3
+src/auto/func_02096358.c 1.2/sp2p3
+src/auto/func_020730dc.c 1.2/sp2p3
+src/auto/func_02075788.c 1.2/sp2p3
+src/auto/func_0202be84.c 1.2/sp2p3
+src/auto/func_020894fc.cpp 1.2/sp2p3
+src/auto/func_0209ed6c.c 1.2/sp2p3
+src/auto/func_0201ea94.cpp 1.2/sp2p3
+src/auto/func_02062988.c 1.2/sp2p3
+src/auto/func_0207e390.cpp 1.2/sp2p3
+src/auto/func_0203de9c.c 1.2/sp2p3
+src/auto/func_020c0f38.c 1.2/sp2p3
+src/auto/func_020081f0.cpp 1.2/sp2p3
+src/auto/func_0205347c.c 1.2/sp2p3 -pragma "opt_strength_reduction off"
+src/auto/func_020697bc.cpp 1.2/sp2p3
+src/auto/func_020c8d38.cpp 1.2/sp2p3
+src/auto/func_0202fd30.c 1.2/sp2p3
+src/auto/func_0209cf74.c 1.2/sp2p3
+src/auto/func_0208387c.cpp 1.2/sp2p3
+src/auto/func_02054564.c 1.2/sp2p3
+src/auto/func_020e2e5c.c 1.2/sp3 -nointerworking
+src/auto/func_01ffb104.c 1.2/sp2p3
+src/auto/func_ov000_0214ba40.cpp 1.2/sp2p3
+src/auto/func_01ffbe34.cpp 1.2/sp2p3
+src/auto/func_01ffbf5c.cpp 1.2/sp2p3
+src/auto/main.cpp 1.2/sp2p3
+src/auto/func_01ffc084.cpp 1.2/sp2p3
+src/auto/func_ov010_0214b9a0.c 1.2/sp2p3
+src/auto/func_ov008_0214a0d4.c 1.2/sp2p3
+src/auto/func_ov010_0214ecfc.c 1.2/sp2p3
+src/auto/func_01ffb598.cpp 1.2/sp2p3
+src/auto/func_02089a68.c 1.2/sp2p3
+src/auto/func_ov017_02149b8c.c 1.2/sp2p3
+src/auto/func_ov000_0214a114.cpp 1.2/sp2p3
+src/auto/func_ov010_0214baf0.c 1.2/sp2p3
+src/auto/func_01ffac40.c 1.2/sp2p3 -pragma "opt_propagation off"
+src/auto/func_ov003_0214b454.cpp 1.2/sp2p3
+src/auto/func_ov014_02149d78.cpp 1.2/sp2p3 -pragma "opt_strength_reduction off" -pragma "opt_common_subs off"
+src/auto/func_ov009_02149b70.cpp 1.2/sp2p3
+src/auto/func_ov010_0214e994.c 1.2/sp2p3
+src/auto/func_ov014_0214a254.cpp 1.2/sp2p3
+src/auto/func_0203bca8.c 1.2/sp2p3
+src/auto/func_02050014.c 1.2/sp2p3
+src/auto/func_020d8a70.c 1.2/sp2p3
+src/auto/func_01ffcf38.c 1.2/sp2p3
+src/auto/func_020b96f8.cpp 1.2/sp2p3
+src/auto/func_02015f04.c 1.2/sp2p3
+src/auto/func_020b8da8.cpp 1.2/sp2p3
+src/auto/func_020110d0.cpp 1.2/sp2p3 -pragma "opt_common_subs off"
+src/auto/func_020734a0.c 1.2/sp2p3
+src/auto/func_020fb03c.c 1.2/sp2p3
+src/auto/func_02043ea0.c 1.2/sp2p3
+src/auto/func_020181e4.c 1.2/sp2p3
+src/auto/func_02054f00.cpp 1.2/sp2p3
+src/auto/func_02017380.cpp 1.2/sp2p3
+src/auto/func_0204ccf8.c 1.2/sp2p3
+src/auto/func_020db2fc.c 1.2/sp3
+src/auto/func_020dfa1c.c 1.2/sp3
+src/auto/func_02046944.c 1.2/sp2p3
+src/auto/func_0203cd00.c 1.2/sp2p3
+src/auto/func_0206719c.cpp 1.2/sp2p3
+src/auto/func_01ffb8d0.c 1.2/sp2p3
+src/auto/func_ov013_02149bdc.c 1.2/sp2p3
+src/auto/func_ov000_0214a910.cpp 1.2/sp2p3
+src/auto/func_020ebb68.c 1.2/sp2p3 -nointerworking
+src/auto/func_020ae688.cpp 1.2/sp2p3
+src/auto/func_020044d4.cpp 1.2/sp2p3
+src/auto/func_020e23e4.c 1.2/sp3 -nointerworking
+src/auto/func_02082fe4.c 1.2/sp2p3
+src/auto/func_02024a00.c 1.2/sp2p3
+src/auto/func_020b3cbc.c 1.2/sp2p3
+src/auto/func_020b8994.c 1.2/sp2p3 -pragma "opt_common_subs off"
+src/auto/func_020c1c64.cpp 1.2/sp2p3
+src/auto/func_020b38f8.c 1.2/sp2p3
+src/auto/func_020b79c0.c 1.2/sp2p3
+src/auto/func_020c1d80.cpp 1.2/sp2p3
+src/auto/func_0206c444.cpp 1.2/sp2p3
+src/auto/func_020abad4.cpp 1.2/sp2p3
+src/auto/func_020b3ee8.cpp 1.2/sp2p3
+src/auto/func_020acb90.c 1.2/sp2p3
+src/auto/func_020a2280.cpp 1.2/sp2p3
+src/auto/func_020d5814.c 1.2/sp2p3
+src/auto/func_020eadd8.c 1.2/sp3
+src/auto/func_020cdc00.c 1.2/sp2p3
+src/auto/func_020cda54.c 1.2/sp2p3
+src/auto/func_0200d9cc.cpp 1.2/sp2p3
+src/auto/func_0202b4f4.c 1.2/sp2p3
+src/auto/func_0207fcfc.cpp 1.2/sp2p3
+src/auto/func_0204c76c.c 1.2/sp2p3
+src/auto/func_020074e4.cpp 1.2/sp2p3
+src/auto/func_0202cbfc.cpp 1.2/sp2p3
+src/auto/func_02037184.cpp 1.2/sp2p3
+src/auto/func_0200d800.cpp 1.2/sp2p3
+src/auto/func_020338a0.c 1.2/sp2p3
+src/auto/func_02035138.c 1.2/sp2p3
+src/auto/func_0202a4f8.cpp 1.2/sp2p3
+src/auto/func_020c8164.cpp 1.2/sp2p3 -pragma "opt_propagation off"
+src/auto/func_02061fbc.c 1.2/sp2p3
+src/auto/func_02063178.c 1.2/sp2p3
+src/auto/func_ov016_02149ed4.c 1.2/sp2p3
+src/auto/func_0203e648.c 1.2/sp2p3 -pragma "opt_propagation off"
+src/auto/func_020cdfd8.c 1.2/sp2p3
+src/auto/func_0202c76c.c 1.2/sp2p3
+src/auto/func_01ffc270.c 1.2/sp2p3
+src/auto/func_ov009_0214a814.cpp 1.2/sp2p3
+src/auto/func_ov000_0214aab8.cpp 1.2/b56
+src/auto/func_02046c24.cpp 1.2/sp2p3
+src/auto/func_020b60d8.c 1.2/sp2p3
+src/auto/func_0203be64.cpp 1.2/sp2p3
+src/auto/func_02015980.c 1.2/sp2p3
+src/auto/func_020eb118.c 1.2/sp2p3 -nointerworking
+src/auto/func_020d43ec.c 1.2/sp2p3
+src/auto/func_020bddbc.cpp 1.2/sp2p3
+src/auto/func_01ffba84.cpp 1.2/sp2p3
+src/auto/func_020baa58.c 1.2/sp2p3 -pragma "opt_propagation off"
+src/auto/func_020eb694.c 1.2/sp2p3 -nointerworking
+src/auto/func_020ba1f0.c 1.2/sp2p3
+src/auto/func_020e705c.c 1.2/sp3
+src/auto/func_020dff58.c 1.2/sp2p3 -nointerworking
+src/auto/func_020d6a00.c 1.2/sp2p3
+src/auto/func_020d498c.c 1.2/sp2p3
+src/auto/func_020d2f00.c 1.2/sp2p3 -thumb
+src/auto/func_020d3270.c 1.2/sp2p3 -thumb
+src/auto/func_ov016_0214a15c.c 1.2/sp2p3 -pragma "opt_common_subs off"
+src/auto/func_020dfc24.c 1.2/sp2p3 -nointerworking
+src/auto/func_02056554.cpp 1.2/sp2p3 -pragma "opt_strength_reduction off"
+src/auto/func_020dbdb8.c 1.2/sp2p3 -nointerworking
+src/auto/func_020dcdbc.c 1.2/sp3 -pragma "opt_propagation off"
+src/auto/func_020df1b0.c 1.2/sp2p3 -nointerworking
+src/auto/func_ov003_0214b100.cpp 1.2/sp2p3
+src/auto/func_0204345c.c 1.2/sp2p3
+src/auto/func_02050c08.c 1.2/sp2p3
+src/auto/func_0203d6c0.c 1.2/sp2p3
+src/auto/func_0200dc20.c 1.2/sp2p3
+src/auto/func_02067378.cpp 1.2/sp2p3 -pragma "inline_max_size(10000)"
+src/auto/func_ov014_0214ae8c.cpp 1.2/sp2p3
+src/auto/func_0206f530.c 1.2/sp2p3
+src/auto/func_ov009_0214badc.cpp 1.2/sp2p3
+src/auto/func_ov006_0214a370.cpp 1.2/sp2p3
+src/auto/func_02076f00.cpp 1.2/sp2p3
+src/auto/func_020b3154.cpp 1.2/sp2p3
+src/auto/func_02003b94.c 1.2/sp2p3
+src/auto/func_02057a14.c 1.2/sp2p3
+src/auto/func_0208a13c.c 1.2/sp2p3
+src/auto/func_020682ec.cpp 1.2/sp2p3
+src/auto/func_020d83b0.c 1.2/sp2p3
+src/auto/func_020d7388.c 1.2/sp2p3
+src/auto/func_020d7808.c 1.2/sp2p3
+src/auto/func_020d907c.c 1.2/sp2p3
+src/auto/func_020ea004.c 1.2/sp2p3 -nointerworking
+src/auto/func_020bcf94.cpp 1.2/sp2p3
+src/auto/func_02065ae0.c 1.2/sp2p3
+src/auto/func_02085954.c 1.2/sp2p3
+src/auto/func_02064f18.cpp 1.2/sp2p3
+src/auto/func_0200eb18.c 1.2/sp2p3
+src/auto/func_0200ad3c.c 1.2/sp2p3
+src/auto/func_ov003_0214ab4c.cpp 1.2/sp2p3
+src/auto/func_020c1970.cpp 1.2/sp2p3
+src/auto/func_ov000_0214c000.cpp 1.2/sp2p3
+src/auto/func_020572c8.c 1.2/sp2p3
+src/auto/func_020702e8.cpp 1.2/sp2p3
+src/auto/func_02009874.cpp 1.2/sp2p3
+src/auto/func_0205844c.cpp 1.2/sp2p3
+src/auto/func_02072060.cpp 1.2/sp2p3
+src/auto/func_02088880.c 1.2/sp2p3
+src/auto/func_020038d4.c 1.2/sp2p3
+src/auto/func_0206e8d4.c 1.2/sp2p3
+src/auto/func_ov000_0214c398.cpp 1.2/sp2p3
+src/auto/func_ov009_0214a104.cpp 1.2/sp2p3
+src/auto/func_ov008_0214a830.cpp 1.2/sp2p3
+src/auto/func_ov010_0214aae0.c 1.2/sp2p3
+src/auto/func_020cfd7c.c 1.2/sp2p3
+src/auto/func_02090988.c 1.2/sp2p3
+src/auto/func_0208d360.cpp 1.2/sp2p3
+src/auto/func_0204c0d4.c 1.2/sp2p3
+src/auto/func_020d00fc.c 1.2/sp2p3
+src/auto/func_0208ab54.cpp 1.2/sp2p3 -pragma "inline_max_size(10000)"
+src/auto/func_ov008_0214ab6c.cpp 1.2/sp2p3
+src/auto/func_0208b754.cpp 1.2/sp2p3
+src/auto/func_ov004_0214a318.c 1.2/sp2p3
+src/auto/func_020be8bc.c 1.2/sp2p3
+src/auto/func_0206b6b0.c 1.2/sp2p3
+src/auto/func_ov001_0214a4ac.c 1.2/sp2p3
+src/auto/func_ov001_02149e3c.c 1.2/sp2p3
+src/auto/func_02067cd4.c 1.2/sp2p3
+src/auto/func_ov000_0214dd74.c 1.2/sp2p3 -pragma "opt_strength_reduction off"
+src/auto/func_020ccb48.c 1.2/sp2p3
+src/auto/func_ov005_02149c50.cpp 1.2/sp2p3
+src/auto/func_ov012_02149d74.cpp 1.2/sp2p3
+src/auto/func_020cc54c.c 1.2/sp2p3
+src/auto/func_0204ba60.c 1.2/sp2p3
 src/auto/__sinit_02112834.c 1.2/sp2p3
 src/auto/__sinit_02112b30.c 1.2/sp2p3
 src/auto/__sinit_02112b9c.c 1.2/sp2p3
@@ -3451,7 +3716,6 @@ src/auto/func_020d05b8.cpp 1.2/sp2p3
 src/auto/func_ov008_0214af98.cpp 1.2/sp2p3
 src/auto/func_ov008_0214afa8.cpp 1.2/sp2p3
 src/auto/func_02052c08.c 1.2/sp2p3
-src/auto/func_020734a0.c 1.2/sp2p3
 src/auto/func_020d7afc.c 1.2/sp2p3
 src/auto/func_0203c334.cpp 1.2/sp2p3
 src/auto/func_02031c2c.c 1.2/sp2p3
@@ -3463,9 +3727,6 @@ src/auto/func_02077978.c 1.2/sp2p3
 src/auto/func_ov006_02149fc8.c 1.2/sp2p3
 src/auto/func_02070a3c.c 1.2/sp2p3
 src/auto/func_020a9d30.c 1.2/sp2p3
-src/auto/func_01ffc270.c 1.2/sp2p3
-src/auto/func_020cc54c.c 1.2/sp2p3
-src/auto/func_0206b118.cpp 1.2/sp2p3 -O4,s
 src/auto/func_0200270c.c 1.2/sp2p3
 src/auto/func_020070b0.c 1.2/sp2p3
 src/auto/func_0203c14c.c 1.2/sp2p3

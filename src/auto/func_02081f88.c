@@ -1,26 +1,31 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
-s32 func_02081f88(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_r4;
-    u8 var_r5;
+typedef struct Func02081f88Slot {
+    s32 unk_00;
+    u16 unk_04;
+    u8 unk_06[3];
+    u8 unk_09;
+    u8 unk_0A[0x42];
+} Func02081f88Slot;
 
-    var_r5 = 0;
-loop_1:
-    temp_r4 = (var_r5 * 0x4C) + arg0;
-    if ((M2C_FIELD(temp_r4, u8 *, 0xA41) != 0) && (arg1 == M2C_FIELD(temp_r4, s32 *, 0xA38))) {
-        if (arg2 == -1) {
-            return 1;
+typedef struct Func02081f88Obj {
+    u8 unk_000[0xA38];
+    Func02081f88Slot unk_A38[10];
+} Func02081f88Obj;
+
+s32 func_02081f88(Func02081f88Obj *arg0, s32 arg1, s32 arg2) {
+    u8 i;
+
+    for (i = 0; i < 10; i++) {
+        if (arg0->unk_A38[i].unk_09 != 0 && arg1 == arg0->unk_A38[i].unk_00) {
+            if (arg2 == -1) {
+                return 1;
+            }
+            if (arg2 == arg0->unk_A38[i].unk_04) {
+                return 1;
+            }
         }
-        if (arg2 == M2C_FIELD(temp_r4, u16 *, 0xA3C)) {
-            return 1;
-        }
-        goto block_7;
     }
-block_7:
-    var_r5 += 1;
-    if ((u32) var_r5 >= 0xAU) {
-        return 0;
-    }
-    goto loop_1;
+    return 0;
 }

@@ -2,12 +2,10 @@
 /* func_02065200 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/gx/g3x.c (license: none), reused by
  * tools/donor_match.py */
 typedef unsigned int u32;
-typedef volatile u32 vu32;
 extern void func_020f8144(void);
-extern void func_020f7cdc(volatile void *fifo);
+extern void func_020f7cdc(void *fifo);
 void func_020f8144(void) {
-    func_020f7cdc(((vu32 *) 0x04000400));
-    while ((*(vu32 *) 0x04000600) & 0x8000000) {
+    func_020f7cdc((void *) 0x04000400);
+    while ((*(volatile u32 *) 0x04000600) & 0x8000000) {
     }
 }
-void func_020f7cdc(register volatile void *fifo);

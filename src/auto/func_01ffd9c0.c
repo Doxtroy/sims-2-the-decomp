@@ -1,43 +1,54 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
-M2C_UNK func_020f09a0(M2C_UNK, s32 *, M2C_UNK);     /* extern */
+void func_020f09a0(u32, const u32 *, u32);
+
+typedef struct Func01ffd9c0Obj {
+    u8 *unk_00;
+    u8 unk_04[4];
+    s32 unk_08;
+    u8 unk_0C[0xC];
+    void (*unk_18)(struct Func01ffd9c0Obj *);
+    u8 unk_1C[0x73];
+    u8 unk_8F;
+} Func01ffd9c0Obj;
 
 void func_01ffd9c0(void *arg0) {
-    s32 sp0;
-    s32 temp_r1;
+    Func01ffd9c0Obj *obj = arg0;
+    u32 sp0;
+    s32 flags;
     s32 var_r0;
     u8 var_r4;
 
-    temp_r1 = M2C_FIELD(arg0, volatile s32 *, 8);
-    if (!(temp_r1 & 0x200) && (temp_r1 & 1)) {
-        if (M2C_FIELD(arg0, M2C_UNK(**)(void *), 0x18) != NULL) {
-            var_r4 = M2C_FIELD(arg0, volatile u8 *, 0x8F);
+    flags = obj->unk_08;
+    if (!(flags & 0x200) && (flags & 1)) {
+        if (obj->unk_18 != NULL) {
+            var_r4 = obj->unk_8F;
         } else {
             var_r4 = 0;
         }
         if (var_r4 == 1) {
-            M2C_FIELD(arg0, volatile s32 *, 8) = (s32) (M2C_FIELD(arg0, volatile s32 *, 8) & ~0x40);
-            M2C_FIELD(arg0, M2C_UNK(**)(void *), 0x18)(arg0);
-            if (M2C_FIELD(arg0, M2C_UNK(**)(void *), 0x18) != NULL) {
-                var_r4 = M2C_FIELD(arg0, volatile u8 *, 0x8F);
+            obj->unk_08 &= ~0x40;
+            obj->unk_18(obj);
+            if (obj->unk_18 != NULL) {
+                var_r4 = obj->unk_8F;
             } else {
                 var_r4 = 0;
             }
-            var_r0 = M2C_FIELD(arg0, volatile s32 *, 8) & 0x40;
+            var_r0 = obj->unk_08 & 0x40;
         } else {
             var_r0 = 0;
         }
         if (var_r0 == 0) {
-            sp0 = (s32) M2C_FIELD(M2C_FIELD(arg0, void **, 0), u8 *, 1);
-            if (!(M2C_FIELD(arg0, volatile s32 *, 8) & 0x100)) {
+            sp0 = obj->unk_00[1];
+            if (!(obj->unk_08 & 0x100)) {
                 func_020f09a0(0x14, &sp0, 1);
             }
         }
         if (var_r4 == 3) {
-            M2C_FIELD(arg0, volatile s32 *, 8) = (s32) (M2C_FIELD(arg0, volatile s32 *, 8) & ~0x40);
-            M2C_FIELD(arg0, M2C_UNK(**)(void *), 0x18)(arg0);
+            obj->unk_08 &= ~0x40;
+            obj->unk_18(obj);
         }
     }
-    M2C_FIELD(arg0, void **, 0) = (void *) (M2C_FIELD(arg0, void **, 0) + 2);
+    obj->unk_00 += 2;
 }
