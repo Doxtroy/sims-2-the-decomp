@@ -28045,3 +28045,11 @@ src/auto/func_02017ae8.cpp:
 src/auto/func_020c5c50.c:
     complete
     .text       start:0x020c5c50 end:0x020c5f00
+
+src/auto/func_02086e18.cpp:
+    complete
+    .text       start:0x02086e18 end:0x020870dc
+
+src/auto/func_020c6268.c:
+    complete
+    .text       start:0x020c6268 end:0x020c652c
