@@ -1,64 +1,60 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-typedef struct {
-    s32 x;
-    s32 y;
-} V2;
+typedef struct Func02017E68Fx {
+    s32 v;
+} Func02017E68Fx;
 
-void func_02017e68(void *arg0, u8 arg1, V2 a0, V2 b0) {
-    u8 *o = (u8 *) arg0;
-    s32 t;
-    s32 bx;
-    s32 ax;
-    volatile V2 l1;
-    volatile V2 l2;
-    volatile V2 l3;
-    volatile V2 l4;
+typedef struct Func02017E68Vec {
+    Func02017E68Fx x;
+    Func02017E68Fx y;
+} Func02017E68Vec;
 
-    *(volatile u8 *) (o + 0xA8) = arg1;
-    if (*(volatile u8 *) (o + 0xA8) & 1) {
-        if (((volatile V2 *) &a0)->y < ((volatile V2 *) &b0)->y) {
-            t                   = ((volatile V2 *) &a0)->x;
-            l1.x                = t;
-            *(s32 *) (o + 0x94) = t;
-            *(s32 *) (o + 0x98) = ((volatile V2 *) &b0)->x;
-            t                   = ((volatile V2 *) &a0)->y;
-            l1.y                = t;
-            *(s32 *) (o + 0x9C) = t;
-            *(s32 *) (o + 0xA0) = ((volatile V2 *) &b0)->y;
-            return;
+typedef struct Func02017E68Obj {
+    u8 unk_00[0x94];
+    Func02017E68Fx unk_94;
+    Func02017E68Fx unk_98;
+    Func02017E68Fx unk_9C;
+    Func02017E68Fx unk_A0;
+    u8 unk_A4[4];
+    u8 unk_A8;
+} Func02017E68Obj;
+
+static inline void Func02017E68Set(Func02017E68Fx *d, Func02017E68Fx s) {
+    d->v = s.v;
+}
+
+static inline s32 Func02017E68Get(const Func02017E68Fx *p) {
+    return p->v;
+}
+
+void func_02017e68(void *arg0, u8 arg1, Func02017E68Vec a0, Func02017E68Vec b0) {
+    Func02017E68Obj *o = (Func02017E68Obj *) arg0;
+
+    o->unk_A8 = arg1;
+    if (o->unk_A8 & 1) {
+        if (Func02017E68Get(&a0.y) < b0.y.v) {
+            Func02017E68Set(&o->unk_94, a0.x);
+            o->unk_98 = b0.x;
+            Func02017E68Set(&o->unk_9C, a0.y);
+            o->unk_A0 = b0.y;
         } else {
-            *(s32 *) (o + 0x94) = ((volatile V2 *) &b0)->x;
-            t                   = ((volatile V2 *) &a0)->x;
-            l2.x                = t;
-            *(s32 *) (o + 0x98) = t;
-            *(s32 *) (o + 0x9C) = ((volatile V2 *) &b0)->y;
-            t                   = ((volatile V2 *) &a0)->y;
-            l2.y                = t;
-            *(s32 *) (o + 0xA0) = t;
-            return;
+            o->unk_94 = b0.x;
+            Func02017E68Set(&o->unk_98, a0.x);
+            o->unk_9C = b0.y;
+            Func02017E68Set(&o->unk_A0, a0.y);
+        }
+    } else {
+        if (Func02017E68Get(&a0.x) < b0.x.v) {
+            Func02017E68Set(&o->unk_94, a0.x);
+            o->unk_98 = b0.x;
+            Func02017E68Set(&o->unk_9C, a0.y);
+            o->unk_A0 = b0.y;
+        } else {
+            o->unk_94.v = b0.x.v;
+            Func02017E68Set(&o->unk_98, a0.x);
+            o->unk_9C = b0.y;
+            Func02017E68Set(&o->unk_A0, a0.y);
         }
     }
-    ax = ((volatile V2 *) &a0)->x;
-    bx = ((volatile V2 *) &b0)->x;
-    if (ax < bx) {
-        t                   = ((volatile V2 *) &a0)->x;
-        l3.x                = t;
-        *(s32 *) (o + 0x94) = t;
-        *(s32 *) (o + 0x98) = ((volatile V2 *) &b0)->x;
-        t                   = ((volatile V2 *) &a0)->y;
-        l3.y                = t;
-        *(s32 *) (o + 0x9C) = t;
-        *(s32 *) (o + 0xA0) = ((volatile V2 *) &b0)->y;
-        return;
-    }
-    *(s32 *) (o + 0x94) = bx;
-    t                   = ((volatile V2 *) &a0)->x;
-    l4.x                = t;
-    *(s32 *) (o + 0x98) = t;
-    *(s32 *) (o + 0x9C) = ((volatile V2 *) &b0)->y;
-    t                   = ((volatile V2 *) &a0)->y;
-    l4.y                = t;
-    *(s32 *) (o + 0xA0) = t;
 }

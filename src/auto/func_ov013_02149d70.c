@@ -3,22 +3,22 @@
 
 extern s32 func_020d59bc(s32);
 
-typedef struct Obj {
-    u8 pad0[0x46];
+typedef struct FuncOv01302149D70Obj {
+    u8 unk_00[0x46];
     u16 tile;
-    u8 pad48[8];
+    u8 unk_48[8];
     s32 x;
     s32 y;
-    u8 pad58[0x40];
+    u8 unk_58[0x40];
     s32 count;
     u8 mask[32][32];
-    s32 f49c;
-    s32 f4a0;
-    s32 f4a4;
+    s32 unk_49C;
+    s32 unk_4A0;
+    s32 unk_4A4;
     s32 snd;
-} Obj;
+} FuncOv01302149D70Obj;
 
-void func_ov013_02149d70(Obj *o, s32 x, s32 y) {
+void func_ov013_02149d70(FuncOv01302149D70Obj *o, s32 x, s32 y) {
     s32 cy;
     s32 cx;
     s32 oy;
@@ -48,10 +48,10 @@ void func_ov013_02149d70(Obj *o, s32 x, s32 y) {
                         if (o->snd == -1) {
                             o->snd = func_020d59bc(5);
                         }
-                        o->f4a4 = 8;
+                        o->unk_4A4 = 8;
                         if (o->count-- < 0x155) {
-                            o->f4a0 = 2;
-                            o->f49c = 0x20;
+                            o->unk_4A0 = 2;
+                            o->unk_49C = 0x20;
                         }
                     }
                 }

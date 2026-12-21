@@ -3782,3 +3782,6 @@ src/auto/func_02069a28.cpp 1.2/sp2p3
 src/auto/func_02081c00.cpp 1.2/sp2p3
 src/auto/func_020c0404.c 1.2/sp2p3
 src/auto/func_020cd510.c 1.2/sp2p3
+src/auto/func_ov003_0214dbd8.c 1.2/sp2p3
+src/auto/func_020b8530.c 1.2/sp2p3
+src/auto/func_020d9d04.cpp 1.2/sp2p3

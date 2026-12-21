@@ -28093,3 +28093,11 @@ src/auto/func_020c0404.c:
 src/auto/func_020cd510.c:
     complete
     .text       start:0x020cd510 end:0x020cd814
+
+src/auto/func_020b8530.c:
+    complete
+    .text       start:0x020b8530 end:0x020b8838
+
+src/auto/func_020d9d04.cpp:
+    complete
+    .text       start:0x020d9d04 end:0x020da00c
