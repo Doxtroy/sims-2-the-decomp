@@ -1,46 +1,78 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
-void func_02049028(void *arg0) {
-    volatile s32 sp[16];
 
-    *(s32 *) ((u8 *) arg0 + 0x14) = 0;
-    *(s32 *) ((u8 *) arg0 + 0x18) = 0;
-    *(s32 *) ((u8 *) arg0 + 0x1C) = 0;
-    *(s32 *) ((u8 *) arg0 + 0x20) = 0;
-    *(s32 *) ((u8 *) arg0 + 0x24) = 0;
-    *(s32 *) ((u8 *) arg0 + 0x28) = 0;
-    *(s32 *) ((u8 *) arg0 + 0x2C) = 0;
-    *(s32 *) ((u8 *) arg0 + 0x30) = 0;
-    *(s32 *) ((u8 *) arg0 + 0x34) = 0;
-    *(s32 *) ((u8 *) arg0 + 0x38) = 0;
-    *(s32 *) ((u8 *) arg0 + 0x3C) = 0;
-    *(s32 *) ((u8 *) arg0 + 0x40) = 0;
-    *(u8 *) ((u8 *) arg0 + 0xD)   = 0;
-    *(u8 *) ((u8 *) arg0 + 0xE)   = 0;
-    *(u8 *) ((u8 *) arg0 + 0xF)   = 1;
-    *(u8 *) ((u8 *) arg0 + 0x10)  = 1;
-    sp[0]                         = 0;
-    sp[8]                         = 0;
-    *(s32 *) ((u8 *) arg0 + 0x14) = 0;
-    sp[1]                         = 0;
-    sp[9]                         = 0;
-    *(s32 *) ((u8 *) arg0 + 0x18) = 0;
-    sp[2]                         = 0;
-    sp[10]                        = 0;
-    *(s32 *) ((u8 *) arg0 + 0x20) = 0;
-    sp[3]                         = 0;
-    sp[11]                        = 0;
-    *(s32 *) ((u8 *) arg0 + 0x24) = 0;
-    sp[4]                         = 0x100000;
-    sp[12]                        = 0x100000;
-    *(s32 *) ((u8 *) arg0 + 0x2C) = 0x100000;
-    sp[5]                         = 0xC0000;
-    sp[13]                        = 0xC0000;
-    *(s32 *) ((u8 *) arg0 + 0x30) = 0xC0000;
-    sp[6]                         = 0x100000;
-    sp[14]                        = 0x100000;
-    *(s32 *) ((u8 *) arg0 + 0x38) = 0x100000;
-    sp[7]                         = 0xC0000;
-    sp[15]                        = 0xC0000;
-    *(s32 *) ((u8 *) arg0 + 0x3C) = 0xC0000;
+typedef struct Func02049028Fx {
+    s32 v;
+} Func02049028Fx;
+
+typedef struct Func02049028Vec {
+    Func02049028Fx x;
+    Func02049028Fx y;
+    Func02049028Fx z;
+} Func02049028Vec;
+
+typedef struct Func02049028Obj {
+    u8 unk_00[0xD];
+    u8 unk_0D;
+    u8 unk_0E;
+    u8 unk_0F;
+    u8 unk_10;
+    Func02049028Vec unk_14;
+    Func02049028Vec unk_20;
+    Func02049028Vec unk_2C;
+    Func02049028Vec unk_38;
+} Func02049028Obj;
+
+static inline void Func02049028Init(Func02049028Fx *p, s32 v) {
+    p->v = v;
+}
+
+static inline s32 Func02049028Get(Func02049028Fx b) {
+    return b.v;
+}
+
+void func_02049028(void *arg0) {
+    Func02049028Obj *obj = arg0;
+    Func02049028Fx x0;
+    Func02049028Fx y0;
+    Func02049028Fx x1;
+    Func02049028Fx y1;
+    Func02049028Fx x2;
+    Func02049028Fx y2;
+    Func02049028Fx x3;
+    Func02049028Fx y3;
+
+    obj->unk_14.x.v = 0;
+    obj->unk_14.y.v = 0;
+    obj->unk_14.z.v = 0;
+    obj->unk_20.x.v = 0;
+    obj->unk_20.y.v = 0;
+    obj->unk_20.z.v = 0;
+    obj->unk_2C.x.v = 0;
+    obj->unk_2C.y.v = 0;
+    obj->unk_2C.z.v = 0;
+    obj->unk_38.x.v = 0;
+    obj->unk_38.y.v = 0;
+    obj->unk_38.z.v = 0;
+    obj->unk_0D     = 0;
+    obj->unk_0E     = 0;
+    obj->unk_0F     = 1;
+    obj->unk_10     = 1;
+
+    Func02049028Init(&x0, 0);
+    obj->unk_14.x.v = Func02049028Get(x0);
+    Func02049028Init(&y0, 0);
+    obj->unk_14.y.v = Func02049028Get(y0);
+    Func02049028Init(&x1, 0);
+    obj->unk_20.x.v = Func02049028Get(x1);
+    Func02049028Init(&y1, 0);
+    obj->unk_20.y.v = Func02049028Get(y1);
+    Func02049028Init(&x2, 0x100000);
+    obj->unk_2C.x.v = Func02049028Get(x2);
+    Func02049028Init(&y2, 0xC0000);
+    obj->unk_2C.y.v = Func02049028Get(y2);
+    Func02049028Init(&x3, 0x100000);
+    obj->unk_38.x.v = Func02049028Get(x3);
+    Func02049028Init(&y3, 0xC0000);
+    obj->unk_38.y.v = Func02049028Get(y3);
 }

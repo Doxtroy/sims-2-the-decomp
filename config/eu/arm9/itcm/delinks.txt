@@ -260,3 +260,7 @@ src/auto/func_01ffba84.cpp:
 src/auto/func_01ff9394.c:
     complete
     .text       start:0x01ff9394 end:0x01ff9620
+
+src/auto/func_01ff8e0c.c:
+    complete
+    .text       start:0x01ff8e0c end:0x01ff90e8

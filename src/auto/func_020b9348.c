@@ -1,27 +1,27 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-typedef struct E {
+typedef struct Func020b9348Ent {
     u16 id;
     u16 val;
-    u16 pad;
-} E;
+    u16 unk_04;
+} Func020b9348Ent;
 
-typedef struct S8 {
+typedef struct Func020b9348Slot {
     s32 a;
     u16 b;
-} S8;
+} Func020b9348Slot;
 
-typedef struct O {
-    u8 p0[4];
+typedef struct Func020b9348Obj {
+    u8 unk_00[4];
     u8 sub[0x58];
     u8 *res;
-    u8 p60[8];
-    E *ent;
-    S8 f6c;
-    S8 f74;
-    S8 f7c;
-    S8 arr[4];
+    u8 unk_60[8];
+    Func020b9348Ent *ent;
+    Func020b9348Slot f6c;
+    Func020b9348Slot f74;
+    Func020b9348Slot f7c;
+    Func020b9348Slot arr[4];
     s32 fa4;
     s32 fa8;
     u16 b0 : 1;
@@ -36,14 +36,14 @@ typedef struct O {
     u16 count;
     u16 cur;
     u16 last;
-} O;
+} Func020b9348Obj;
 
 extern void func_020b8e94(void *, u16, void *, s32);
 extern void func_020ee640(void *, s32);
 extern void func_020b8e58(void *);
 extern void func_020ee564(void *, s32);
 
-static inline s32 Find(O *o, u32 id) {
+static inline s32 Find(Func020b9348Obj *o, u32 id) {
     s32 i;
     for (i = 0; i < o->count; i++) {
         if (id == o->ent[i].id) {
@@ -53,11 +53,10 @@ static inline s32 Find(O *o, u32 id) {
     return o->count;
 }
 
-void func_020b9348(O *o, u32 id, u8 a2, s32 a3, u8 a4) {
-    E *ent;
+void func_020b9348(Func020b9348Obj *o, u32 id, u8 a2, s32 a3, u8 a4) {
+    Func020b9348Ent *ent;
     s32 i;
     u8 *res;
-    s32 n;
     s32 k;
 
     ent = o->ent;
