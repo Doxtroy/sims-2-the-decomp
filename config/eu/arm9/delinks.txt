@@ -28033,3 +28033,15 @@ src/auto/func_020230f4.cpp:
 src/auto/func_0206d438.cpp:
     complete
     .text       start:0x0206d438 end:0x0206d6e0
+
+src/auto/func_020932e0.cpp:
+    complete
+    .text       start:0x020932e0 end:0x02093588
+
+src/auto/func_02017ae8.cpp:
+    complete
+    .text       start:0x02017ae8 end:0x02017d98
+
+src/auto/func_020c5c50.c:
+    complete
+    .text       start:0x020c5c50 end:0x020c5f00

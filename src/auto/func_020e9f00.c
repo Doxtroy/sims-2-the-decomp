@@ -11,13 +11,14 @@ s32 func_0210d92c();
 s32 func_0210f2b4(s32);
 
 void func_020e9f00(s32 arg0, void *arg1, s32 *arg2) {
+    s32 *ip = arg1; /* FFT work area: [0] = size of the twiddle table, [1] = size of the cosine table built here */
     s32 i;
     s32 temp_r7;
     s32 temp_r6;
     s32 t;
     s32 r5;
 
-    *(s32 *) ((u8 *) arg1 + 4) = arg0;
+    ip[1] = arg0;
     if (arg0 <= 1) {
         return;
     }
