@@ -1,52 +1,42 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
-
+void func_0206466c(s32, s32, s32);
+extern u8 *data_0213e434;
 typedef struct {
-    u8 pad0[0x44d4];
-    s32 t44d4;
-    u8 pad44d8[0x480c - 0x44d8];
-    s32 now;
-} G;
-
+    u8 a, b;
+} P2;
 typedef struct {
-    u8 id;
-    u8 val;
-} Pair;
-
-typedef struct {
-    u8 pad0[0x218];
-    u32 bits[2];
-    u8 pad220[0x336 - 0x220];
-    Pair pairs[1];
-} Obj;
-
-extern G *data_0213e434;
-
-void func_0206466c(G *g, s32 a, s32 b);
-
-static inline s32 Lookup(Obj *o, s32 id) {
-    s32 j;
-    for (j = 0; j < 1; j++) {
-        if (id == o->pairs[j].id) {
-            return o->pairs[j].val;
+    u8 unk_000[0x336];
+    P2 e[2];
+} SS;
+static inline u32 look(SS *base, s32 key) {
+    s32 i;
+    for (i = 0; i < 1; i++) {
+        if (key == base->e[i].a) {
+            return base->e[i].b;
         }
     }
     return 0x58;
 }
-
-void func_020734a0(Obj *o, s32 id, s32 on) {
-    s32 c;
-
-    o->bits[id >> 5] = (o->bits[id >> 5] & ~(1 << (id & 31))) | (on << (id & 31));
-    c                = Lookup(o, id);
-    if (c != 0x58) {
-        func_0206466c(data_0213e434, c, 1);
-        if (id == o->pairs[0].id) {
-            o->pairs[0].id  = 0x21;
-            o->pairs[0].val = 0x58;
+static inline void setbit(u32 *a, s32 n, s32 v) {
+    a[n >> 5] = (~(1 << (n & 0x1F)) & a[n >> 5]) | (v << (n & 0x1F));
+}
+void func_020734a0(u8 *arg0, s32 arg1, s32 arg2) {
+    u32 v;
+    setbit((u32 *) (arg0 + 0x218), arg1, arg2);
+    v = look((SS *) arg0, arg1);
+    if (v != 0x58) {
+        func_0206466c((s32) data_0213e434, v, 1);
+        if (arg1 == arg0[0x336]) {
+            arg0[0x336] = 0x21;
+            arg0[0x337] = 0x58;
         }
     }
-    if (id == 0x1c && on != 0) {
-        data_0213e434->t44d4 = data_0213e434->now;
+    if (arg1 != 0x1C) {
+        return;
+    }
+    if (arg2 != 0) {
+        u8 *d                 = data_0213e434;
+        *(s32 *) (d + 0x44D4) = *(s32 *) (d + 0x480C);
     }
 }
