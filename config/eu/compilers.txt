@@ -3741,3 +3741,5 @@ src/auto/func_ov017_0214aca0.cpp 1.2/sp2p3
 src/auto/func_0206a564.cpp 1.2/sp2p3
 src/auto/func_02076230.cpp 1.2/sp2p3
 src/auto/func_02095534.cpp 1.2/sp2p3 -pragma "opt_common_subs off"
+src/auto/func_ov000_0214d3d0.c 1.2/sp2p3 -pragma "opt_strength_reduction off"
+src/auto/func_0206da38.c 1.2/sp2p3
