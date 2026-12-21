@@ -3458,3 +3458,8 @@ src/auto/func_02031c2c.c 1.2/sp2p3
 src/auto/func_0201cd00.c 1.2/sp2p3
 src/auto/func_020b6948.c 1.2/sp2p3
 src/auto/func_020cb238.c 1.2/sp2p3
+src/auto/func_02077678.c 1.2/sp2p3 -pragma "opt_propagation off"
+src/auto/func_02077978.c 1.2/sp2p3
+src/auto/func_ov006_02149fc8.c 1.2/sp2p3
+src/auto/func_02070a3c.c 1.2/sp2p3
+src/auto/func_020a9d30.c 1.2/sp2p3

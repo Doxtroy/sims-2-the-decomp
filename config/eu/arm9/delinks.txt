@@ -27061,3 +27061,19 @@ src/auto/func_020b6948.c:
 src/auto/func_020cb238.c:
     complete
     .text       start:0x020cb238 end:0x020cb7b8
+
+src/auto/func_02077678.c:
+    complete
+    .text       start:0x02077678 end:0x02077824
+
+src/auto/func_02077978.c:
+    complete
+    .text       start:0x02077978 end:0x02077a2c
+
+src/auto/func_02070a3c.c:
+    complete
+    .text       start:0x02070a3c end:0x02070b54
+
+src/auto/func_020a9d30.c:
+    complete
+    .text       start:0x020a9d30 end:0x020aa030
