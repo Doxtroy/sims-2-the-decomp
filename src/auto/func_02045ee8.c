@@ -1,29 +1,39 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+
+typedef struct Func02045EE8Node {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ struct Func02045EE8Node *next;
+    /* 0x08 */ u8 unk_08[0xC];
+} Func02045EE8Node; /* size 0x14 */
+
+typedef struct Func02045EE8Obj {
+    /* 0x00 */ u8 unk_00[0x20];
+    /* 0x20 */ Func02045EE8Node *head;
+    /* 0x24 */ Func02045EE8Node *tail;
+    /* 0x28 */ u16 unk_28;
+    /* 0x2A */ u8 unk_2A[8];
+    /* 0x32 */ u8 nodeCount;
+    /* 0x33 */ u8 unk_33;
+    /* 0x34 */ Func02045EE8Node *nodes[1]; /* indexed by the second argument, real length unknown */
+} Func02045EE8Obj;
+
 s32 func_02045ee8(void *arg0, s32 arg1) {
-    u8 *temp_ip;
-    s32 *temp_r6;
-    s32 *var_r5;
-    s32 temp_r3;
-    u16 var_r2;
-    void *temp_r4;
-    temp_r4                       = (u8 *) arg0 + (arg1 * 4);
-    var_r5                        = M2C_FIELD(temp_r4, s32 **, 0x34);
-    M2C_FIELD(arg0, s32 **, 0x20) = var_r5;
-    *var_r5                       = 0;
-    var_r2                        = 1;
-    if ((s32) M2C_FIELD(arg0, u8 *, 0x32) > 1) {
-        do {
-            temp_r3                       = var_r2 * 0x14;
-            temp_ip                       = (u8 *) M2C_FIELD(temp_r4, s32 **, 0x34);
-            temp_r6                       = var_r5;
-            *(s32 *) (temp_ip + temp_r3)  = 0;
-            var_r5                        = (s32 *) (temp_ip + temp_r3);
-            M2C_FIELD(temp_r6, s32 **, 4) = var_r5;
-            var_r2 += 1;
-        } while ((s32) var_r2 < (s32) M2C_FIELD(arg0, u8 *, 0x32));
+    Func02045EE8Obj *obj = arg0;
+    Func02045EE8Node *prev;
+    Func02045EE8Node *node;
+    u16 i;
+
+    node         = obj->nodes[arg1];
+    obj->head    = node;
+    node->unk_00 = 0;
+    for (i = 1; i < obj->nodeCount; i++) {
+        prev         = node;
+        node         = &obj->nodes[arg1][i];
+        node->unk_00 = 0;
+        prev->next   = node;
     }
-    M2C_FIELD(arg0, s32 **, 0x24) = var_r5;
-    M2C_FIELD(arg0, u16 *, 0x28)  = (u16) (M2C_FIELD(arg0, u16 *, 0x28) + M2C_FIELD(arg0, u8 *, 0x32));
+    obj->tail = node;
+    obj->unk_28 += obj->nodeCount;
     return 1;
 }
