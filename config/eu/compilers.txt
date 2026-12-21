@@ -3637,3 +3637,5 @@ src/auto/func_02067cd4.c 1.2/sp2p3
 src/auto/func_ov000_0214dd74.c 1.2/sp2p3 -pragma "opt_strength_reduction off"
 src/auto/func_020ccb48.c 1.2/sp2p3
 src/auto/func_ov005_02149c50.cpp 1.2/sp2p3
+src/auto/func_ov012_02149d74.cpp 1.2/sp2p3
+src/auto/func_020cc54c.c 1.2/sp2p3
