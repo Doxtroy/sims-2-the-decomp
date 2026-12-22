@@ -1,40 +1,40 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-typedef struct Ent {
-    u8 pad[9];
+typedef struct FuncOv013_02149bdcEnt {
+    u8 unk_00[9];
     u8 state;
-    u8 pad2[2];
-} Ent;
+    u8 unk_0A[2];
+} FuncOv013_02149bdcEnt;
 
-typedef struct Mgr {
-    u8 pad[0x24];
-    Ent ent[15];
+typedef struct FuncOv013_02149bdcMgr {
+    u8 unk_00[0x24];
+    FuncOv013_02149bdcEnt ent[15];
     u16 count;
-    u8 pad2[2];
-    u8 xdc;
-    u8 pad3;
-    u16 xde;
-} Mgr;
+    u8 unk_DA[2];
+    u8 unk_DC;
+    u8 unk_DD;
+    u16 unk_DE;
+} FuncOv013_02149bdcMgr;
 
-typedef struct Obj {
-    u8 pad0[0xa];
+typedef struct FuncOv013_02149bdcObj {
+    u8 unk_00[0xA];
     u16 idx;
-    u8 pad1[0x46 - 0xc];
+    u8 unk_0C[0x3A];
     u16 tile;
-    u8 pad2[0x49c - 0x48];
+    u8 unk_48[0x454];
     s32 timer;
     s32 state;
     s32 wait;
     s32 snd;
-    Mgr *mgr;
-} Obj;
+    FuncOv013_02149bdcMgr *mgr;
+} FuncOv013_02149bdcObj;
 
 void func_020d5604(s32);
 void func_020d59bc(s32);
-void func_02017454(Obj *);
+void func_02017454(FuncOv013_02149bdcObj *);
 
-void func_ov013_02149bdc(Obj *o) {
+void func_ov013_02149bdc(FuncOv013_02149bdcObj *o) {
     s32 d;
     s32 k;
     s32 x;
@@ -66,8 +66,8 @@ void func_ov013_02149bdc(Obj *o) {
         }
         if (o->timer-- == 0) {
             o->state                  = 3;
-            o->mgr->xdc               = 0;
-            o->mgr->xde               = 0xffff;
+            o->mgr->unk_DC            = 0;
+            o->mgr->unk_DE            = 0xffff;
             o->mgr->ent[o->idx].state = 2;
             o->mgr->count++;
         }

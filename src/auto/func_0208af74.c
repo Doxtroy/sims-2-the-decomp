@@ -1,21 +1,46 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+
+typedef struct Func0208af74Obj {
+    u32 unk_00;
+    u32 unk_04;
+    u8 unk_08;
+    u8 unk_09;
+    u8 unk_0A[0x2];
+    u32 unk_0C;
+    u32 unk_10;
+    u8 unk_14;
+    u8 unk_15;
+    u8 unk_16[0x2];
+    u32 unk_18;
+    u16 unk_1C;
+    u8 unk_1E;
+    u8 unk_1F;
+    u8 unk_20;
+    u8 unk_21;
+    u8 unk_22;
+    u8 unk_23;
+    u32 unk_24;
+} Func0208af74Obj;
+
 void func_0208af74(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0)    = 0x1000;
-    M2C_FIELD(arg0, u32 *, 4)    = 0;
-    M2C_FIELD(arg0, u8 *, 8)     = 0;
-    M2C_FIELD(arg0, u8 *, 9)     = 0;
-    M2C_FIELD(arg0, u32 *, 0xC)  = 0;
-    M2C_FIELD(arg0, u32 *, 0x10) = 0;
-    M2C_FIELD(arg0, u8 *, 0x14)  = 1;
-    M2C_FIELD(arg0, u8 *, 0x15)  = 1;
-    M2C_FIELD(arg0, u32 *, 0x18) = 0;
-    M2C_FIELD(arg0, u16 *, 0x1C) = 0xFFFF;
-    M2C_FIELD(arg0, u8 *, 0x1E)  = 0;
-    M2C_FIELD(arg0, u8 *, 0x1F)  = 0;
-    M2C_FIELD(arg0, u8 *, 0x20)  = 0;
-    M2C_FIELD(arg0, u8 *, 0x21)  = 0;
-    M2C_FIELD(arg0, u8 *, 0x22)  = 1;
-    M2C_FIELD(arg0, u8 *, 0x23)  = 0;
-    M2C_FIELD(arg0, u32 *, 0x24) = 0;
+    Func0208af74Obj *obj = arg0;
+
+    obj->unk_00 = 0x1000;
+    obj->unk_04 = 0;
+    obj->unk_08 = 0;
+    obj->unk_09 = 0;
+    obj->unk_0C = 0;
+    obj->unk_10 = 0;
+    obj->unk_14 = 1;
+    obj->unk_15 = 1;
+    obj->unk_18 = 0;
+    obj->unk_1C = 0xFFFF;
+    obj->unk_1E = 0;
+    obj->unk_1F = 0;
+    obj->unk_20 = 0;
+    obj->unk_21 = 0;
+    obj->unk_22 = 1;
+    obj->unk_23 = 0;
+    obj->unk_24 = 0;
 }

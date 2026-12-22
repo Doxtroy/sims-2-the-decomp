@@ -3,9 +3,17 @@
 
 M2C_UNK func_02045a3c();                         /* extern */
 
+typedef struct Func0209B724Obj {
+    u8 unk_00[0x34];
+    u8 unk_34[0x34];
+    s8 unk_68;
+} Func0209B724Obj;
+
 void *func_0209b724(void *arg0) {
-    func_02045a3c();
-    func_02045a3c(arg0 + 0x34);
-    M2C_FIELD(arg0, s8 *, 0x68) = 0;
-    return arg0;
+    Func0209B724Obj *obj = arg0;
+
+    func_02045a3c(obj);
+    func_02045a3c(obj->unk_34);
+    obj->unk_68 = 0;
+    return obj;
 }

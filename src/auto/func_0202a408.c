@@ -1,21 +1,22 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-typedef struct {
-    u32 a, b, c;
-} V3;
+typedef struct Func0202a408Fx {
+    u32 v;
+} Func0202a408Fx;
 
-void func_0202a408(V3 *arg0, V3 *arg1) {
-    volatile u32 sp0[4];
-    u32 t;
+typedef struct Func0202a408Vec {
+    Func0202a408Fx x;
+    Func0202a408Fx y;
+    Func0202a408Fx z;
+} Func0202a408Vec;
 
-    t       = arg1->a;
-    sp0[0]  = t;
-    arg0->a = t;
-    t       = arg1->b;
-    sp0[1]  = t;
-    arg0->b = t;
-    t       = arg1->c;
-    sp0[2]  = t;
-    arg0->c = t;
+static inline u32 Func0202a408Get(Func0202a408Fx b) {
+    return b.v;
+}
+
+void func_0202a408(Func0202a408Vec *arg0, Func0202a408Vec *arg1) {
+    arg0->x.v = Func0202a408Get(arg1->x);
+    arg0->y.v = Func0202a408Get(arg1->y);
+    arg0->z.v = Func0202a408Get(arg1->z);
 }

@@ -1,12 +1,19 @@
 #include "m2c.h"
 
-void func_0205f3e8(void *arg0) {
-    s32 *var_r3;
+typedef struct Func0205F3E8Obj {
+    u8 unk_00[0x2C];
+    s32 unk_2C[33];
+    s32 unk_B0;
+} Func0205F3E8Obj;
 
-    var_r3 = arg0 + 0x2C;
+void func_0205f3e8(void *arg0) {
+    Func0205F3E8Obj *obj = arg0;
+    s32 *p;
+
+    p = obj->unk_2C;
     do {
-        *var_r3 = 0x80000000;
-        var_r3  = (s32 *) ((s8 *) var_r3 + 4);
-    } while (var_r3 != (arg0 + 0xB0));
-    M2C_FIELD(arg0, s32 *, 0xB0) = 0x80000000;
+        *p = 0x80000000;
+        p++;
+    } while (p != &obj->unk_B0);
+    obj->unk_B0 = 0x80000000;
 }
