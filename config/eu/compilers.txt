@@ -3853,3 +3853,4 @@ src/auto/func_0203172c.c 1.2/sp2p3
 src/auto/func_020bf8f0.c 1.2/sp2p3 -pragma "opt_dead_assignments off"
 src/auto/func_020d0858.c 1.2/sp2p3 -thumb
 src/auto/func_020dc6e8.c 1.2/sp2p3 -nointerworking
+src/auto/func_02059088.c 1.2/sp2p3
