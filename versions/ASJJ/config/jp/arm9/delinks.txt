@@ -26458,3 +26458,147 @@ src/auto/func_02092e3c.cpp:
 src/auto/main.cpp:
     complete
     .text       start:0x02000b20 end:0x02001104
+
+src/auto/CpuSet.c:
+    complete
+    .text       start:0x0200043a end:0x0200043e
+
+src/auto/CpuFastSet.c:
+    complete
+    .text       start:0x020005d2 end:0x020005d6
+
+src/auto/BitUnPack.c:
+    complete
+    .text       start:0x02000572 end:0x02000576
+
+src/auto/Div.c:
+    complete
+    .text       start:0x020003d0 end:0x020003d4
+
+src/auto/GetCRC16.c:
+    complete
+    .text       start:0x02000510 end:0x02000514
+
+src/auto/Halt.c:
+    complete
+    .text       start:0x02000082 end:0x02000086
+
+src/auto/HuffUnCompReadByCallback.c:
+    complete
+    .text       start:0x020002b2 end:0x020002b6
+
+src/auto/IsDebugger.c:
+    complete
+    .text       start:0x0200038c end:0x02000390
+
+src/auto/LZ77UnCompReadByCallbackWrite16bit.c:
+    complete
+    .text       start:0x020000e4 end:0x020000e8
+
+src/auto/IntrWait.c:
+    complete
+    .text       start:0x02000786 end:0x0200078a
+
+src/auto/LZ77UnCompReadNormalWrite8bit.c:
+    complete
+    .text       start:0x0200015e end:0x02000162
+
+src/auto/RLUnCompReadByCallbackWrite16bit.c:
+    complete
+    .text       start:0x020001b6 end:0x020001ba
+
+src/auto/Mod.c:
+    complete
+    .text       start:0x0200063c end:0x02000642
+
+src/auto/RLUnCompReadNormalWrite8bit.c:
+    complete
+    .text       start:0x0200049c end:0x020004a0
+
+src/auto/SoftReset.c:
+    complete
+    .text       start:0x02000320 end:0x02000324
+
+src/auto/Sqrt.c:
+    complete
+    .text       start:0x02000236 end:0x0200023a
+
+src/auto/WaitByLoop.c:
+    complete
+    .text       start:0x020006bc end:0x020006c0
+
+src/auto/VBlankIntrWait.c:
+    complete
+    .text       start:0x02000718 end:0x0200071e
+
+src/auto/func_02014ea4.cpp:
+    complete
+    .text       start:0x02014ea4 end:0x02014fc4
+
+src/auto/func_02044e30.cpp:
+    complete
+    .text       start:0x02044e30 end:0x02044fb8
+
+src/auto/func_020405d8.c:
+    complete
+    .text       start:0x020405d8 end:0x02040600
+
+src/auto/func_0206423c.c:
+    complete
+    .text       start:0x0206423c end:0x02064254
+
+src/auto/func_0201cce8.c:
+    complete
+    .text       start:0x0201cce8 end:0x0201cfdc
+
+src/auto/func_020646f8.c:
+    complete
+    .text       start:0x020646f8 end:0x02064720
+
+src/auto/func_02064720.c:
+    complete
+    .text       start:0x02064720 end:0x02064758
+
+src/auto/func_020826e4.c:
+    complete
+    .text       start:0x020826e4 end:0x02082764
+
+src/auto/func_02083378.cpp:
+    complete
+    .text       start:0x02083378 end:0x020834b8
+
+src/auto/func_020834b8.c:
+    complete
+    .text       start:0x020834b8 end:0x020834fc
+
+src/auto/func_02083be4.c:
+    complete
+    .text       start:0x02083be4 end:0x02083c28
+
+src/auto/func_020834fc.c:
+    complete
+    .text       start:0x020834fc end:0x02083524
+
+src/auto/func_02083c28.c:
+    complete
+    .text       start:0x02083c28 end:0x02083c90
+
+src/auto/func_02089c40.cpp:
+    complete
+    .text       start:0x02089c40 end:0x02089cac
+
+src/auto/func_020a39e4.cpp:
+    complete
+    .text       start:0x020a39e4 end:0x020a3bd4
+
+src/auto/func_020a3bd4.cpp:
+    complete
+    .text       start:0x020a3bd4 end:0x020a3d50
+
+src/auto/func_020b88dc.cpp:
+    complete
+    .text       start:0x020b88dc end:0x020b898c
+
+src/auto/func_020bb238.cpp:
+    complete
+    .text       start:0x020bb238 end:0x020bb448
