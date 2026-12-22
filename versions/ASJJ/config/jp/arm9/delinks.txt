@@ -25162,3 +25162,39 @@ src/auto/func_02111a68.c:
 src/auto/func_02111d14.c:
     complete
     .text       start:0x02111d14 end:0x02111d30
+
+src/auto/func_0201721c.c:
+    complete
+    .text       start:0x0201721c end:0x02017220
+
+src/auto/func_02004324.c:
+    complete
+    .text       start:0x02004324 end:0x02004328
+
+src/auto/AutoloadCallback.c:
+    complete
+    .text       start:0x02000a10 end:0x02000a14
+
+src/auto/func_02017220.c:
+    complete
+    .text       start:0x02017220 end:0x02017224
+
+src/auto/func_0200a97c.c:
+    complete
+    .text       start:0x0200a97c end:0x0200a980
+
+src/auto/func_020042ec.c:
+    complete
+    .text       start:0x020042ec end:0x020042f0
+
+src/auto/func_02043184.c:
+    complete
+    .text       start:0x02043184 end:0x02043188
+
+src/auto/__FindExceptionTable.c:
+    complete
+    .text       start:0x0210ffe4 end:0x02110004
+
+src/auto/func_0200ccd8.cpp:
+    complete
+    .text       start:0x0200ccd8 end:0x0200d014
