@@ -3850,3 +3850,4 @@ src/auto/func_0208d898.c 1.2/sp2p3
 src/auto/func_ov003_0214e648.c 1.2/sp2p3
 src/auto/func_02091834.c 1.2/sp2p3
 src/auto/func_0203172c.c 1.2/sp2p3
+src/auto/func_020bf8f0.c 1.2/sp2p3 -pragma "opt_dead_assignments off"
