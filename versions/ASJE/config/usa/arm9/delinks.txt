@@ -26974,3 +26974,103 @@ src/auto/func_020d9bc8.cpp:
 src/auto/main.cpp:
     complete
     .text       start:0x02000b20 end:0x02001104
+
+src/auto/CpuSet.c:
+    complete
+    .text       start:0x020000ec end:0x020000f0
+
+src/auto/Div.c:
+    complete
+    .text       start:0x020003d6 end:0x020003da
+
+src/auto/BitUnPack.c:
+    complete
+    .text       start:0x020005f4 end:0x020005f8
+
+src/auto/CpuFastSet.c:
+    complete
+    .text       start:0x02000376 end:0x0200037a
+
+src/auto/GetCRC16.c:
+    complete
+    .text       start:0x0200079e end:0x020007a2
+
+src/auto/Halt.c:
+    complete
+    .text       start:0x020002ac end:0x020002b0
+
+src/auto/IntrWait.c:
+    complete
+    .text       start:0x020006c4 end:0x020006c8
+
+src/auto/LZ77UnCompReadNormalWrite8bit.c:
+    complete
+    .text       start:0x0200007c end:0x02000080
+
+src/auto/IsDebugger.c:
+    complete
+    .text       start:0x02000444 end:0x02000448
+
+src/auto/Mod.c:
+    complete
+    .text       start:0x020004b2 end:0x020004b8
+
+src/auto/LZ77UnCompReadByCallbackWrite16bit.c:
+    complete
+    .text       start:0x0200023c end:0x02000240
+
+src/auto/HuffUnCompReadByCallback.c:
+    complete
+    .text       start:0x02000740 end:0x02000744
+
+src/auto/RLUnCompReadNormalWrite8bit.c:
+    complete
+    .text       start:0x0200050e end:0x02000512
+
+src/auto/SoftReset.c:
+    complete
+    .text       start:0x02000320 end:0x02000324
+
+src/auto/RLUnCompReadByCallbackWrite16bit.c:
+    complete
+    .text       start:0x020001bc end:0x020001c0
+
+src/auto/VBlankIntrWait.c:
+    complete
+    .text       start:0x02000152 end:0x02000158
+
+src/auto/Sqrt.c:
+    complete
+    .text       start:0x02000582 end:0x02000586
+
+src/auto/WaitByLoop.c:
+    complete
+    .text       start:0x0200065c end:0x02000660
+
+src/auto/func_02011cdc.cpp:
+    complete
+    .text       start:0x02011cdc end:0x02011e04
+
+src/auto/func_0203cf38.c:
+    complete
+    .text       start:0x0203cf38 end:0x0203cfa8
+
+src/auto/func_02044da4.cpp:
+    complete
+    .text       start:0x02044da4 end:0x02044f2c
+
+src/auto/func_0202a9c8.cpp:
+    complete
+    .text       start:0x0202a9c8 end:0x0202ac68
+
+src/auto/func_02068274.cpp:
+    complete
+    .text       start:0x02068274 end:0x02068d9c
+
+src/auto/func_020b8ce0.cpp:
+    complete
+    .text       start:0x020b8ce0 end:0x020b8d90
+
+src/auto/func_020bb63c.cpp:
+    complete
+    .text       start:0x020bb63c end:0x020bb84c
