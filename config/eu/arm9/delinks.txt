@@ -28173,3 +28173,19 @@ src/auto/func_02006d70.cpp:
 src/auto/func_02089dfc.cpp:
     complete
     .text       start:0x02089dfc end:0x0208a13c
+
+src/auto/func_020c1628.cpp:
+    complete
+    .text       start:0x020c1628 end:0x020c1970
+
+src/auto/func_0207f2e8.cpp:
+    complete
+    .text       start:0x0207f2e8 end:0x0207f63c
+
+src/auto/func_02054ba8.cpp:
+    complete
+    .text       start:0x02054ba8 end:0x02054f00
+
+src/auto/func_02024c9c.c:
+    complete
+    .text       start:0x02024c9c end:0x02024ff8
