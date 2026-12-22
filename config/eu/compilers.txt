@@ -3870,3 +3870,4 @@ src/auto/func_0209c18c.c 1.2/sp2p3 -pragma "opt_common_subs off" -pragma "opt_lo
 src/auto/func_0204953c.c 1.2/sp2p3 -pragma "opt_dead_assignments off"
 src/auto/func_0204b718.cpp 1.2/sp2p3
 src/auto/func_020a8698.c 1.2/sp2p3
+src/auto/func_020d64d0.cpp 1.2/sp2p3
