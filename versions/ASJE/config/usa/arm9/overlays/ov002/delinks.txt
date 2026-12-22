@@ -139,3 +139,7 @@ src/auto/func_ov002_0214b1fc.c:
 src/auto/func_ov002_02149a00.c:
     complete
     .text       start:0x02149a00 end:0x02149a1c
+
+src/auto/func_ov002_0214b5b8.c:
+    complete
+    .text       start:0x0214b5b8 end:0x0214bf90

@@ -26274,3 +26274,79 @@ src/auto/func_021124f0.c:
 src/auto/func_0211251c.c:
     complete
     .text       start:0x0211251c end:0x02112540
+
+src/auto/func_020042ec.c:
+    complete
+    .text       start:0x020042ec end:0x020042f0
+
+src/auto/func_02017220.c:
+    complete
+    .text       start:0x02017220 end:0x02017224
+
+src/auto/AutoloadCallback.c:
+    complete
+    .text       start:0x02000a10 end:0x02000a14
+
+src/auto/func_02015334.c:
+    complete
+    .text       start:0x02015334 end:0x02015338
+
+src/auto/func_0201721c.c:
+    complete
+    .text       start:0x0201721c end:0x02017220
+
+src/auto/func_02004324.c:
+    complete
+    .text       start:0x02004324 end:0x02004328
+
+src/auto/func_0200a97c.c:
+    complete
+    .text       start:0x0200a97c end:0x0200a980
+
+src/auto/func_02017224.c:
+    complete
+    .text       start:0x02017224 end:0x02017228
+
+src/auto/func_02018668.c:
+    complete
+    .text       start:0x02018668 end:0x0201866c
+
+src/auto/func_02018acc.c:
+    complete
+    .text       start:0x02018acc end:0x02018ad0
+
+src/auto/func_02017228.c:
+    complete
+    .text       start:0x02017228 end:0x0201722c
+
+src/auto/func_02018664.c:
+    complete
+    .text       start:0x02018664 end:0x02018668
+
+src/auto/__FindExceptionTable.c:
+    complete
+    .text       start:0x021103bc end:0x021103dc
+
+src/auto/func_0200b8b4.cpp:
+    complete
+    .text       start:0x0200b8b4 end:0x0200b954
+
+src/auto/func_02008458.cpp:
+    complete
+    .text       start:0x02008458 end:0x0200864c
+
+src/auto/func_0200ccd8.cpp:
+    complete
+    .text       start:0x0200ccd8 end:0x0200d014
+
+src/auto/func_02014eac.cpp:
+    complete
+    .text       start:0x02014eac end:0x02014fcc
+
+src/auto/func_02014e5c.cpp:
+    complete
+    .text       start:0x02014e5c end:0x02014eac
+
+src/auto/func_0201166c.cpp:
+    complete
+    .text       start:0x0201166c end:0x02011734

@@ -51,3 +51,7 @@ src/auto/func_ov004_02149b14.c:
 src/auto/func_ov004_02149a00.c:
     complete
     .text       start:0x02149a00 end:0x02149a1c
+
+src/auto/func_ov004_0214a1d8.c:
+    complete
+    .text       start:0x0214a1d8 end:0x0214a658
