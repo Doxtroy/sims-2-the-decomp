@@ -28137,3 +28137,11 @@ src/auto/func_02019888.cpp:
 src/auto/func_0209ea48.c:
     complete
     .text       start:0x0209ea48 end:0x0209ed6c
+
+src/auto/func_020c1278.cpp:
+    complete
+    .text       start:0x020c1278 end:0x020c159c
+
+src/auto/func_02006444.cpp:
+    complete
+    .text       start:0x02006444 end:0x0200676c
