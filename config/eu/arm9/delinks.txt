@@ -28457,3 +28457,7 @@ src/auto/func_020c9444.cpp:
 src/auto/func_020d7f84.c:
     complete
     .text       start:0x020d7f84 end:0x020d809c
+
+src/auto/func_02053d14.cpp:
+    complete
+    .text       start:0x02053d14 end:0x02053e38
