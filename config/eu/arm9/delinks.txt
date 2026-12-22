@@ -28349,3 +28349,7 @@ src/auto/func_020dc6e8.c:
 src/auto/func_02059088.c:
     complete
     .text       start:0x02059088 end:0x02059230
+
+src/auto/func_02073d48.c:
+    complete
+    .text       start:0x02073d48 end:0x02073f6c
