@@ -11,7 +11,7 @@ No game assets in this repository: see `extract/README.md`.
 ## Progress
 
 <!-- progress:start -->
-`██████████████░░░░░░` **70.41%** of the code matched · data 100.00% · 4738/5062 functions
+`██████████████░░░░░░` **70.71%** of the code matched · data 100.00% · 4743/5062 functions
 
 | Part of the code | Files | Functions | Share of all code |
 |---|---|---|---|
