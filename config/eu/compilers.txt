@@ -3867,3 +3867,4 @@ src/auto/func_0201aad0.cpp 1.2/sp2p3
 src/auto/func_020856f4.cpp 1.2/sp2p3
 src/auto/func_020a58c4.c 1.2/sp2p3 -pragma "opt_dead_assignments off"
 src/auto/func_0209c18c.c 1.2/sp2p3 -pragma "opt_common_subs off" -pragma "opt_loop_invariants off" -pragma "opt_dead_assignments off"
+src/auto/func_0204953c.c 1.2/sp2p3 -pragma "opt_dead_assignments off"
