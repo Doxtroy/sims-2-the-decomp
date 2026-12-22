@@ -3818,3 +3818,6 @@ src/auto/func_ov017_0214a934.cpp 1.2/sp2p3
 src/auto/func_0205cfec.c 1.2/sp2p3
 src/auto/func_02080300.cpp 1.2/sp2p3
 src/auto/func_020a361c.c 1.2/sp2p3
+src/auto/func_02069d28.cpp 1.2/sp2p3 -pragma "opt_common_subs off"
+src/auto/func_020c6710.c 1.2/sp2p3
+src/auto/func_020a999c.c 1.2/sp2p3
