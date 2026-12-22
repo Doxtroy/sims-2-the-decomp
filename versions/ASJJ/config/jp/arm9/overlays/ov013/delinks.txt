@@ -140,3 +140,7 @@ src/auto/func_ov013_0214a510.cpp:
 src/auto/__sinit_ov013_0214aa2c.cpp:
     complete
     .init       start:0x0214aa2c end:0x0214aa8c
+
+src/auto/func_ov013_0214a304.c:
+    complete
+    .text       start:0x0214a304 end:0x0214a510
