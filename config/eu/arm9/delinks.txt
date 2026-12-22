@@ -28233,3 +28233,87 @@ src/auto/func_020c6710.c:
 src/auto/func_020a999c.c:
     complete
     .text       start:0x020a999c end:0x020a9d30
+
+src/auto/func_020150f4.cpp:
+    complete
+    .text       start:0x020150f4 end:0x02015284
+
+src/auto/func_0202d2f8.c:
+    complete
+    .text       start:0x0202d2f8 end:0x0202d7d8
+
+src/auto/func_0201e358.cpp:
+    complete
+    .text       start:0x0201e358 end:0x0201e774
+
+src/auto/func_020736bc.cpp:
+    complete
+    .text       start:0x020736bc end:0x020739d4
+
+src/auto/func_02080674.cpp:
+    complete
+    .text       start:0x02080674 end:0x02081c00
+
+src/auto/func_02097788.c:
+    complete
+    .text       start:0x02097788 end:0x0209865c
+
+src/auto/func_0208c384.c:
+    complete
+    .text       start:0x0208c384 end:0x0208d174
+
+src/auto/func_020a639c.c:
+    complete
+    .text       start:0x020a639c end:0x020a746c
+
+src/auto/func_02078e94.c:
+    complete
+    .text       start:0x02078e94 end:0x02079d58
+
+src/auto/func_02001acc.c:
+    complete
+    .text       start:0x02001acc end:0x02002464
+
+src/auto/func_020cd168.c:
+    complete
+    .text       start:0x020cd168 end:0x020cd510
+
+src/auto/func_02059fb0.c:
+    complete
+    .text       start:0x02059fb0 end:0x0205a434
+
+src/auto/func_0205ac44.c:
+    complete
+    .text       start:0x0205ac44 end:0x0205b12c
+
+src/auto/func_020c6aa0.c:
+    complete
+    .text       start:0x020c6aa0 end:0x020c6e40
+
+src/auto/func_020cf958.c:
+    complete
+    .text       start:0x020cf958 end:0x020cfcec
+
+src/auto/func_020a4c58.c:
+    complete
+    .text       start:0x020a4c58 end:0x020a507c
+
+src/auto/func_020a507c.c:
+    complete
+    .text       start:0x020a507c end:0x020a54a8
+
+src/auto/func_020c5674.c:
+    complete
+    .text       start:0x020c5674 end:0x020c5b60
+
+src/auto/func_0208d898.c:
+    complete
+    .text       start:0x0208d898 end:0x0208dcdc
+
+src/auto/func_02091834.c:
+    complete
+    .text       start:0x02091834 end:0x02091fb8
+
+src/auto/func_0203172c.c:
+    complete
+    .text       start:0x0203172c end:0x02031b24

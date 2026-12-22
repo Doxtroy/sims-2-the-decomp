@@ -264,3 +264,7 @@ src/auto/func_01ff9394.c:
 src/auto/func_01ff8e0c.c:
     complete
     .text       start:0x01ff8e0c end:0x01ff90e8
+
+src/auto/func_01ff9ad0.c:
+    complete
+    .text       start:0x01ff9ad0 end:0x01ffab70
