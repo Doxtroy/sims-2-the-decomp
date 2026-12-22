@@ -7,11 +7,11 @@ No game assets in this repository: see `extract/README.md`.
 ## Progress
 
 <!-- progress:start -->
-`███████████████░░░░░` **74.21%** of the code matched · data 100.00% · 4609/5062 functions
+`███████████████░░░░░` **74.60%** of the code matched · data 100.00% · 4635/5062 functions
 
 | Part of the code | Files | Functions | Share of all code |
 |---|---|---|---|
-| Auto-matched (raw m2c output, to clean up) | 4512 | 4512/4512 | 72.51% |
+| Auto-matched (raw m2c output, to clean up) | 4538 | 4538/4538 | 72.90% |
 | Reused from other decompilations, not merged into files yet | 97 | 97/97 | 1.70% |
 | Game code: `src/data/` | 3037 | 0/0 | 0.00% |
 
