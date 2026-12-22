@@ -28449,3 +28449,11 @@ src/auto/func_0209ce3c.c:
 src/auto/func_02109488.c:
     complete
     .text       start:0x02109488 end:0x02109848
+
+src/auto/func_020c9444.cpp:
+    complete
+    .text       start:0x020c9444 end:0x020c9694
+
+src/auto/func_020d7f84.c:
+    complete
+    .text       start:0x020d7f84 end:0x020d809c
