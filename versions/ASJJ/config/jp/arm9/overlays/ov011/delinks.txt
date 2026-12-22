@@ -43,3 +43,7 @@ src/auto/func_ov011_02149754.c:
 src/auto/func_ov011_02149ab4.c:
     complete
     .text       start:0x02149ab4 end:0x02149b18
+
+src/auto/func_ov011_021497cc.cpp:
+    complete
+    .text       start:0x021497cc end:0x02149ab4

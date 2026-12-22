@@ -128,3 +128,15 @@ src/auto/func_ov013_02149890.c:
 src/auto/func_ov013_02149a3c.cpp:
     complete
     .text       start:0x02149a3c end:0x02149ba8
+
+src/auto/func_ov013_02149cc4.cpp:
+    complete
+    .text       start:0x02149cc4 end:0x02149f74
+
+src/auto/func_ov013_0214a510.cpp:
+    complete
+    .text       start:0x0214a510 end:0x0214a8d0
+
+src/auto/__sinit_ov013_0214aa2c.cpp:
+    complete
+    .init       start:0x0214aa2c end:0x0214aa8c
