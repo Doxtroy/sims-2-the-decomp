@@ -104,3 +104,7 @@ src/auto/func_ov006_0214a940.c:
 src/auto/func_ov006_02149e88.c:
     complete
     .text       start:0x02149e88 end:0x0214a230
+
+src/auto/func_ov006_0214a230.cpp:
+    complete
+    .text       start:0x0214a230 end:0x0214a8b0
