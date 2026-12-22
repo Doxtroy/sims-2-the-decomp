@@ -127,3 +127,11 @@ src/auto/func_ov005_021496ac.cpp:
 src/auto/func_ov005_02149ca0.c:
     complete
     .text       start:0x02149ca0 end:0x02149cec
+
+src/auto/func_ov005_02149770.cpp:
+    complete
+    .text       start:0x02149770 end:0x02149ca0
+
+src/auto/func_ov005_02149cec.c:
+    complete
+    .text       start:0x02149cec end:0x0214a36c

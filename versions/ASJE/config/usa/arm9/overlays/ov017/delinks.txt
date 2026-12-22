@@ -103,3 +103,23 @@ src/auto/func_ov017_0214a6b0.c:
 src/auto/func_ov017_0214b22c.c:
     complete
     .text       start:0x0214b22c end:0x0214b69c
+
+src/auto/func_ov017_02149a4c.c:
+    complete
+    .text       start:0x02149a4c end:0x02149bd0
+
+src/auto/func_ov017_0214a7f4.cpp:
+    complete
+    .text       start:0x0214a7f4 end:0x0214ab60
+
+src/auto/func_ov017_0214ab60.cpp:
+    complete
+    .text       start:0x0214ab60 end:0x0214b22c
+
+src/auto/func_ov017_02149e3c.cpp:
+    complete
+    .text       start:0x02149e3c end:0x0214a214
+
+src/auto/func_ov017_0214bd68.cpp:
+    complete
+    .text       start:0x0214bd68 end:0x0214c358
