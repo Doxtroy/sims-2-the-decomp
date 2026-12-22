@@ -3856,3 +3856,4 @@ src/auto/func_020dc6e8.c 1.2/sp2p3 -nointerworking
 src/auto/func_02059088.c 1.2/sp2p3
 src/auto/func_ov003_0214ea68.c 1.2/sp2p3
 src/auto/func_02073d48.c 1.2/sp2p3
+src/auto/func_020a93d8.c 1.2/sp2p3
