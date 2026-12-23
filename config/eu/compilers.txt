@@ -4097,3 +4097,17 @@ src/auto/func_02011e04.cpp 1.2/sp2p3
 src/auto/func_020d19c0.c 1.2/sp2 -thumb
 src/auto/func_0210f8f8.c 1.2/sp2p3
 src/auto/func_02110e18.c 1.2/sp2p3 -pragma "opt_propagation off"
+src/auto/func_020e01ec.c 1.2/b56 -nointerworking
+src/auto/func_020e0268.c 1.2/b56 -nointerworking
+src/auto/func_020e4868.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020e4938.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020e4a48.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020e4cb8.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020e4fac.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020e519c.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020e5b00.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020e6238.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020e6ab4.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020e7684.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020e844c.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020eaa3c.c 1.2/sp3
