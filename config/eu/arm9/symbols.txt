@@ -3527,7 +3527,7 @@ func_020ea308 kind:function(arm,size=0x1fc) addr:0x020ea308
 func_020ea504 kind:function(arm,size=0x168) addr:0x020ea504
 func_020ea66c kind:function(arm,size=0x3b0) addr:0x020ea66c
 func_020eaa1c kind:function(arm,size=0x3bc) addr:0x020eaa1c
-.L_020eaa2c kind:label(arm) addr:0x020eaa2c
+lbl_020eaa2c kind:label(arm) addr:0x020eaa2c
 func_020eadd8 kind:function(arm,size=0x340) addr:0x020eadd8
 func_020eb118 kind:function(arm,size=0x57c) addr:0x020eb118
 func_020eb694 kind:function(arm,size=0x4d4) addr:0x020eb694
