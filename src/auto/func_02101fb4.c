@@ -1,15 +1,20 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
-void func_02101fb4(void *arg0) {
-    void *var_r4;
+typedef struct Func02101FB4Entry {
+    /* 0x0 */ void (*unk_00)(s32);
+    /* 0x4 */ s32 unk_04;
+    /* 0x8 */ struct Func02101FB4Entry *unk_08;
+} Func02101FB4Entry;
 
-    var_r4 = arg0;
-    if (var_r4 == NULL) {
+void func_02101fb4(void *arg0) {
+    Func02101FB4Entry *entry = arg0;
+
+    if (entry == NULL) {
         return;
     }
     do {
-        M2C_FIELD(var_r4, M2C_UNK(**)(s32), 0)(M2C_FIELD(var_r4, s32 *, 4));
-        var_r4 = M2C_FIELD(var_r4, void **, 8);
-    } while (var_r4 != NULL);
+        entry->unk_00(entry->unk_04);
+        entry = entry->unk_08;
+    } while (entry != NULL);
 }

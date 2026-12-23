@@ -28797,3 +28797,91 @@ src/auto/func_020ce240.cpp:
 src/auto/func_020ca618.cpp:
     complete
     .text       start:0x020ca618 end:0x020cac74
+
+src/auto/func_02002a14.c:
+    complete
+    .text       start:0x02002a14 end:0x02003078
+
+src/auto/func_0205bda0.c:
+    complete
+    .text       start:0x0205bda0 end:0x0205c414
+
+src/auto/func_0207d2cc.cpp:
+    complete
+    .text       start:0x0207d2cc end:0x0207d998
+
+src/auto/func_02072530.cpp:
+    complete
+    .text       start:0x02072530 end:0x02072c18
+
+src/auto/func_020ced38.cpp:
+    complete
+    .text       start:0x020ced38 end:0x020cf434
+
+src/auto/func_020bfb1c.cpp:
+    complete
+    .text       start:0x020bfb1c end:0x020c0220
+
+src/auto/func_02086240.cpp:
+    complete
+    .text       start:0x02086240 end:0x0208695c
+
+src/auto/func_02060624.cpp:
+    complete
+    .text       start:0x02060624 end:0x02060d4c
+
+src/auto/func_020b55b0.cpp:
+    complete
+    .text       start:0x020b55b0 end:0x020b5cf0
+
+src/auto/func_020c1eb4.cpp:
+    complete
+    .text       start:0x020c1eb4 end:0x020c25f4
+
+src/auto/func_0204ae38.cpp:
+    complete
+    .text       start:0x0204ae38 end:0x0204b594
+
+src/auto/func_02030428.cpp:
+    complete
+    .text       start:0x02030428 end:0x02030b8c
+
+src/auto/func_0205b638.c:
+    complete
+    .text       start:0x0205b638 end:0x0205bda0
+
+src/auto/func_020b7d0c.c:
+    complete
+    .text       start:0x020b7d0c end:0x020b84e4
+
+src/auto/func_0201f768.cpp:
+    complete
+    .text       start:0x0201f768 end:0x0201ff64
+
+src/auto/func_02031f40.cpp:
+    complete
+    .text       start:0x02031f40 end:0x0203274c
+
+src/auto/func_0201be18.cpp:
+    complete
+    .text       start:0x0201be18 end:0x0201c69c
+
+src/auto/func_0205c414.c:
+    complete
+    .text       start:0x0205c414 end:0x0205cc9c
+
+src/auto/func_02035a98.cpp:
+    complete
+    .text       start:0x02035a98 end:0x02036330
+
+src/auto/func_02038b98.cpp:
+    complete
+    .text       start:0x02038b98 end:0x02039448
+
+src/auto/func_020af9ec.cpp:
+    complete
+    .text       start:0x020af9ec end:0x020b04b4
+
+src/auto/func_020a0ffc.c:
+    complete
+    .text       start:0x020a0ffc end:0x020a1b3c
