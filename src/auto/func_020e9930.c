@@ -1,0 +1,107 @@
+/* compiler: 1.2/sp3 */
+#include "m2c.h"
+
+/* FFT bit reversal; func_020e9580 is the same routine with conjugation */
+void func_020e9930(s32 n, s32 *ip, s32 *a) {
+    s32 i, jj, j, j1, k, k1, l, m, m2;
+    s32 xr, xi, yr, yi;
+
+    ip[0] = 0;
+    l     = n;
+    m     = 1;
+    while ((m << 3) < l) {
+        l >>= 1;
+        for (i = 0; i < m; i++) {
+            ip[(u32) (m + i)] = ip[i] + l;
+        }
+        m <<= 1;
+    }
+    m2 = 2 * m;
+    if ((m << 3) == l) {
+        for (k = 0; k < m; k++) {
+            j = 0;
+            if (j < k) {
+                jj = 0; /* 2 * j */
+                do {
+                    j1                = jj + ip[k];
+                    k1                = 2 * k + ip[j];
+                    xr                = a[j1];
+                    xi                = a[(u32) (j1 + 1)];
+                    yr                = a[k1];
+                    yi                = a[(u32) (k1 + 1)];
+                    a[j1]             = yr;
+                    a[(u32) (j1 + 1)] = yi;
+                    a[k1]             = xr;
+                    a[(u32) (k1 + 1)] = xi;
+                    j1 += m2;
+                    k1 += 2 * m2;
+                    xr                = a[j1];
+                    xi                = a[(u32) (j1 + 1)];
+                    yr                = a[k1];
+                    yi                = a[(u32) (k1 + 1)];
+                    a[j1]             = yr;
+                    a[(u32) (j1 + 1)] = yi;
+                    a[k1]             = xr;
+                    a[(u32) (k1 + 1)] = xi;
+                    j1 += m2;
+                    k1 -= m2;
+                    xr                = a[j1];
+                    xi                = a[(u32) (j1 + 1)];
+                    yr                = a[k1];
+                    yi                = a[(u32) (k1 + 1)];
+                    a[j1]             = yr;
+                    a[(u32) (j1 + 1)] = yi;
+                    a[k1]             = xr;
+                    a[(u32) (k1 + 1)] = xi;
+                    j1 += m2;
+                    k1 += 2 * m2;
+                    xr                = a[j1];
+                    xi                = a[(u32) (j1 + 1)];
+                    yr                = a[k1];
+                    yi                = a[(u32) (k1 + 1)];
+                    a[j1]             = yr;
+                    a[(u32) (j1 + 1)] = yi;
+                    a[k1]             = xr;
+                    a[(u32) (k1 + 1)] = xi;
+                    jj += 2;
+                    j++;
+                } while (j < k);
+            }
+            j1                = 2 * k + m2 + ip[k];
+            k1                = j1 + m2;
+            xr                = a[j1];
+            xi                = a[(u32) (j1 + 1)];
+            yr                = a[k1];
+            yi                = a[(u32) (k1 + 1)];
+            a[j1]             = yr;
+            a[(u32) (j1 + 1)] = yi;
+            a[k1]             = xr;
+            a[(u32) (k1 + 1)] = xi;
+        }
+    } else {
+        for (k = 1; k < m; k++) {
+            for (j = 0; j < k; j++) {
+                j1                = 2 * j + ip[k];
+                k1                = 2 * k + ip[j];
+                xr                = a[j1];
+                xi                = a[(u32) (j1 + 1)];
+                yr                = a[k1];
+                yi                = a[(u32) (k1 + 1)];
+                a[j1]             = yr;
+                a[(u32) (j1 + 1)] = yi;
+                a[k1]             = xr;
+                a[(u32) (k1 + 1)] = xi;
+                j1 += m2;
+                k1 += m2;
+                xr                = a[j1];
+                xi                = a[(u32) (j1 + 1)];
+                yr                = a[k1];
+                yi                = a[(u32) (k1 + 1)];
+                a[j1]             = yr;
+                a[(u32) (j1 + 1)] = yi;
+                a[k1]             = xr;
+                a[(u32) (k1 + 1)] = xi;
+            }
+        }
+    }
+}

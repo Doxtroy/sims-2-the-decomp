@@ -3999,3 +3999,14 @@ src/auto/func_01ffc558.cpp 1.2/sp2p3
 src/auto/func_ov000_0214acdc.cpp 1.2/sp2p3
 src/auto/func_020af9ec.cpp 1.2/sp2p3
 src/auto/func_020a0ffc.c 1.2/sp2p3
+src/auto/func_0203274c.cpp 1.2/sp2p3
+src/auto/func_ov002_02149be0.cpp 1.2/sp2p3
+src/auto/func_0203a700.cpp 1.2/sp2p3
+src/auto/func_0201b0dc.cpp 1.2/sp2p3
+src/auto/func_020ea66c.c 1.2/sp3
+src/auto/func_02010058.cpp 1.2/sp2p3
+src/auto/func_020e9930.c 1.2/sp3
+src/auto/func_ov000_0214bb4c.cpp 1.2/sp2p3
+src/auto/func_02088b30.cpp 1.2/sp2p3
+src/auto/func_ov018_0214a0ac.cpp 1.2/sp2p3
+src/auto/func_02039db0.cpp 1.2/sp2p3
