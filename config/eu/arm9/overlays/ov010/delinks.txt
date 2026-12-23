@@ -543,3 +543,15 @@ src/auto/func_ov010_0214aae0.c:
 src/auto/func_ov010_0214c4a4.c:
     complete
     .text       start:0x0214c4a4 end:0x0214d044
+
+src/auto/func_ov010_0214ae2c.c:
+    complete
+    .text       start:0x0214ae2c end:0x0214b090
+
+src/auto/func_ov010_02150110.c:
+    complete
+    .text       start:0x02150110 end:0x02151e28
+
+src/auto/func_ov010_0214dbcc.cpp:
+    complete
+    .text       start:0x0214dbcc end:0x0214e6ec

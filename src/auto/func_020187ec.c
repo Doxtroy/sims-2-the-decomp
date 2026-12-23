@@ -1,13 +1,23 @@
 #include "m2c.h"
 
-u16 func_020187ec(void *arg0) {
-    u16 var_r0;
-    void **temp_r1;
+typedef struct Func020187ecData {
+    u8 unk_00[0x10];
+    u16 unk_10;
+} Func020187ecData;
 
-    temp_r1 = M2C_FIELD(arg0, void ***, 8);
-    var_r0  = 0;
-    if (temp_r1 != NULL) {
-        var_r0 = M2C_FIELD(*temp_r1, u16 *, 0x10);
+typedef struct Func020187ecObj {
+    u8 unk_00[8];
+    Func020187ecData **unk_08;
+} Func020187ecObj;
+
+u16 func_020187ec(void *arg0) {
+    Func020187ecData **handle;
+    u16 result;
+
+    handle = ((Func020187ecObj *) arg0)->unk_08;
+    result = 0;
+    if (handle != NULL) {
+        result = (*handle)->unk_10;
     }
-    return var_r0;
+    return result;
 }

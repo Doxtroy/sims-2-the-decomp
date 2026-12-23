@@ -1,0 +1,10 @@
+# Data inside functions that dsd takes for code: tables of hand-written assembly (read through pc) and constant pools of
+# long functions that dsd stopped reading. tools/dsd_run.py marks them as data in the objects dsd cuts from the ROM, so
+# objdiff compares them as data like the source.
+start:0x01ff84bc end:0x01ff84dc  # func_01ff8330: pointers of the mixer loops
+start:0x0201399c end:0x020139d0  # func_02011e04: constant pool in the middle
+start:0x02014bb8 end:0x02014bbc  # func_02011e04: last constant pool
+start:0x020d20f4 end:0x020d2108  # func_020d19c0 (thumb, `bl` used as a far branch): second constant pool
+start:0x020d2388 end:0x020d23a4  # func_020d19c0: last constant pool
+start:0x0210ef2c end:0x0210f02c  # func_0210ee78 (_fdiv): reciprocal table
+start:0x02110018 end:0x02110118  # func_0210fee0 (_ddiv): reciprocal table

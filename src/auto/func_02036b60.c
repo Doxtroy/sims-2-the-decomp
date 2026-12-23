@@ -2,9 +2,22 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_02018aa8(M2C_UNK, M2C_UNK);
+typedef struct Func02036b60Src {
+    u8 unk_00[0x10];
+    s32 unk_10;
+} Func02036b60Src;
+
+typedef struct Func02036b60Obj {
+    u8 unk_00[0x18];
+    Func02036b60Src unk_18;
+} Func02036b60Obj;
+
+void func_02018aa8(void *, void *);
 
 void func_02036b60(s32 arg0, s32 arg1) {
-    func_02018aa8(arg0 + 0x18, arg1);
-    M2C_FIELD(arg0, s32 *, 0x28) = (s32) M2C_FIELD(arg1, s32 *, 0x10);
+    Func02036b60Obj *obj = (Func02036b60Obj *) arg0;
+    Func02036b60Src *src = (Func02036b60Src *) arg1;
+
+    func_02018aa8(&obj->unk_18, src);
+    obj->unk_18.unk_10 = src->unk_10;
 }

@@ -1,19 +1,24 @@
 #include "m2c.h"
 
-s32 func_0204d1a0(void *arg0) {
-    u32 temp_r0;
+typedef struct Func0204D1A0Obj {
+    /* 0x00 */ u8 unk_00[0x10];
+    /* 0x10 */ u32 unk_10;
+} Func0204D1A0Obj;
 
-    temp_r0 = M2C_FIELD(arg0, u32 *, 0x10);
-    if (temp_r0 < 6U) {
+s32 func_0204d1a0(void *arg0) {
+    Func0204D1A0Obj *obj = arg0;
+    u32 value            = obj->unk_10;
+
+    if (value < 6) {
         return 3;
     }
-    if (temp_r0 < 0xAU) {
+    if (value < 10) {
         return 0;
     }
-    if (temp_r0 < 0x11U) {
+    if (value < 17) {
         return 1;
     }
-    if (temp_r0 < 0x14U) {
+    if (value < 20) {
         return 2;
     }
     return 3;

@@ -1,6 +1,13 @@
 #include "m2c.h"
 
+typedef struct Func0204946cObj {
+    u16 unk_00;
+    u16 unk_02;
+} Func0204946cObj;
+
 void func_0204946c(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, u16 *, 2) = (u16) (M2C_FIELD(arg0, u16 *, 2) & ~0x3E00);
-    M2C_FIELD(arg0, u16 *, 2) = (u16) (M2C_FIELD(arg0, u16 *, 2) | (arg1 << 9));
+    Func0204946cObj *obj = (Func0204946cObj *) arg0;
+
+    obj->unk_02 &= ~0x3E00;
+    obj->unk_02 |= arg1 << 9;
 }

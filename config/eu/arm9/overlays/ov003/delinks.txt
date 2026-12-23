@@ -687,3 +687,7 @@ src/auto/func_ov003_0214dbd8.c:
 src/auto/func_ov003_0214e648.c:
     complete
     .text       start:0x0214e648 end:0x0214e824
+
+src/auto/func_ov003_0214ea68.c:
+    complete
+    .text       start:0x0214ea68 end:0x0214eb1c

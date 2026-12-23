@@ -1,10 +1,17 @@
 #include "m2c.h"
 
+typedef struct Func020FB5CCNode {
+    /* 0x00 */ void *unk_00;
+    /* 0x04 */ void **unk_04;
+} Func020FB5CCNode;
+
 void *func_020fb5cc(void **arg0, void *arg1) {
-    M2C_FIELD(arg1, void ***, 4) = arg0;
-    M2C_FIELD(arg1, s32 *, 0)    = 0;
+    Func020FB5CCNode *node = arg1;
+
+    node->unk_04 = arg0;
+    node->unk_00 = NULL;
     if (arg0 != NULL) {
-        *arg0 = arg1;
+        *arg0 = node;
     }
-    return arg1;
+    return node;
 }
