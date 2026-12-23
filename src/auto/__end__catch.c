@@ -1,17 +1,24 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
-void __end__catch(void *arg0) {
-    M2C_UNK (*temp_r2)(s32, M2C_UNK);
-    s32 temp_r1;
+typedef struct EndCatchInfo {
+    s32 unk_00;
+    u8 unk_04[4];
+    M2C_UNK (*unk_08)(s32, M2C_UNK);
+} EndCatchInfo;
 
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0);
-    if (temp_r1 == 0) {
+void __end__catch(void *arg0) {
+    EndCatchInfo *info = arg0;
+    M2C_UNK (*dtor)(s32, M2C_UNK);
+    s32 object;
+
+    object = info->unk_00;
+    if (object == 0) {
         return;
     }
-    temp_r2 = M2C_FIELD(arg0, M2C_UNK(**)(s32, M2C_UNK), 8);
-    if (temp_r2 == NULL) {
+    dtor = info->unk_08;
+    if (dtor == NULL) {
         return;
     }
-    temp_r2(temp_r1, -1);
+    dtor(object, -1);
 }
