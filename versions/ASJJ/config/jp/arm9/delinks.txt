@@ -28606,3 +28606,15 @@ src/auto/func_020ea528.c:
 src/nitro/init/module_params.c:
     complete
     .text       start:0x02000afc end:0x02000b20
+
+src/auto/func_02051b54.c:
+    complete
+    .text       start:0x02051b54 end:0x02051d58
+
+src/auto/func_02085cd8.c:
+    complete
+    .text       start:0x02085cd8 end:0x02085e0c
+
+src/auto/func_02050bf4.c:
+    complete
+    .text       start:0x02050bf4 end:0x0205134c

@@ -4065,3 +4065,6 @@ src/auto/func_020de47c.c 1.2/sp2p3 -nointerworking
 src/auto/lbl_020e2e98.c 1.2/sp3 -nointerworking
 src/auto/lbl_020ea518.c 1.2/sp2p3 -nointerworking
 src/auto/func_020ea528.c 1.2/sp3
+src/auto/func_02051b54.c 1.2/sp2p3
+src/auto/func_02085cd8.c 1.2/sp2p3
+src/auto/func_02050bf4.c 1.2/sp2p3
