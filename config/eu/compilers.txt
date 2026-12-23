@@ -3949,3 +3949,27 @@ src/auto/func_020b7364.cpp 1.2/sp2p3
 src/auto/func_02033370.cpp 1.2/sp2p3
 src/auto/func_02036630.cpp 1.2/sp2p3
 src/auto/func_020dea10.c 1.2/sp3
+src/auto/func_02030e48.c 1.2/sp2p3
+src/auto/func_020d9320.cpp 1.2/sp2p3
+src/auto/func_0206eb9c.cpp 1.2/sp2p3
+src/auto/func_0202941c.cpp 1.2/sp2p3
+src/auto/func_ov000_0214c6cc.cpp 1.2/sp2p3
+src/auto/func_02007c64.cpp 1.2/sp2p3
+src/auto/func_0208bb98.cpp 1.2/sp2p3
+src/auto/func_020b0c84.cpp 1.2/sp2p3
+src/auto/func_02023620.cpp 1.2/sp2p3
+src/auto/func_020da1a4.cpp 1.2/sp2p3
+src/auto/func_020cac74.c 1.2/sp2p3
+src/auto/func_020536e4.cpp 1.2/sp2p3
+src/auto/func_020c7254.cpp 1.2/sp2p3 -pragma "opt_propagation off"
+src/auto/func_02029e10.cpp 1.2/sp2p3
+src/auto/func_02003078.c 1.2/sp2p3
+src/auto/func_0203ff50.cpp 1.2/sp2p3
+src/auto/func_020a8068.cpp 1.2/sp2p3
+src/auto/func_0207d998.cpp 1.2/sp2p3
+src/auto/func_020aeacc.cpp 1.2/sp2p3
+src/auto/func_020c27d0.cpp 1.2/sp2p3
+src/auto/func_020aa030.c 1.2/sp2p3
+src/auto/func_02070e58.cpp 1.2/sp2p3
+src/auto/func_020ce240.cpp 1.2/sp2p3
+src/auto/func_020ca618.cpp 1.2/sp2p3

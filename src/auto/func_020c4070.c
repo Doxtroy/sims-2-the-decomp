@@ -1,17 +1,23 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
-s32 func_020c4070(void *arg0) {
-    s32 var_ip;
-    s32 var_r0;
+typedef struct Func020C4070Obj {
+    u8 unk_00[0x8];
+    u16 unk_08;
+} Func020C4070Obj;
 
-    var_r0 = 0;
-    var_ip = 0;
+s32 func_020c4070(void *arg0) {
+    Func020C4070Obj *obj = arg0;
+    s32 bit;
+    s32 highest;
+
+    highest = 0;
+    bit     = 0;
     do {
-        if (M2C_FIELD(arg0, u16 *, 8) & (1 << var_ip)) {
-            var_r0 = var_ip;
+        if (obj->unk_08 & (1 << bit)) {
+            highest = bit;
         }
-        var_ip += 1;
-    } while (var_ip < 0x10);
-    return var_r0;
+        bit += 1;
+    } while (bit < 0x10);
+    return highest;
 }

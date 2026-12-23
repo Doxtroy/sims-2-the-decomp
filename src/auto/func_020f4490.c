@@ -1,10 +1,23 @@
 #include "m2c.h"
 
+typedef struct Func020F4490Mtx {
+    s32 unk_00;
+    s32 unk_04;
+    u8 unk_08[8];
+    s32 unk_10;
+    s32 unk_14;
+    u8 unk_18[0x18];
+    s32 unk_30;
+    s32 unk_34;
+} Func020F4490Mtx;
+
 void func_020f4490(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0)    = 0x1000;
-    M2C_FIELD(arg0, s32 *, 4)    = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0x1000;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    Func020F4490Mtx *mtx = arg0;
+
+    mtx->unk_00 = 0x1000;
+    mtx->unk_04 = 0;
+    mtx->unk_10 = 0;
+    mtx->unk_14 = 0x1000;
+    mtx->unk_30 = 0;
+    mtx->unk_34 = 0;
 }
