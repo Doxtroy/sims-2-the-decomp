@@ -1,6 +1,6 @@
 # The Sims 2 decompilation (USA, `ASJE`)
 
-Nintendo DS, game code `ASJE`. Matching decompilation with Metrowerks mwccarm (compiler version still to be identified: `python tools/probe_compiler.py`).
+Nintendo DS, game code `ASJE`. Matching decompilation with Metrowerks mwccarm, mostly version 1.2/sp2p3 (per file: `config/*/compilers.txt`).
 
 No game assets in this repository: see `extract/README.md`.
 
