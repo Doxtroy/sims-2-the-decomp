@@ -28509,3 +28509,19 @@ src/auto/func_0207e5f4.cpp:
 src/auto/func_020662c0.cpp:
     complete
     .text       start:0x020662c0 end:0x020666d8
+
+src/auto/func_0207f63c.cpp:
+    complete
+    .text       start:0x0207f63c end:0x0207fa54
+
+src/auto/func_020a54a8.c:
+    complete
+    .text       start:0x020a54a8 end:0x020a58c4
+
+src/auto/func_020a4824.c:
+    complete
+    .text       start:0x020a4824 end:0x020a4c58
+
+src/auto/func_02066cac.cpp:
+    complete
+    .text       start:0x02066cac end:0x020670e4
