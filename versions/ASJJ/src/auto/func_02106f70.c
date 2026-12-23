@@ -30,7 +30,7 @@ extern Lock data_02149040;
 extern u8 data_02149060[];
 extern u8 data_02149064[];
 
-s32 func_020f94d4(s32);
+s32 _Z29AcknowledgeSpecificInterruptsj(s32);
 void func_02106bb8(u16, void *);
 void func_02106c6c(void *);
 void func_020fa948(void *, u32);
@@ -71,7 +71,7 @@ void func_02106f70(void) {
     if (!(*(volatile u16 *) 0x04000300 & 1)) {
         return;
     }
-    mask = func_020f94d4(0x40000);
+    mask = _Z29AcknowledgeSpecificInterruptsj(0x40000);
     ime  = SetIme(1);
     func_02106bb8(data_02149040.f2, lockInfo);
     bit = (*(volatile u16 *) 0x04000204 & 0x8000) >> 15;
@@ -98,5 +98,5 @@ void func_02106f70(void) {
         WaitByLoop(1);
     }
     SetIme(ime);
-    func_020f94d4(mask);
+    _Z29AcknowledgeSpecificInterruptsj(mask);
 }

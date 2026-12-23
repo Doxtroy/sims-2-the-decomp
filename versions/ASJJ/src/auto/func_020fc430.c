@@ -20,7 +20,7 @@ typedef struct {
 } UnkGxCmdDmaState;
 extern UnkGxCmdDmaState data_02145e64;
 extern void func_020f962c(u32 mask, UnkIrqHandler handler);
-extern UnkIrqHandler func_020f95a0(u32 mask);
+extern UnkIrqHandler _Z19GetInterruptHandlerj(u32 mask);
 extern void _Z24EnableSpecificInterruptsj(u32 mask);
 extern void func_020fbc48(u32 dmaNo, u32 src, u32 size, u32 dir);
 extern void func_020fc368(void);
@@ -51,7 +51,7 @@ void func_020fc430(u32 dmaNo, const void *src, u32 size, UnkDmaCallback callback
 
     e                             = func_020fb98c();
     data_02145e64.fifoCond        = ((*(vu32 *) 0x04000600) & 0xc0000000) >> 30;
-    data_02145e64.fifoIntrHandler = func_020f95a0(0x200000);
+    data_02145e64.fifoIntrHandler = _Z19GetInterruptHandlerj(0x200000);
     (*(vu32 *) 0x04000600)        = ((*(vu32 *) 0x04000600) & ~0xc0000000) | 0x40000000;
     func_020f962c(0x200000, func_020fc368);
     _Z24EnableSpecificInterruptsj(0x200000);

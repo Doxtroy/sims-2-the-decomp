@@ -96,3 +96,11 @@ src/auto/func_ov006_02149e84.cpp:
 src/auto/func_ov006_02149adc.c:
     complete
     .text       start:0x02149adc end:0x02149e84
+
+src/auto/__sinit_ov006_0214a5f0.c:
+    complete
+    .init       start:0x0214a5f0 end:0x0214a678
+
+src/auto/func_ov006_021496ac.c:
+    complete
+    .text       start:0x021496ac end:0x02149960
