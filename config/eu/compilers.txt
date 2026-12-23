@@ -4074,3 +4074,5 @@ src/auto/func_02111f98.cpp 1.2/sp2p3 -Cpp_exceptions on
 src/auto/func_02112044.cpp 1.2/sp2p3 -Cpp_exceptions on
 src/auto/func_02112110.cpp 1.2/sp2p3 -Cpp_exceptions on
 src/auto/func_021121d8.cpp 1.2/sp2p3 -Cpp_exceptions on
+src/auto/func_02079e70.cpp 1.2/sp2p3
+src/auto/func_ov010_0214dbcc.cpp 1.2/sp2p3
