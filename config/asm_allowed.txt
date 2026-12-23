@@ -65,3 +65,6 @@ func_0210e520  soft-float 3-way compare: `cmphs r3, r1, lsl #1`, conditional bx,
 func_020fcf7c  NitroSDK MI_UncompressRL16 (Thumb): the branch uses the carry left by `lsr r3, r6, #8`; same instructions as `asm void MI_UncompressRL16` in pret/pmd-sky and RushRE/SonicRushAdventure-Decomp, lib/NitroSDK/src/mi/mi_uncompress.c
 func_020e4164  pixel copy loop of the asm blitters func_020e3e38/4224/4618: `push {r4-..}` without lr, then `pop; mov pc, lr` (only these two of the 5010 ARM functions of the game; the compiler pops into pc in this library), saves registers while lr stays unused and r0/ip are free
 func_020e4508  pixel copy loop of the asm blitters func_020e3e38/4224/4618: `push {r4-..}` without lr, then `pop; mov pc, lr` (only these two of the 5010 ARM functions of the game; the compiler pops into pc in this library), saves registers while lr stays unused
+_ll_udiv  64-bit division entry: `b` into the middle of _ull_mod (+0x8), after its own push and flag
+_ull_mod  64-bit unsigned remainder: `bne` into the middle of func_0210f908 (+0x74), and _ll_udiv enters at its third instruction
+func_0210f8f8  64-bit division entry: `b` into the middle of func_0210f908 (+0x10), after its own push and flag

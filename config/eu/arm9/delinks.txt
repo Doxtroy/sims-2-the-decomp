@@ -29125,3 +29125,79 @@ src/auto/func_021121d8.cpp:
 src/auto/func_02079e70.cpp:
     complete
     .text       start:0x02079e70 end:0x0207b654
+
+src/auto/__sinit_021127c8.c:
+    complete
+    .init       start:0x021127c8 end:0x02112834
+
+src/auto/__sinit_02112a28.cpp:
+    complete
+    .init       start:0x02112a28 end:0x02112a84
+
+src/auto/__sinit_02112bd4.c:
+    complete
+    .init       start:0x02112bd4 end:0x02112c58
+
+src/auto/__sinit_02112c58.c:
+    complete
+    .init       start:0x02112c58 end:0x02112cb0
+
+src/auto/__sinit_02112cb0.c:
+    complete
+    .init       start:0x02112cb0 end:0x02112df8
+
+src/auto/__sinit_02112df8.c:
+    complete
+    .init       start:0x02112df8 end:0x02112e24
+
+src/auto/__sinit_02112e24.c:
+    complete
+    .init       start:0x02112e24 end:0x02112ebc
+
+src/auto/__sinit_02112ebc.c:
+    complete
+    .init       start:0x02112ebc end:0x02112f08
+
+src/auto/__sinit_02113070.cpp:
+    complete
+    .init       start:0x02113070 end:0x02116e70
+
+src/auto/__sinit_02116e70.c:
+    complete
+    .init       start:0x02116e70 end:0x02116f84
+
+src/auto/__sinit_02116f84.cpp:
+    complete
+    .init       start:0x02116f84 end:0x02117178
+
+src/auto/__sinit_02117178.c:
+    complete
+    .init       start:0x02117178 end:0x021173b8
+
+src/auto/__sinit_021174d0.c:
+    complete
+    .init       start:0x021174d0 end:0x02117550
+
+src/auto/_ll_udiv.c:
+    complete
+    .text       start:0x0210f8b0 end:0x0210f8bc
+
+src/auto/_ull_mod.c:
+    complete
+    .text       start:0x0210f8bc end:0x0210f8f8
+
+src/auto/func_02011e04.cpp:
+    complete
+    .text       start:0x02011e04 end:0x02014bbc
+
+src/auto/func_020d19c0.c:
+    complete
+    .text       start:0x020d19c0 end:0x020d23a4
+
+src/auto/func_0210f8f8.c:
+    complete
+    .text       start:0x0210f8f8 end:0x0210f908
+
+src/auto/func_02110e18.c:
+    complete
+    .text       start:0x02110e18 end:0x021116a0

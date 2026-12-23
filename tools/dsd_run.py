@@ -1,12 +1,13 @@
 """dsd_run.py DSD_COMMAND... --config-path CONFIG : runs `dsd delink` / `dsd dis` around three limits of dsd 0.12.1 with
 hand-written assembly. Any other dsd command runs unchanged.
 
-delink: the objects cut from the ROM describe assembly wrongly, so objdiff reports less than 100 % for a function whose
-bytes are identical. The ROM is the reference in both corrections, and no other object is touched:
+delink: the objects cut from the ROM describe some functions wrongly, so objdiff reports less than 100 % for a function
+whose bytes are identical. The ROM is the reference in both corrections, and no other object is touched:
   * a conditional branch into another function (`bmi _dsub + 0x10`, `kind:arm_branch` in relocs.txt) is written as a
     plain `b`: the condition is copied back from the ROM;
-  * a table inside a function (read through pc) is left as code: the ranges listed in <arm9>/inline_data.txt, one
-    `start:0xADDR end:0xADDR` per line, get the `$d` / `$a` mapping symbols that mark data.
+  * a table inside a function (read through pc), or a constant pool past the point where dsd stopped reading (a long
+    thumb function that uses `bl` as a far branch), is left as code: the ranges listed in <arm9>/inline_data.txt, one
+    `start:0xADDR end:0xADDR` per line, get the `$d` / `$a` (`$t` in thumb code) mapping symbols that mark data.
 dis: dsd stops ("index out of bounds") when a function that keeps a word just before its first instruction
 (func_020012a8: `str r8, [pc, #-N]`) has a source file of its own. The listing is only read for the functions that have
 no source yet, so it is made from a copy of the config (build/dis/arm9) without those files' entries.
@@ -60,6 +61,18 @@ def sections(b) -> list[list[int]]:
     shoff, = struct.unpack_from("<I", b, 0x20)
     n, = struct.unpack_from("<H", b, 0x30)
     return [[shoff + i * 40, *struct.unpack_from("<10I", b, shoff + i * 40)] for i in range(n)]
+
+
+def is_thumb(b) -> bool:
+    """True when the object starts with thumb code (its first mapping symbol, at offset 0, is `$t`)."""
+    secs = sections(b)
+    sym = next(s for s in secs if s[2] == 2)
+    names = secs[sym[7]][5]
+    for o in range(sym[5], sym[5] + sym[6], 16):
+        name, value = struct.unpack_from("<II", b, o)
+        if value == 0 and b[names + name:names + name + 3] == b"$t\0":
+            return True
+    return False
 
 
 def add_mapping(b: bytearray, marks: list[tuple[int, str]]) -> bytearray:
@@ -147,13 +160,15 @@ def main() -> int:
         for a, z in ranges:
             for s, e, src in files:
                 if s <= a and z <= e:
-                    todo.setdefault(src, ([], []))[1].extend([(a - s, "$d"), (z - s, "$a")])
+                    todo.setdefault(src, ([], []))[1].extend([(a - s, "$d"), (z - s, "code")])
         for src, (branches, marks) in todo.items():
             obj = out / Path(src).with_suffix(".o")
             b = bytearray(obj.read_bytes())
             text = next(s for s in sections(b) if s[2] == 1 and s[3] & 4)
             for off, top in branches:
                 b[text[5] + off + 3] = top
+            code = "$t" if marks and is_thumb(b) else "$a"
+            marks = [(off, code if name == "code" else name) for off, name in marks]
             obj.write_bytes(add_mapping(b, marks) if marks else b)
     return 0
 

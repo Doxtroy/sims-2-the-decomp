@@ -4076,3 +4076,24 @@ src/auto/func_02112110.cpp 1.2/sp2p3 -Cpp_exceptions on
 src/auto/func_021121d8.cpp 1.2/sp2p3 -Cpp_exceptions on
 src/auto/func_02079e70.cpp 1.2/sp2p3
 src/auto/func_ov010_0214dbcc.cpp 1.2/sp2p3
+src/auto/__sinit_021127c8.c 1.2/sp2p3
+src/auto/__sinit_02112a28.cpp 1.2/sp2p3
+src/auto/__sinit_02112bd4.c 1.2/sp2p3
+src/auto/__sinit_02112c58.c 1.2/sp2p3
+src/auto/__sinit_02112cb0.c 1.2/sp2p3
+src/auto/__sinit_02112df8.c 1.2/sp2p3
+src/auto/__sinit_02112e24.c 1.2/sp2p3
+src/auto/__sinit_02112ebc.c 1.2/sp2p3
+src/auto/__sinit_02113070.cpp 1.2/sp2p3
+src/auto/__sinit_02116e70.c 1.2/sp2p3
+src/auto/__sinit_02116f84.cpp 1.2/sp2p3
+src/auto/__sinit_02117178.c 1.2/sp2p3
+src/auto/__sinit_021174d0.c 1.2/sp2p3
+src/auto/__sinit_ov006_0214aadc.c 1.2/sp2p3
+src/auto/__sinit_ov008_0214b010.c 1.2/sp2p3
+src/auto/_ll_udiv.c 1.2/sp2p3
+src/auto/_ull_mod.c 1.2/sp2p3
+src/auto/func_02011e04.cpp 1.2/sp2p3
+src/auto/func_020d19c0.c 1.2/sp2 -thumb
+src/auto/func_0210f8f8.c 1.2/sp2p3
+src/auto/func_02110e18.c 1.2/sp2p3 -pragma "opt_propagation off"
