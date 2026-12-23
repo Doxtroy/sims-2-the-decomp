@@ -3903,3 +3903,12 @@ src/auto/func_020a54a8.c 1.2/sp2p3
 src/auto/func_ov000_0214a4f0.c 1.2/sp2p3
 src/auto/func_020a4824.c 1.2/sp2p3
 src/auto/func_02066cac.cpp 1.2/sp2p3
+src/auto/func_020aa678.c 1.2/sp2p3
+src/auto/func_02055adc.cpp 1.2/sp2p3
+src/auto/func_02075dec.cpp 1.2/sp2p3
+src/auto/func_02065e0c.cpp 1.2/sp2p3
+src/auto/func_02018c54.cpp 1.2/sp2p3
+src/auto/func_020648b0.cpp 1.2/sp2p3
+src/auto/func_020900b8.cpp 1.2/sp2p3
+src/auto/func_0207c370.cpp 1.2/sp2p3
+src/auto/func_02084894.cpp 1.2/sp2p3
