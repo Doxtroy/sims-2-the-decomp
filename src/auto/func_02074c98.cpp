@@ -135,8 +135,9 @@ extern "C" void func_02074c98(Obj *o) {
     if (a == 0) {
         return;
     }
-    act  = func_020187ec(a->fe0);
-    busy = (act != 7 && act != 17 && act != 18 && act != 19 && act != 0x32) || (data_0213e434->flags & 0x80) ||
+    act = func_020187ec(a->fe0);
+    // keep !(act == 0x32): with `act != 0x32` mwccarm 1.2 randomly merges it into the bit mask of the other values
+    busy = (act != 7 && act != 17 && act != 18 && act != 19 && !(act == 0x32)) || (data_0213e434->flags & 0x80) ||
            (data_0213e434->flags & 0x40);
     if (act == 7 && !busy && func_02064644(data_0213e434, 0x36)) {
         func_02074978(o);
