@@ -5,7 +5,7 @@ no longer fit the functions of versions/<ID>. Functions of both versions are pai
 addresses are masked), which gives the address of each EU function here; then, for what changed in the EU since REV:
   symbols.txt      functions and labels of the changed ranges, names built on an address follow the address
   relocs.txt       the changed references; the target is read from this version's ROM, never computed from the EU
-  lcf_symbols.txt, inline_data.txt, asm_allowed.txt   same lines with this version's addresses
+  lcf_symbols.txt, inline_data.txt, asm_allowed.txt, include/globals.h   same lines with this version's addresses
 Sources of a symbol that disappears or changes size are removed, sources of a renamed one are renamed. Without --apply: only shows.
 """
 import argparse
@@ -246,6 +246,16 @@ def main():
             if t.split(' ')[0] not in defined:
                 out.append(t)
         writes[cfg / name] = '\n'.join(out) + '\n'
+    out, lost = [], 0
+    for line in (ROOT / 'include/globals.h').read_text(encoding='utf-8').splitlines():
+        bad = []
+        t = translate(line, bad)
+        if bad:
+            lost += 1
+            continue
+        out.append(t)
+    notes.append(f'globals.h: {len(out)} lines, {lost} globals not located')
+    writes[home / 'include/globals.h'] = '\n'.join(out) + '\n'
     out = []
     for line in (ROOT / 'config/asm_allowed.txt').read_text(encoding='utf-8').splitlines():
         bad = []

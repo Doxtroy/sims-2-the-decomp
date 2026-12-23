@@ -639,3 +639,23 @@ src/auto/func_ov003_0214b9f4.cpp:
 src/auto/func_ov003_0214b314.cpp:
     complete
     .text       start:0x0214b314 end:0x0214b688
+
+src/auto/func_ov003_0214e928.c:
+    complete
+    .text       start:0x0214e928 end:0x0214e9dc
+
+src/auto/func_ov003_0214da98.c:
+    complete
+    .text       start:0x0214da98 end:0x0214dd9c
+
+src/auto/func_ov003_0214b890.c:
+    complete
+    .text       start:0x0214b890 end:0x0214b894
+
+src/auto/func_ov003_0214b894.c:
+    complete
+    .text       start:0x0214b894 end:0x0214b898
+
+src/auto/func_ov003_0214b898.c:
+    complete
+    .text       start:0x0214b898 end:0x0214b89c

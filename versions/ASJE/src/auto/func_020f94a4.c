@@ -6,7 +6,7 @@ typedef unsigned long u32;
 extern void func_020fc964(register const void *srcp, register void *destp, register u32 size);
 typedef void (*MIDmaCallback)(void *);
 extern void func_020fc4c0(u32 dmaNo, const void *src, void *dest, u32 size);
-extern void func_020fc238(u32 dmaNo, const void *src, void *dest, u32 size, MIDmaCallback callback, void *arg);
+extern void _Z14DMAMemcpyAsyncijjjPFviEi(u32 dmaNo, const void *src, void *dest, u32 size, MIDmaCallback callback, void *arg);
 extern void func_020f94a4(void *src, u32 offset, u32 size);
 static inline void GXi_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size) {
     if (dmaNo != -1 && size > 0x30) {
@@ -17,7 +17,7 @@ static inline void GXi_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 siz
 }
 static inline void GXi_DmaCopy32Async(u32 dmaNo, const void *src, void *dest, u32 size, MIDmaCallback callback, void *arg) {
     if (dmaNo != -1) {
-        func_020fc238(dmaNo, src, dest, size, callback, arg);
+        _Z14DMAMemcpyAsyncijjjPFviEi(dmaNo, src, dest, size, callback, arg);
     } else {
         func_020fc964(src, dest, size);
     }

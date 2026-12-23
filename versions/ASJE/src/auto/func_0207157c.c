@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
-extern u32 func_020f9978(u32);
+extern u32 _Z19GetInterruptHandlerj(u32);
 extern void func_020532d4(void *);
 extern void func_020467cc(void *);
 extern void func_020f64c8(s32);
@@ -15,7 +15,7 @@ void **func_0207157c(void **arg0) {
     u32 h;
 
     *arg0 = (void *) &data_021325cc;
-    h     = func_020f9978(2);
+    h     = _Z19GetInterruptHandlerj(2);
     if (h == (u32) &func_020717e0) {
         func_020f64c8(0);
         func_020f982c(2);

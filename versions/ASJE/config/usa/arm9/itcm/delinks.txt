@@ -260,3 +260,51 @@ src/auto/func_01ffb98c.cpp:
 src/auto/func_01ffded8.c:
     complete
     .text       start:0x01ffded8 end:0x01ffdf30
+
+src/auto/func_01ff87d8.c:
+    complete
+    .text       start:0x01ff87d8 end:0x01ff8880
+
+src/auto/func_01ff8330.c:
+    complete
+    .text       start:0x01ff8330 end:0x01ff8704
+
+src/auto/func_01ff870c.c:
+    complete
+    .text       start:0x01ff870c end:0x01ff87d8
+
+src/auto/func_01ff8994.c:
+    complete
+    .text       start:0x01ff8994 end:0x01ff8a80
+
+src/auto/func_01ff8880.c:
+    complete
+    .text       start:0x01ff8880 end:0x01ff8990
+
+src/auto/func_01ff8000.c:
+    complete
+    .text       start:0x01ff8000 end:0x01ff8330
+
+src/auto/func_01ffdf30.c:
+    complete
+    .text       start:0x01ffdf30 end:0x01ffe084
+
+src/auto/func_01ff8b58.c:
+    complete
+    .text       start:0x01ff8b58 end:0x01ff8c00
+
+src/auto/func_01ff8d14.c:
+    complete
+    .text       start:0x01ff8d14 end:0x01ff8e0c
+
+src/auto/func_01ff8a80.c:
+    complete
+    .text       start:0x01ff8a80 end:0x01ff8b58
+
+src/auto/func_01ff8c00.c:
+    complete
+    .text       start:0x01ff8c00 end:0x01ff8d10
+
+src/auto/func_01ffc558.cpp:
+    complete
+    .text       start:0x01ffc558 end:0x01ffcecc

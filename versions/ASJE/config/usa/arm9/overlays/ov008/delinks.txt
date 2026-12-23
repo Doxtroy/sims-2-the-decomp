@@ -192,3 +192,19 @@ src/auto/func_ov008_0214a6f0.cpp:
 src/auto/func_ov008_0214aa2c.cpp:
     complete
     .text       start:0x0214aa2c end:0x0214ae58
+
+src/auto/__sinit_ov008_0214aed0.c:
+    complete
+    .init       start:0x0214aed0 end:0x0214af58
+
+src/auto/func_ov008_0214ae58.cpp:
+    complete
+    .text       start:0x0214ae58 end:0x0214ae68
+
+src/auto/func_ov008_0214ae68.cpp:
+    complete
+    .text       start:0x0214ae68 end:0x0214ae78
+
+src/auto/func_ov008_0214a6e0.c:
+    complete
+    .text       start:0x0214a6e0 end:0x0214a6e4

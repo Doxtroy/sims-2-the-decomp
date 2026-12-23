@@ -55,3 +55,7 @@ src/auto/func_ov004_02149a00.c:
 src/auto/func_ov004_0214a1d8.c:
     complete
     .text       start:0x0214a1d8 end:0x0214a658
+
+src/auto/func_ov004_02149dfc.c:
+    complete
+    .text       start:0x02149dfc end:0x0214a1d8

@@ -4,10 +4,11 @@
 typedef unsigned int u32;
 extern u32 data_02138be8;
 extern void func_020fc964(const void *src, void *dest, u32 size);
-extern void func_020fc238(u32 dmaNo, const void *src, void *dest, u32 size, void (*callback)(void *), void *arg);
+extern void _Z14DMAMemcpyAsyncijjjPFviEi(u32 dmaNo, const void *src, void *dest, u32 size, void (*callback)(void *),
+                                         void *arg);
 static inline void UnkGxCopy32Async(u32 dmaNo, const void *src, void *dest, u32 size) {
     if (dmaNo != -1) {
-        func_020fc238(dmaNo, src, dest, size, 0, 0);
+        _Z14DMAMemcpyAsyncijjjPFviEi(dmaNo, src, dest, size, 0, 0);
     } else {
         func_020fc964(src, dest, size);
     }

@@ -9,7 +9,7 @@ extern void func_020f6450(void);
 typedef volatile u32 vu32;
 typedef u32 OSIrqMask;
 extern OSIrqMask func_020f982c(OSIrqMask mask);
-extern OSIrqMask func_020f98ac(OSIrqMask mask);
+extern OSIrqMask _Z29AcknowledgeSpecificInterruptsj(OSIrqMask mask);
 extern int func_020fbd64(void);
 extern void func_020fbd78(int state);
 extern void func_020fbdd4(u32 cycles);
@@ -56,7 +56,7 @@ void func_02101fb4(u32 trigger, u16 logic, u16 keyPattern) {
     savedIme        = SetIme(0);
     savedInterrupts = func_020fbd64();
     savedIrqMask    = func_020f982c(0x3fffff);
-    func_020f98ac(0x40000);
+    _Z29AcknowledgeSpecificInterruptsj(0x40000);
     func_020fbd78(savedInterrupts);
     SetIme(1);
 
@@ -116,7 +116,7 @@ void func_02101fb4(u32 trigger, u16 logic, u16 keyPattern) {
     }
 
     func_020fbd64();
-    func_020f98ac(savedIrqMask);
+    _Z29AcknowledgeSpecificInterruptsj(savedIrqMask);
     func_020fbd78(savedInterrupts);
     SetIme(savedIme);
     if (cardEjected) {

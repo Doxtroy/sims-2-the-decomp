@@ -2403,9 +2403,9 @@ src/auto/func_020f9758.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_020f97f8.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_020f982c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/_Z24EnableSpecificInterruptsj.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_020f98ac.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/_Z29AcknowledgeSpecificInterruptsj.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_020f992c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_020f9978.c 1.2/sp2p3
+src/auto/_Z19GetInterruptHandlerj.c 1.2/sp2p3
 src/auto/func_020f9a04.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_020f9b0c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_020f9c2c.c 1.2/sp2p3
@@ -2470,7 +2470,7 @@ src/auto/func_020fc020.c 1.2/sp2p3
 src/auto/func_020fc090.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_020fc144.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_020fc1c8.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_020fc238.c 1.2/sp2p3
+src/auto/_Z14DMAMemcpyAsyncijjjPFviEi.c 1.2/sp2p3
 src/auto/func_020fc2e0.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_020fc3b8.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_020fc430.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
@@ -2778,7 +2778,7 @@ src/auto/func_0210d7f0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/_dfix.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_0210d940.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_0210d9cc.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/func_0210da08.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/_dflt.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/_dmul.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_0210f0f4.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_0210f178.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
@@ -3775,3 +3775,292 @@ src/auto/func_0210f4fc.c 1.2/sp2p3
 src/auto/_ull_mod.c 1.2/sp2p3
 src/auto/_ll_udiv.c 1.2/sp2p3
 src/auto/func_0210f7bc.c 1.2/sp2p3
+src/auto/func_01ff87d8.c 1.2/sp2p3
+src/auto/func_01ff8330.c 1.2/sp2p3
+src/auto/func_01ff870c.c 1.2/sp2p3
+src/auto/func_01ff8994.c 1.2/sp2p3
+src/auto/func_01ff8000.c 1.2/sp2p3
+src/auto/func_01ffdf30.c 1.2/sp2p3
+src/auto/func_01ff8b58.c 1.2/sp2p3
+src/auto/func_01ff8d14.c 1.2/sp2p3
+src/auto/func_01ff8a80.c 1.2/sp2p3
+src/auto/func_0200f6b4.c 1.2/sp2p3
+src/auto/func_020012a8.c 1.2/sp2p3
+src/auto/func_02001194.c 1.2/sp2p3
+src/auto/func_02003078.c 1.2/sp2p3
+src/auto/func_02002a14.c 1.2/sp2p3
+src/auto/func_0200f1cc.c 1.2/sp2p3
+src/auto/func_0201084c.c 1.2/sp2p3
+src/auto/func_02030dd0.c 1.2/sp2p3
+src/auto/func_0203c578.c 1.2/sp2p3
+src/auto/func_02046af4.c 1.2/sp2p3
+src/auto/func_020494c4.c 1.2/sp2p3 -pragma "opt_dead_assignments off"
+src/auto/func_02059010.c 1.2/sp2p3
+src/auto/func_0205b5c0.c 1.2/sp2p3
+src/auto/func_0205bd28.c 1.2/sp2p3
+src/auto/func_0205c39c.c 1.2/sp2p3
+src/auto/func_02060e28.c 1.2/sp2p3
+src/auto/func_02083334.c 1.2/sp2p3
+src/auto/func_02078768.c 1.2/sp2p3
+src/auto/func_0207b5dc.c 1.2/sp2p3
+src/auto/func_0209bc3c.c 1.2/sp2p3
+src/auto/func_0209cd74.c 1.2/sp2p3
+src/auto/func_020a57fc.c 1.2/sp2p3 -pragma "opt_dead_assignments off"
+src/auto/func_020a475c.c 1.2/sp2p3
+src/auto/func_020a53e0.c 1.2/sp2p3
+src/auto/func_0209c0c4.c 1.2/sp2p3 -pragma "opt_common_subs off" -pragma "opt_loop_invariants off" -pragma "opt_dead_assignments off"
+src/auto/func_020a0f34.c 1.2/sp2p3
+src/auto/func_020a85d0.c 1.2/sp2p3
+src/auto/func_020aa5b0.c 1.2/sp2p3
+src/auto/func_020a9310.c 1.2/sp2p3
+src/auto/func_020ac60c.c 1.2/sp2p3
+src/auto/func_020a9f68.c 1.2/sp2p3
+src/auto/func_020b7c44.c 1.2/sp2p3
+src/auto/func_020bf828.c 1.2/sp2p3 -pragma "opt_dead_assignments off"
+src/auto/func_020c4a88.c 1.2/sp2p3
+src/auto/func_020cab38.c 1.2/sp2p3
+src/auto/func_020d1884.c 1.2/sp2 -thumb
+src/auto/func_020d071c.c 1.2/sp2p3 -thumb
+src/auto/func_020db6a4.c 1.2/sp2p3 -nointerworking
+src/auto/func_020dc0b4.c 1.2/sp2p3 -nointerworking
+src/auto/func_020dd068.c 1.2/sp2p3 -nointerworking
+src/auto/func_020dc5ac.c 1.2/sp2p3 -nointerworking
+src/auto/func_020dc798.c 1.2/sp2p3 -nointerworking
+src/auto/func_020de8d4.c 1.2/sp3
+src/auto/func_020dee14.c 1.2/sp3
+src/auto/func_020e3258.c 1.2/sp3 -nointerworking
+src/auto/func_020e3cfc.c 1.2/sp2p3
+src/auto/func_020e04a0.c 1.2/sp3 -nointerworking
+src/auto/func_020e4028.c 1.2/sp2p3
+src/auto/func_020e43cc.c 1.2/sp2p3
+src/auto/func_020e44dc.c 1.2/sp2p3
+src/auto/func_020e40e8.c 1.2/sp2p3
+src/auto/func_020e97f4.c 1.2/sp3
+src/auto/func_020ea530.c 1.2/sp3
+src/auto/func_020ea8e0.c 1.2/sp2p3 -nointerworking
+src/auto/func_020faf00.c 1.2/sp2p3
+src/auto/func_020fa3a4.c 1.2/sp2p3
+src/auto/func_0210934c.c 1.2/sp2p3
+src/auto/func_0210e39c.c 1.2/sp2p3
+src/auto/func_0210e3e4.c 1.2/sp2p3
+src/auto/func_0210e93c.c 1.2/sp2p3
+src/auto/func_02110cdc.c 1.2/sp2p3 -pragma "opt_propagation off"
+src/auto/func_ov000_0214a3b0.c 1.2/sp2p3
+src/auto/func_ov003_0214e928.c 1.2/sp2p3
+src/auto/func_ov004_02149dfc.c 1.2/sp2p3
+src/auto/func_ov010_0214acec.c 1.2/sp2p3
+src/auto/lbl_020fd2d4.c 1.2/sp2p3
+src/auto/_u32_div_f.c 1.2/sp2p3
+src/auto/__sinit_0211268c.c 1.2/sp2p3
+src/auto/func_ov010_0214ffd0.c 1.2/sp2p3
+src/auto/__sinit_02112a98.c 1.2/sp2p3
+src/auto/__sinit_02112b1c.c 1.2/sp2p3
+src/auto/__sinit_02112b74.c 1.2/sp2p3
+src/auto/__sinit_02112cbc.c 1.2/sp2p3
+src/auto/__sinit_02112ce8.c 1.2/sp2p3
+src/auto/__sinit_02112d80.c 1.2/sp2p3
+src/auto/__sinit_02116d34.c 1.2/sp2p3
+src/auto/__sinit_0211703c.c 1.2/sp2p3
+src/auto/__sinit_02117394.c 1.2/sp2p3
+src/auto/__sinit_ov008_0214aed0.c 1.2/sp2p3
+src/auto/__sinit_ov006_0214a99c.c 1.2/sp2p3
+src/auto/func_02005198.cpp 1.2/sp2p3
+src/auto/func_020068f4.cpp 1.2/sp2p3
+src/auto/func_02004c18.cpp 1.2/sp2p3
+src/auto/func_01ffc558.cpp 1.2/sp2p3
+src/auto/func_02008e9c.cpp 1.2/sp2p3
+src/auto/func_02010058.cpp 1.2/sp2p3
+src/auto/func_02018c54.cpp 1.2/sp2p3
+src/auto/func_02007c64.cpp 1.2/sp2p3
+src/auto/func_0201a5b4.cpp 1.2/sp2p3
+src/auto/func_0201aad0.cpp 1.2/sp2p3
+src/auto/func_02011e04.cpp 1.2/sp2p3
+src/auto/func_0201f6f0.cpp 1.2/sp2p3
+src/auto/func_0201b0dc.cpp 1.2/sp2p3
+src/auto/func_0201feec.cpp 1.2/sp2p3
+src/auto/func_02022344.cpp 1.2/sp2p3
+src/auto/func_020235a8.cpp 1.2/sp2p3
+src/auto/func_02024174.cpp 1.2/sp2p3
+src/auto/func_02023cac.cpp 1.2/sp2p3
+src/auto/func_02029d98.cpp 1.2/sp2p3
+src/auto/func_020293a4.cpp 1.2/sp2p3
+src/auto/func_020303b0.cpp 1.2/sp2p3
+src/auto/func_020332f8.cpp 1.2/sp2p3
+src/auto/func_02034978.cpp 1.2/sp2p3
+src/auto/func_0203544c.cpp 1.2/sp2p3
+src/auto/func_02031ec8.cpp 1.2/sp2p3
+src/auto/func_020326d4.cpp 1.2/sp2p3
+src/auto/func_02035a20.cpp 1.2/sp2p3
+src/auto/func_020384a0.cpp 1.2/sp2p3
+src/auto/func_02037970.cpp 1.2/sp2p3
+src/auto/func_020365b8.cpp 1.2/sp2p3
+src/auto/func_02039d38.cpp 1.2/sp2p3
+src/auto/func_0203a688.cpp 1.2/sp2p3
+src/auto/func_02038b20.cpp 1.2/sp2p3
+src/auto/func_0203fed8.cpp 1.2/sp2p3
+src/auto/func_020483f8.cpp 1.2/sp2p3
+src/auto/func_0204adc0.cpp 1.2/sp2p3
+src/auto/func_0204b6a0.cpp 1.2/sp2p3
+src/auto/func_02055a64.cpp 1.2/sp2p3
+src/auto/func_02054100.cpp 1.2/sp2p3
+src/auto/func_0205366c.cpp 1.2/sp2p3
+src/auto/func_0205e320.cpp 1.2/sp2p3
+src/auto/func_02064838.cpp 1.2/sp2p3
+src/auto/func_02063744.cpp 1.2/sp2p3
+src/auto/func_020605ac.cpp 1.2/sp2p3
+src/auto/func_020654e8.cpp 1.2/sp2p3
+src/auto/func_02065d94.cpp 1.2/sp2p3
+src/auto/func_02066248.cpp 1.2/sp2p3
+src/auto/func_02066c34.cpp 1.2/sp2p3
+src/auto/func_020724b8.cpp 1.2/sp2p3
+src/auto/func_02070de0.cpp 1.2/sp2p3
+src/auto/func_0206d004.cpp 1.2/sp2p3
+src/auto/func_0206eb24.cpp 1.2/sp2p3
+src/auto/func_02076ae8.cpp 1.2/sp2p3
+src/auto/func_02074c20.cpp 1.2/sp2p3
+src/auto/func_0207c2f8.cpp 1.2/sp2p3
+src/auto/func_02075d74.cpp 1.2/sp2p3
+src/auto/func_02077f2c.cpp 1.2/sp2p3
+src/auto/func_02079df8.cpp 1.2/sp2p3
+src/auto/func_0207df4c.cpp 1.2/sp2p3
+src/auto/func_0207d920.cpp 1.2/sp2p3
+src/auto/func_0207edd0.cpp 1.2/sp2p3
+src/auto/func_0207d254.cpp 1.2/sp2p3
+src/auto/func_0207c75c.cpp 1.2/sp2p3
+src/auto/func_0207f5c4.cpp 1.2/sp2p3
+src/auto/func_0208567c.cpp 1.2/sp2p3
+src/auto/func_0207fe88.cpp 1.2/sp2p3
+src/auto/func_02084d14.cpp 1.2/sp2p3
+src/auto/func_0208481c.cpp 1.2/sp2p3
+src/auto/func_020861c8.cpp 1.2/sp2p3
+src/auto/func_02087c64.cpp 1.2/sp2p3
+src/auto/func_0208736c.cpp 1.2/sp2p3
+src/auto/func_02088ab8.cpp 1.2/sp2p3
+src/auto/func_0208bb24.cpp 1.2/sp2p3
+src/auto/func_0208fff0.cpp 1.2/sp2p3
+src/auto/func_020a2360.cpp 1.2/sp2p3
+src/auto/func_020ac250.cpp 1.2/sp2p3
+src/auto/func_020adbbc.cpp 1.2/sp2p3
+src/auto/func_020a7fa0.cpp 1.2/sp2p3
+src/auto/func_020a58e0.cpp 1.2/sp2p3
+src/auto/func_020ae1cc.cpp 1.2/sp2p3
+src/auto/func_020ae670.cpp 1.2/sp2p3
+src/auto/func_020af038.cpp 1.2/sp2p3
+src/auto/func_020af924.cpp 1.2/sp2p3
+src/auto/func_020aea04.cpp 1.2/sp2p3
+src/auto/func_020b06b8.cpp 1.2/sp2p3
+src/auto/func_020b0bbc.cpp 1.2/sp2p3
+src/auto/func_020b54e8.cpp 1.2/sp2p3
+src/auto/func_020b1160.cpp 1.2/sp2p3
+src/auto/func_020b5c28.cpp 1.2/sp2p3
+src/auto/func_020ba4d0.cpp 1.2/sp2p3
+src/auto/func_020b729c.cpp 1.2/sp2p3
+src/auto/func_020bfa54.cpp 1.2/sp2p3 -pragma "opt_common_subs off"
+src/auto/func_020b3fb0.cpp 1.2/sp2p3
+src/auto/func_020c937c.cpp 1.2/sp2p3
+src/auto/func_020c2708.cpp 1.2/sp2p3
+src/auto/func_020c718c.cpp 1.2/sp2p3 -pragma "opt_propagation off"
+src/auto/func_020c2de4.cpp 1.2/sp2p3
+src/auto/func_020c9908.cpp 1.2/sp2p3
+src/auto/func_020ce754.cpp 1.2/sp2p3
+src/auto/func_020ce104.cpp 1.2/sp2p3
+src/auto/func_020ca4dc.cpp 1.2/sp2p3
+src/auto/func_020d91e4.cpp 1.2/sp2p3
+src/auto/func_020d6394.cpp 1.2/sp2p3
+src/auto/func_020cf2f8.cpp 1.2/sp2p3
+src/auto/func_020cebfc.cpp 1.2/sp2p3
+src/auto/func_020da068.cpp 1.2/sp2p3
+src/auto/func_ov000_0214ab9c.cpp 1.2/sp2p3
+src/auto/func_ov000_0214ba0c.cpp 1.2/sp2p3
+src/auto/func_ov000_0214c58c.cpp 1.2/sp2p3
+src/auto/func_ov000_0214caf0.cpp 1.2/sp2p3
+src/auto/func_ov002_02149aa0.cpp 1.2/sp2p3
+src/auto/func_ov008_0214ae58.cpp 1.2/sp2p3
+src/auto/func_ov008_0214ae68.cpp 1.2/sp2p3
+src/auto/func_ov009_0214a818.cpp 1.2/sp2p3
+src/auto/func_ov009_0214afc0.cpp 1.2/sp2p3
+src/auto/func_ov017_0214a214.cpp 1.2/sp2p3
+src/auto/func_ov017_0214b69c.cpp 1.2/sp2p3
+src/auto/func_ov010_0214da8c.cpp 1.2/sp2p3
+src/auto/__sinit_021128ec.cpp 1.2/sp2p3
+src/auto/func_ov018_02149f6c.cpp 1.2/sp2p3
+src/auto/__sinit_02112f34.cpp 1.2/sp2p3
+src/auto/func_02111f08.cpp 1.2/sp2p3 -Cpp_exceptions on
+src/auto/func_02111fd4.cpp 1.2/sp2p3 -Cpp_exceptions on
+src/auto/func_02053c9c.cpp 1.2/sp2p3
+src/auto/func_0204f910.c 1.2/sp2p3
+src/auto/func_02073cd0.c 1.2/sp2p3
+src/auto/func_0208553c.cpp 1.2/sp2p3
+src/auto/func_0201d8f0.cpp 1.2/sp2p3
+src/auto/func_02051d18.c 1.2/sp2p3
+src/auto/func_020c1dec.cpp 1.2/sp2p3
+src/auto/func_020d7e48.c 1.2/sp2p3
+src/auto/func_020c0708.cpp 1.2/sp2p3
+src/auto/func_020e00b0.c 1.2/b56 -nointerworking
+src/auto/func_020e47fc.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020e012c.c 1.2/b56 -nointerworking
+src/auto/func_020e472c.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020e4e70.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020e490c.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020e4b7c.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020e59c4.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020e6978.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020e5060.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020e60fc.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020e8310.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020e7548.c 1.2/b56 -nointerworking -pragma "opt_addtogetherconstantpartsoftreeexpressions off"
+src/auto/func_020e9444.c 1.2/sp3
+src/auto/func_020fb4f0.c 1.2/sp2p3
+src/auto/func_0210d39c.c 1.2/sp2p3
+src/auto/func_0210e49c.c 1.2/sp2p3
+src/auto/func_0210e8bc.c 1.2/sp2p3
+src/auto/func_0210e54c.c 1.2/sp2p3
+src/auto/func_0210ed3c.c 1.2/sp2p3
+src/auto/func_0210fda4.c 1.2/sp2p3
+src/auto/func_02111e5c.cpp 1.2/sp2p3 -Cpp_exceptions on
+src/auto/func_02111de4.cpp 1.2/sp2p3 -Cpp_exceptions on
+src/auto/func_0211209c.cpp 1.2/sp2p3 -Cpp_exceptions on
+src/auto/func_020dae54.c 1.2/sp2p3 -nointerworking
+src/auto/func_020d08e0.c 1.2/sp2p3 -thumb
+src/auto/func_020dba2c.c 1.2/sp3
+src/auto/func_020fce40.c 1.2/sp2p3 -thumb
+src/auto/func_020fcc74.c 2.0/sp1p5 -thumb
+src/auto/func_020fcc64.c 2.0/sp1p5 -thumb
+src/auto/func_0210ea50.c 1.2/sp2p3
+src/auto/func_0210ebf8.c 1.2/sp2p3
+src/auto/func_021121f4.c 1.2/sp2p3
+src/auto/func_ov003_0214da98.c 1.2/sp2p3
+src/auto/__sinit_02112dcc.c 1.2/sp2p3
+src/auto/__sinit_02117504.c 1.2/sp2p3
+src/auto/__sinit_02116e48.cpp 1.2/sp2p3
+src/auto/func_0201be18.cpp 1.2/sp2p3
+src/auto/func_02046bac.cpp 1.2/sp2p3
+src/auto/func_020497cc.c 1.2/sp2p3
+src/auto/func_02049864.c 1.2/sp2p3
+src/auto/func_02049930.c 1.2/sp2p3
+src/auto/func_02049a88.c 1.2/sp2p3
+src/auto/func_0207e57c.cpp 1.2/sp2p3
+src/auto/func_0208b6dc.cpp 1.2/sp2p3
+src/auto/func_0208f6c8.cpp 1.2/sp2p3
+src/auto/func_020a414c.cpp 1.2/sp2p3
+src/auto/func_020ca0c8.c 1.2/sp2p3
+src/auto/func_020d04e4.c 1.2/sp2p3 -thumb -pragma "opt_arithtransformation off"
+src/auto/func_02100080.c 1.2/sp2p3
+src/auto/func_0210a6c8.c 1.2/sp2p3
+src/auto/func_0210b154.c 1.2/sp2p3
+src/auto/func_0210c20c.c 1.2/sp2p3
+src/auto/func_0210eae4.c 1.2/sp2p3
+src/auto/func_0210ec8c.c 1.2/sp2p3
+src/auto/__sinit_021128b4.c 1.2/sp2p3
+src/auto/__sinit_0211735c.c 1.2/sp2p3
+src/auto/__sinit_02117498.c 1.2/sp2p3
+src/auto/func_0206ad64.c 1.2/sp2p3
+src/auto/_ZN12ValueManager7GetByIdEl.c 1.2/sp2p3
+src/auto/func_020dae64.c 1.2/sp2p3 -nointerworking
+src/auto/lbl_020db6dc.c 1.2/sp2p3 -nointerworking
+src/auto/lbl_020dc0b8.c 1.2/sp2p3 -nointerworking
+src/auto/func_020dd070.c 1.2/sp2p3 -nointerworking
+src/auto/func_020de854.c 1.2/sp2p3 -nointerworking
+src/auto/lbl_020e3270.c 1.2/sp3 -nointerworking
+src/auto/lbl_020ea8f0.c 1.2/sp2p3 -nointerworking
+src/auto/func_020ea900.c 1.2/sp3

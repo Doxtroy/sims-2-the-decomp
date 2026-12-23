@@ -2011,8 +2011,7 @@ func_0206a3d0 kind:function(arm,size=0x11c) addr:0x0206a3d0
 func_0206a4ec kind:function(arm,size=0x6f8) addr:0x0206a4ec
 func_0206abe4 kind:function(arm,size=0x104) addr:0x0206abe4
 func_0206ace8 kind:function(arm,size=0x7c) addr:0x0206ace8
-func_0206ad64 kind:function(arm,size=0x88) addr:0x0206ad64
-func_0206adec kind:function(arm,size=0x8) addr:0x0206adec
+func_0206ad64 kind:function(arm,size=0x90) addr:0x0206ad64
 func_0206adf4 kind:function(arm,size=0x114) addr:0x0206adf4
 func_0206af08 kind:function(arm,size=0xcc) addr:0x0206af08
 func_0206afd4 kind:function(arm,size=0xcc) addr:0x0206afd4
@@ -3929,10 +3928,10 @@ func_020f97f4 kind:function(arm,size=0x4) addr:0x020f97f4
 func_020f97f8 kind:function(arm,size=0x34) addr:0x020f97f8
 func_020f982c kind:function(arm,size=0x48) addr:0x020f982c
 _Z24EnableSpecificInterruptsj kind:function(arm,size=0x38) addr:0x020f9874
-func_020f98ac kind:function(arm,size=0x34) addr:0x020f98ac
+_Z29AcknowledgeSpecificInterruptsj kind:function(arm,size=0x34) addr:0x020f98ac
 _Z24SetTimerOverflowCallbackiPFviEi kind:function(arm,size=0x4c) addr:0x020f98e0
 func_020f992c kind:function(arm,size=0x4c) addr:0x020f992c
-func_020f9978 kind:function(arm,size=0x8c) addr:0x020f9978
+_Z19GetInterruptHandlerj kind:function(arm,size=0x8c) addr:0x020f9978
 func_020f9a04 kind:function(arm,size=0x90) addr:0x020f9a04
 func_020f9a94 kind:function(arm,size=0x14) addr:0x020f9a94
 func_020f9aa8 kind:function(arm,size=0xc) addr:0x020f9aa8
@@ -4055,7 +4054,7 @@ func_020fc020 kind:function(arm,size=0x70) addr:0x020fc020
 func_020fc090 kind:function(arm,size=0xb4) addr:0x020fc090
 func_020fc144 kind:function(arm,size=0x84) addr:0x020fc144
 func_020fc1c8 kind:function(arm,size=0x70) addr:0x020fc1c8
-func_020fc238 kind:function(arm,size=0xa8) addr:0x020fc238
+_Z14DMAMemcpyAsyncijjjPFviEi kind:function(arm,size=0xa8) addr:0x020fc238
 func_020fc2e0 kind:function(arm,size=0xd8) addr:0x020fc2e0
 func_020fc3b8 kind:function(arm,size=0x78) addr:0x020fc3b8
 func_020fc430 kind:function(arm,size=0x90) addr:0x020fc430
@@ -4445,7 +4444,7 @@ func_0210d7f0 kind:function(arm,size=0x104) addr:0x0210d7f0
 _dfix kind:function(arm,size=0x4c) addr:0x0210d8f4
 func_0210d940 kind:function(arm,size=0x8c) addr:0x0210d940
 func_0210d9cc kind:function(arm,size=0x3c) addr:0x0210d9cc
-func_0210da08 kind:function(arm,size=0x40) addr:0x0210da08
+_dflt kind:function(arm,size=0x40) addr:0x0210da08
 _dmul kind:function(arm,size=0x364) addr:0x0210da48
 _dsub kind:function(arm,size=0x3b4) addr:0x0210ddc4
 lbl_0210ddd4 kind:label(arm) addr:0x0210ddd4
@@ -4475,12 +4474,12 @@ func_0210e93c kind:function(arm,size=0x4) addr:0x0210e93c
 func_0210e940 kind:function(arm,size=0x88) addr:0x0210e940
 func_0210e9c8 kind:function(arm,size=0x88) addr:0x0210e9c8
 func_0210ea50 kind:function(arm,size=0x94) addr:0x0210ea50
-.L_0210ea64 kind:label(arm) addr:0x0210ea64 local
+lbl_0210ea64 kind:label(arm) addr:0x0210ea64
 func_0210eae4 kind:function(arm,size=0x4) addr:0x0210eae4
-func_0210eae8 kind:function(arm,size=0x88) addr:0x0210eae8
-func_0210eb70 kind:function(arm,size=0x88) addr:0x0210eb70
+_dgr kind:function(arm,size=0x88) addr:0x0210eae8
+_dgeq kind:function(arm,size=0x88) addr:0x0210eb70
 func_0210ebf8 kind:function(arm,size=0x94) addr:0x0210ebf8
-.L_0210ec0c kind:label(arm) addr:0x0210ec0c local
+lbl_0210ec0c kind:label(arm) addr:0x0210ec0c
 func_0210ec8c kind:function(arm,size=0x4) addr:0x0210ec8c
 func_0210ec90 kind:function(arm,size=0x50) addr:0x0210ec90
 func_0210ece0 kind:function(arm,size=0x50) addr:0x0210ece0
