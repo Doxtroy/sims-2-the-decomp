@@ -17,6 +17,9 @@ inlined at every return) as an extra `.text` section of its own, which the origi
 `-nodead` link keeps (HoM func_ov123_020d4b78: `Vec::~Vec`, 0x18 bytes, the overlay shifts). When a source
 object's `.text` sections are larger than its delinks range and removing the ones nothing references makes it
 exactly that size, the copy is linked with those sections emptied. Objects that already fit are never touched.
+It also drops the `.exception` / `.exceptix` sections of a source object whose delinks entry declares none: C++ runtime
+functions with a real try/catch need `-Cpp_exceptions on` to give their code, but the game's exception index is empty
+(Sims 2 func_02111f98), and the lcf's EXCEPTION command would add one entry per object.
 Then it runs the linker command with the lcf / @objects arguments replaced. Nothing to do -> runs it unchanged.
 Inputs are never modified (no ninja dirty loop).
 """
@@ -124,6 +127,14 @@ def dead_sections(path: Path, want: int):
     return dead if dead and total(keep) == want else None
 
 
+def exception_sections(path: Path):
+    """Indexes of the C++ exception table sections of an object (compiled with -Cpp_exceptions on)."""
+    b = path.read_bytes()
+    if b[:4] != b'\x7fELF' or b'.exceptix' not in b:
+        return []
+    return [i for i, x in enumerate(elf(b)) if x['name'] in ('.exception', '.exceptix') and x['size']]
+
+
 def strip_sections(src: Path, dst: Path, dead: list):
     """Copy an object with some sections (and their relocations) emptied: size 0, symbols in them size 0."""
     b = bytearray(src.read_bytes())
@@ -168,11 +179,13 @@ def main():
     extra = [l.strip() for l in symfile.read_text(encoding='utf-8').splitlines()
              if l.strip() and not l.strip().startswith('#')] if symfile.exists() else []
     paths0 = [p.strip().strip('"') for p in objfile.read_text(encoding='utf-8').splitlines() if p.strip()]
-    dead = {}
+    dead, tables = {}, {**ranges('.exception'), **ranges('.exceptix')}
     for p in paths0:
         name = Path(p).name
         if name in rng and Path(p).exists():
-            d = dead_sections(Path(p), rng[name][1] - rng[name][0])
+            d = dead_sections(Path(p), rng[name][1] - rng[name][0]) or []
+            if name not in tables:
+                d = d + exception_sections(Path(p))
             if d:
                 dead[name] = d
     if not aligns and not extra and not dead:

@@ -313,13 +313,14 @@ def main():
 
         n.rule(
             name="delink",
-            command=f"{DSD} {DSD_BASE_FLAGS} delink --config-path $config_path"
+            command=f"{PYTHON} {TOOLS_REL}/dsd_run.py {DSD} {DSD_BASE_FLAGS} delink --config-path $config_path"
         )
         n.newline()
 
         n.rule(
             name="disassemble",
-            command=f"{DSD} {DSD_BASE_FLAGS} dis --config-path $config_path --asm-path $output_path --ual"
+            command=f"{PYTHON} {TOOLS_REL}/dsd_run.py {DSD} {DSD_BASE_FLAGS} dis --config-path $config_path "
+                    f"--asm-path $output_path --ual"
         )
         n.newline()
 
@@ -678,9 +679,10 @@ def add_delink_and_lcf_builds(n: ninja_syntax.Writer, project: Project):
     delink_files = project.delink_files()
     if len(delink_files) > 0:
         n.comment("Delink ELF binaries when any delinks.txt file is modified")
+        inline = project.game_config / "arm9" / "inline_data.txt"
         n.build(
             inputs=project.dsd_configs() + [rom_config],
-            implicit=DSD,
+            implicit=[DSD, f"{TOOLS_REL}/dsd_run.py"] + ([str(inline)] if inline.exists() else []),
             rule="delink",
             outputs=delink_files,
             variables={

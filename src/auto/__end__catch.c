@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
-void func_02110850(void *arg0) {
+void __end__catch(void *arg0) {
     M2C_UNK (*temp_r2)(s32, M2C_UNK);
     s32 temp_r1;
 

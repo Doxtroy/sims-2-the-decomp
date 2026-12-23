@@ -3,7 +3,7 @@
  * CC0-1.0), reused by tools/donor_match.py */
 typedef unsigned long long u64;
 // clang-format off
-asm u64 func_0210fab8(u64 left, u64 right)
+asm u64 _ll_mul(u64 left, u64 right)
 {
     stmdb sp!, {r4, r5, lr}
     umull r5, r4, r0, r2
