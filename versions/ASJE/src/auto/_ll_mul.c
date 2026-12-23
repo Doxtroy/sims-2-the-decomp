@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02039964 from battle-of-giants-dinosaurs/src/auto/func_02039964.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* _ll_mul from https://github.com/Yokimitsuro/khdays-decomp libs/msl/c/asm_stubs/auto/_ll_mul.c (license:
+ * CC0-1.0), reused by tools/donor_match.py */
 typedef unsigned long long u64;
 // clang-format off
-asm u64 func_0210f5a4(u64 left, u64 right)
+asm u64 _ll_mul(u64 left, u64 right)
 {
     stmdb sp!, {r4, r5, lr}
     umull r5, r4, r0, r2

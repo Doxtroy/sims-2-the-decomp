@@ -3,7 +3,7 @@
 # shifted in this version, immediates and pool words) with prototypes/immfix.py, submits, commits, reports.
 V="$(cd "$(dirname "$0")" && pwd)"; DS="$(cd "$V/../../.." && pwd)"; source "$DS/env.sh" >/dev/null 2>&1
 G="$DS/studio/gametools"
-TRAILER='Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+TRAILER='Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>'
 say() { echo "$(date '+%m-%d %H:%M') $*" >> "$V/zones_chain.log"; }
 for id in "$@"; do
   cd "$V/$id" || continue

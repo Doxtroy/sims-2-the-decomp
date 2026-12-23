@@ -1,0 +1,83 @@
+# Functions written as `asm void` with the user's approval (2026-11-06): hand-written code proven not to be C
+# (rounds rsel/rsel2, several profiles tried). workbench.judge skips the fake-match check for these names only.
+func_0210e04c  soft-float compare: constant kept in r3 + `cmp r3, r0, lsl #1`, conditional bx
+func_0210e088  soft-float compare (same family as 0210e04c)
+func_0210e0fc  soft-float compare: `cmphs r3, r1, lsl #1`, bicmi/rsbmi
+func_0210e138  soft-float compare (same family as 0210e0fc)
+func_0210e1b8  soft-float compare (same family as 0210e0fc)
+func_0210e1f4  soft-float compare (same family as 0210e0fc)
+func_0210e230  soft-float compare: result returned in the CPSR flags (r0 never written)
+func_0210e26c  soft-float compare: constant in r3 + conditional bx
+func_0210e290  soft-float compare (same family as 0210e26c)
+func_0210e2b4  soft-float 3-way double compare: carry test `cmn ip, r1, lsl #1`
+func_0210e344  soft-float 3-way double compare (same as 0210e2b4)
+func_0210e3d4  soft-float double compare (dneq): `cmn ip, r1, lsl #1`, flags reused across blocks
+_deq           soft-float double compare: `cmn ip, r1, lsl #1` (asm in other decomps too)
+func_0210e568  soft-float double compare (lt)
+func_0210e5f0  soft-float double compare (le)
+_dgr  soft-float double compare (gt)
+_dgeq  soft-float double compare (ge)
+func_0210e8b8  soft-float compare: `cmn ip, rX, lsl #1`, branch back into a shared block
+func_0210e908  soft-float compare (same as 0210e8b8)
+func_01ff8880  ITCM routine: inputs in r8-r11/lr, returns with ldm lr!,{...,pc} without pushing lr
+func_01ff8c00  ITCM routine (same as 01ff8880)
+func_020fc88c  thumb block clear: three zero registers + stmia r0!,{r1,r2,r3}
+func_020fc89c  thumb block clear (same idiom)
+func_02001394  fragment: self-branching tail after the hand-asm func_020012a8, no prologue, no return
+func_020015f8  fragment: self-branching tail after the hand-asm func_020013a8, no prologue, no return
+# rpaste 2026-11-06: C++ this-adjust thunks (ldr ip,=-N; add r0,r0,ip; b dtor), same category as the ov008 thunks
+_u32_div_f  soft division runtime: add pc,pc,r2,lsl #2 into unrolled adcs chain (asm in tom-and-jerry-tales too)
+func_0210f9cc  soft-float _ddiv: code-embedded table via sub r4,pc (asm in tom-and-jerry-tales too)
+__rethrow  C++ runtime __rethrow: prologue-only fragment, saves r4-r11/ip/lr and branches out (asm in sm64ds-decomp too)
+func_020013a8  qadd saturation (never emitted by mwcc) + computed `add pc, pc, r4, lsl #2` entry; same bytes as Lego SW II func_02000e20 (2026-12-15 tour)
+func_0200160c  qadd/qdadd (never emitted by mwcc) + `subne lr, pc` jump into the unrolled loop; same bytes as Lego SW II func_02001084 (2026-12-15 tour)
+# 2026-12-23: proven by the code itself (AGENTS.md rule 3), evidence on each line
+func_01ff8000  ITCM Huffman/LZ decoder: saves ip on the stack, keeps its bit buffer in r8/r9/ip across local bl subroutines that return with bx lr (was split at 01ff8114, one routine)
+func_01ff8330  audio mixer driver: calls the hand-asm loops with inputs in r8-r11 and inline data after the call, ldm lr! return, clz/smlal
+func_01ff870c  audio mixer inner loop: inputs in r8-r11 and lr, writes r4-r11 without saving them, returns with ldm lr!,{...,pc} (inline data after the call)
+func_01ff87d8  audio mixer inner loop: inputs in r8-r11 and lr, writes r4-r11 without saving them, returns with ldm lr!,{...,pc} (inline data after the call)
+func_01ff8994  audio mixer inner loop: inputs in r8-r11 and lr, writes r4-r11 without saving them, returns with ldm lr!,{...,pc} (inline data after the call), stores into the word before its own code (str r8, [pc, #-N])
+func_01ff8a80  audio mixer inner loop: inputs in r8-r11 and lr, writes r4-r11 without saving them, returns with ldm lr!,{...,pc} (inline data after the call)
+func_01ff8b58  audio mixer inner loop: inputs in r8-r11 and lr, writes r4-r11 without saving them, returns with ldm lr!,{...,pc} (inline data after the call)
+func_01ff8d14  audio mixer inner loop: inputs in r8-r11 and lr, writes r4-r11 without saving them, returns with ldm lr!,{...,pc} (inline data after the call), stores into the word before its own code (str r8, [pc, #-N])
+func_02001194  audio mixer inner loop: inputs in r8-r11 and lr, writes r4-r11 without saving them, returns with ldm lr!,{...,pc} (inline data after the call)
+func_020012a8  audio mixer inner loop: inputs in r8-r11 and lr, writes r4-r11 without saving them, returns with ldm lr!,{...,pc} (inline data after the call), stores into the word before its own code (str r8, [pc, #-N])
+func_01ffdf30  IRQ thread switch: msr cpsr_c / mrs spsr, saves ip on the stack, pops pc without pushing lr
+func_020fb118  CP15 read: mrc p15, 0, r0, c6, c2, 0
+func_0210dda0  soft-float _fadd: bmi into the middle of _fsub (func_0210f124 + 0xc)
+func_0210f124  soft-float _fsub: bmi into the middle of _fadd (func_0210dda0 + 0xc), clz
+_dadd  soft-float _dadd: bmi into the middle of _dsub (+0x10), rrx carry chains
+_dsub  soft-float _dsub: bmi into the middle of _dadd (+0x10), clz
+func_0210e964  soft-float _fdiv: reciprocal table inside the code read through pc (sub r0, pc, #0x94), clz
+func_0210e0c4  soft-float compare: result returned in the CPSR flags (r0 never written)
+func_0210e174  soft-float compare: result returned in the CPSR flags (r0 never written)
+func_0210e4e4  soft-float double compare: result returned in the CPSR flags (r0 never written)
+func_0210e678  soft-float double compare: result returned in the CPSR flags (r0 never written)
+func_0210e820  soft-float double compare: result returned in the CPSR flags (r0 never written)
+func_0210e564  soft-float double compare: one branch into the middle of func_0210e4e4 (+0x14)
+func_0210e70c  soft-float double compare: one branch into the middle of func_0210e678 (+0x14)
+func_0210e8b4  soft-float double compare: one branch into the middle of func_0210e820 (+0x14)
+func_020e3924  video frame blit: allocates its frame with `str r0, [sp, #-0xc]!`: in the 5010 ARM functions of the game only this family and the hand-asm func_0200160c do it, the compiler never does
+func_020e3d10  video frame blit: allocates its frame with `str r0, [sp, #-0xc]!`: in the 5010 ARM functions of the game only this family and the hand-asm func_0200160c do it, the compiler never does; push {r4-r7, r9-r11, lr} skips r8
+func_020e4104  video frame blit: allocates its frame with `str r0, [sp, #-0xc]!`: in the 5010 ARM functions of the game only this family and the hand-asm func_0200160c do it, the compiler never does; push {r4-r7, r9-r11, lr} skips r8
+func_0210dfc4  soft-float 3-way compare: constant kept in r3 + `cmp r3, rX, lsl #1`, conditional bx, bicmi/rsbmi (same family and same library object as func_0210e04c/0210e0fc)
+func_0210e00c  soft-float 3-way compare: `cmphs r3, r1, lsl #1`, conditional bx, bicmi/rsbmi (same family and same library object as func_0210e04c/0210e0fc)
+func_020fca68  NitroSDK MI_UncompressRL16 (Thumb): the branch uses the carry left by `lsr r3, r6, #8`; same instructions as `asm void MI_UncompressRL16` in pret/pmd-sky and RushRE/SonicRushAdventure-Decomp, lib/NitroSDK/src/mi/mi_uncompress.c
+func_020e3c50  pixel copy loop of the asm blitters func_020e3924/4224/4618: `push {r4-..}` without lr, then `pop; mov pc, lr` (only these two of the 5010 ARM functions of the game; the compiler pops into pc in this library), saves registers while lr stays unused and r0/ip are free
+func_020e3ff4  pixel copy loop of the asm blitters func_020e3924/4224/4618: `push {r4-..}` without lr, then `pop; mov pc, lr` (only these two of the 5010 ARM functions of the game; the compiler pops into pc in this library), saves registers while lr stays unused
+_ll_udiv  64-bit division entry: `b` into the middle of _ull_mod (+0x8), after its own push and flag
+_ull_mod  64-bit unsigned remainder: `bne` into the middle of func_0210f3f4 (+0x74), and _ll_udiv enters at its third instruction
+func_0210f3e4  64-bit division entry: `b` into the middle of func_0210f3f4 (+0x10), after its own push and flag
+func_020dfcd8  stereo sample mixer, loop only: `smull` with RdHi equal to Rm (forbidden on ARMv5; 4 in the game, all in this function and its twin) and dead code no compiler keeps (`mov r5, r6` overwrites the right channel just loaded, multiplied and compared); the rest is C. Approved by the user on 2026-12-23
+func_020dfd54  stereo sample mixer, loop only: `smull` with RdHi equal to Rm (forbidden on ARMv5; 4 in the game, all in this function and its twin) and dead code no compiler keeps (`mov r5, r6` overwrites the right channel just loaded, multiplied and compared); the rest is C. Approved by the user on 2026-12-23
+func_020e4354  FFT (public Ooura fftsg.c in 8.24 fixed point), only its 3-instruction multiply: high word shifted and merged in ONE register and nothing scheduled across it, which no C form gives; the rest is C. Approved by the user on 2026-12-23
+func_020e4424  FFT (public Ooura fftsg.c in 8.24 fixed point), only its 3-instruction multiply: high word shifted and merged in ONE register and nothing scheduled across it, which no C form gives; the rest is C. Approved by the user on 2026-12-23
+func_020e4534  FFT (public Ooura fftsg.c in 8.24 fixed point), only its 3-instruction multiply: high word shifted and merged in ONE register and nothing scheduled across it, which no C form gives; the rest is C. Approved by the user on 2026-12-23
+func_020e47a4  FFT (public Ooura fftsg.c in 8.24 fixed point), only its 3-instruction multiply: high word shifted and merged in ONE register and nothing scheduled across it, which no C form gives; the rest is C. Approved by the user on 2026-12-23
+func_020e4a98  FFT (public Ooura fftsg.c in 8.24 fixed point), only its 3-instruction multiply: high word shifted and merged in ONE register and nothing scheduled across it, which no C form gives; the rest is C. Approved by the user on 2026-12-23
+func_020e4c88  FFT (public Ooura fftsg.c in 8.24 fixed point), only its 3-instruction multiply: high word shifted and merged in ONE register and nothing scheduled across it, which no C form gives; the rest is C. Approved by the user on 2026-12-23
+func_020e55ec  FFT (public Ooura fftsg.c in 8.24 fixed point), only its 3-instruction multiply: high word shifted and merged in ONE register and nothing scheduled across it, which no C form gives; the rest is C. Approved by the user on 2026-12-23
+func_020e5d24  FFT (public Ooura fftsg.c in 8.24 fixed point), only its 3-instruction multiply: high word shifted and merged in ONE register and nothing scheduled across it, which no C form gives; the rest is C. Approved by the user on 2026-12-23
+func_020e65a0  FFT (public Ooura fftsg.c in 8.24 fixed point), only its 3-instruction multiply: high word shifted and merged in ONE register and nothing scheduled across it, which no C form gives; the rest is C. Approved by the user on 2026-12-23
+func_020e7170  FFT (public Ooura fftsg.c in 8.24 fixed point), only its 3-instruction multiply: high word shifted and merged in ONE register and nothing scheduled across it, which no C form gives; the rest is C. Approved by the user on 2026-12-23
+func_020e7f38  FFT (public Ooura fftsg.c in 8.24 fixed point), only its 3-instruction multiply: high word shifted and merged in ONE register and nothing scheduled across it, which no C form gives; the rest is C. Approved by the user on 2026-12-23

@@ -6,7 +6,7 @@
 #   -> agentround / submit-many (ROM rebuilt) -> workbench commit (full verify) -> report. Local commits, never a push.
 V="$(cd "$(dirname "$0")" && pwd)"; DS="$(cd "$V/../../.." && pwd)"; source "$DS/env.sh" >/dev/null 2>&1
 G="$DS/studio/gametools"
-TRAILER='Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+TRAILER='Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>'
 SUM="$V/zones_chain.log"
 say() { echo "$(date '+%m-%d %H:%M') $*" >> "$SUM"; }
 for id in "$@"; do

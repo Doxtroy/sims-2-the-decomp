@@ -58,7 +58,7 @@ GAME = GAME_CFG.get("game") or _game_name()
 DSD_VERSION = 'v0.12.1'
 # game.toml: dsd = "dsi-enhanced" -> the dsd fork with DSi-enhanced (SDK 5) ROM support and init/delink fixes
 # (github.com/liolu/ds-decomp, branch dsi-enhanced), downloaded from its releases into the same ./dsd file
-DSD_DSI_VERSION = 'v0.12.1-dsi.1'
+DSD_DSI_VERSION = 'v0.12.1-dsi.2'
 DSD_TOOL = "dsd-dsi" if GAME_CFG.get("dsd") == "dsi-enhanced" else "dsd"
 DSD_WANTED = DSD_DSI_VERSION if DSD_TOOL == "dsd-dsi" else DSD_VERSION
 WIBO_VERSION = '1.2.0' if sys.platform == 'darwin' else '0.6.16'
@@ -313,13 +313,14 @@ def main():
 
         n.rule(
             name="delink",
-            command=f"{DSD} {DSD_BASE_FLAGS} delink --config-path $config_path"
+            command=f"{PYTHON} {TOOLS_REL}/dsd_run.py {DSD} {DSD_BASE_FLAGS} delink --config-path $config_path"
         )
         n.newline()
 
         n.rule(
             name="disassemble",
-            command=f"{DSD} {DSD_BASE_FLAGS} dis --config-path $config_path --asm-path $output_path --ual"
+            command=f"{PYTHON} {TOOLS_REL}/dsd_run.py {DSD} {DSD_BASE_FLAGS} dis --config-path $config_path "
+                    f"--asm-path $output_path --ual"
         )
         n.newline()
 
@@ -342,6 +343,14 @@ def main():
         n.rule(
             name="mwcc",
             command=mwcc_cmd,
+            depfile="$basefile.d",
+        )
+        n.newline()
+        # thunkobj.py: a C++ this-adjusting thunk source (`/* thunkobj: NAME -> TARGET */`) is compiled, then its
+        # object is cut down to the thunk alone, renamed NAME (HoM ov123 thunks, 2026-12-14)
+        n.rule(
+            name="mwcc_thunk",
+            command=f"{PYTHON} {TOOLS_REL}/thunkobj.py $in $basefile.o -- " + mwcc_cmd,
             depfile="$basefile.d",
         )
         n.newline()
@@ -621,10 +630,11 @@ def add_mwcc_builds(n: ninja_syntax.Writer, project: Project, mwcc_implicit: lis
             cc_flags.append("-lang=c++")
         elif is_c(source_file):
             cc_flags.append(f"-lang={C_LANG}")
+        thunk = is_cpp(source_file) and "thunkobj:" in Path(source_file).read_text(encoding="utf-8", errors="replace")
         n.build(
             inputs=str(source_file),
-            implicit=mwcc_implicit + [cc],
-            rule="mwcc",
+            implicit=mwcc_implicit + [cc] + ([f"{TOOLS_REL}/thunkobj.py"] if thunk else []),
+            rule="mwcc_thunk" if thunk else "mwcc",
             outputs=str(src_obj_path.with_suffix(".o")),
             variables={
                 "game_version": project.game_version,
@@ -669,9 +679,10 @@ def add_delink_and_lcf_builds(n: ninja_syntax.Writer, project: Project):
     delink_files = project.delink_files()
     if len(delink_files) > 0:
         n.comment("Delink ELF binaries when any delinks.txt file is modified")
+        inline = project.game_config / "arm9" / "inline_data.txt"
         n.build(
             inputs=project.dsd_configs() + [rom_config],
-            implicit=DSD,
+            implicit=[DSD, f"{TOOLS_REL}/dsd_run.py"] + ([str(inline)] if inline.exists() else []),
             rule="delink",
             outputs=delink_files,
             variables={

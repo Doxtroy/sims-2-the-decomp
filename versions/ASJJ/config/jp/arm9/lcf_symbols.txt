@@ -1,0 +1,17 @@
+data_0211dfad = 0x0211dfad;
+data_027e0021 = 0x027e0021;
+SDK_SYS_STACKSIZE = 0x400;
+SDK_IRQ_STACKSIZE = 0x800;
+lbl_0210d110 = 0x0210d110;
+lbl_0210d9fc = 0x0210d9fc;
+lbl_0210ddac = 0x0210ddac;
+lbl_0210e4f8 = 0x0210e4f8;
+lbl_0210e68c = 0x0210e68c;
+lbl_0210e834 = 0x0210e834;
+lbl_0210f130 = 0x0210f130;
+lbl_0210f3b0 = 0x0210f3b0;
+lbl_0210f404 = 0x0210f404;
+lbl_0210f468 = 0x0210f468;
+data_02138cf0_end = 0x02138cf0;
+data_027e20e0 = 0x027e20e0;
+lbl_0210f7d8 = 0x0210f7d8;

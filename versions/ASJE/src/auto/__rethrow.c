@@ -1,9 +1,9 @@
 #include "m2c.h"
 
 /* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02110384();
+extern void func_0211075c();
 // clang-format off
-asm void func_0210ff60(void) {
+asm void __rethrow(void) {
     mov ip, sp
     sub sp, sp, #0x70
     str r4, [sp, #0x2c]
@@ -22,6 +22,6 @@ asm void func_0210ff60(void) {
     str ip, [sp, #0x4]
     str ip, [sp, #0x8]
     mov r0, sp
-    b func_02110384
+    b func_0211075c
 }
 // clang-format on

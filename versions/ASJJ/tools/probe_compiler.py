@@ -26,9 +26,26 @@ import project  # noqa: E402  (this game's version, ROM name, paths: tools/proje
 ROOT = project.ROOT
 ARM9_BIN = project.EXTRACT / "arm9" / "arm9.bin"
 SYMBOLS = project.SYMBOLS
-ARM9_BASE = 0x02000000
+def _arm9_base() -> int:
+    """Load address of the main module: extract/<version>/arm9/arm9.yaml (base_address), 0x02000000 by default.
+    14 games load at 0x02004000 (Penguins of Madagascar, Shrek Forever After, Wheel of Fortune, Super Mario 64 DS...)
+    or 0x02000400 (Myst): with the old fixed 0x02000000, every target was read 0x4000 bytes off and nothing could
+    match there (found 2026-11-28)."""
+    y = ARM9_BIN.with_name("arm9.yaml")
+    try:
+        for line in y.read_text(encoding="utf-8").splitlines():
+            if line.startswith("base_address:"):
+                return int(line.split(":", 1)[1].strip(), 0)
+    except OSError:
+        pass
+    return 0x02000000
 
-BASE_FLAGS = "-enum int -char signed -str noreuse -proc arm946e -gccext,on -fp soft -inline noauto -lang=c -interworking -w off -nolink"
+
+ARM9_BASE = _arm9_base()
+
+# `-sym on` as in the build (tools/configure.py CC_FLAGS): debug info changes 1.2's register allocation (HoM r59
+# func_ov123_020a80b8, 1.2/base -O1 -thumb: the judge said MATCH without it, the build swapped r5/r6 and broke the ROM)
+BASE_FLAGS = "-enum int -char signed -str noreuse -proc arm946e -gccext,on -fp soft -inline noauto -lang=c -interworking -w off -sym on -nolink"
 
 
 def target_bytes(addr: int, size: int) -> bytes:
@@ -62,8 +79,41 @@ def compiled_function(obj: Path, name: str) -> bytes | None:
     return None
 
 
-def compare(target: bytes, cand: bytes) -> tuple[int, int]:
-    """Returns (differing instructions, total). Masks bl targets and the literal pool."""
+def branch_relocs(obj: Path, name: str) -> set:
+    """Word indexes of NAME whose `b`/`bl` offset the object relocates (R_ARM_PC24/CALL/JUMP24): a tail call `b func`
+    to an external symbol holds 0 until the link (HoM r60 thunks: `b TARGET`), so compare() masks it like a bl."""
+    d = obj.read_bytes()
+    shoff, = struct.unpack_from("<I", d, 0x20)
+    shentsize, shnum, _shstrndx = struct.unpack_from("<HHH", d, 0x2E)
+    secs = [struct.unpack_from("<IIIIIIIIII", d, shoff + i * shentsize) for i in range(shnum)]
+    hit = None
+    for s in secs:
+        if s[1] != 2:
+            continue
+        strtab = secs[s[6]]
+        for i in range(s[5] // 16):
+            st_name, st_value, st_size, _info, _other, st_shndx = struct.unpack_from("<IIIBBH", d, s[4] + i * 16)
+            end = d.index(b"\0", strtab[4] + st_name)
+            if d[strtab[4] + st_name:end].decode(errors="replace") == name and 0 < st_shndx < shnum:
+                hit = (st_shndx, st_value, st_size)
+    if hit is None:
+        return set()
+    sh, val, size = hit
+    out = set()
+    for s in secs:
+        if s[1] not in (4, 9) or s[7] != sh:
+            continue
+        ent = 12 if s[1] == 4 else 8
+        for o in range(s[4], s[4] + s[5], ent):
+            r_off, r_info = struct.unpack_from("<II", d, o)
+            if (r_info & 0xFF) in (1, 28, 29) and val <= r_off < val + size:
+                out.add((r_off - val) // 4)
+    return out
+
+
+def compare(target: bytes, cand: bytes, relocated: set = frozenset()) -> tuple[int, int]:
+    """Returns (differing instructions, total). Masks bl targets, the literal pool, and the `b` words in RELOCATED
+    (branch_relocs: a b to an external symbol)."""
     n = len(target) // 4
     if len(cand) != len(target):
         return (n, n)
@@ -83,7 +133,7 @@ def compare(target: bytes, cand: bytes) -> tuple[int, int]:
             a = 0xEB000000
         if (b & 0xFE000000) == 0xFA000000:  # mwcc emits blx itself for a callee it knows is Thumb
             b = 0xEB000000
-        if (a & 0x0F000000) == 0x0B000000:  # bl: only compare condition/opcode
+        if (a & 0x0F000000) == 0x0B000000 or (i in relocated and (a & 0x0F000000) == 0x0A000000):  # bl, relocated b
             a &= 0xFF000000
             b &= 0xFF000000
         if a != b:

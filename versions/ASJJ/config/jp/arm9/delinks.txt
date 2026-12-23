@@ -24070,7 +24070,7 @@ src/donor/func_0210f044.c:
     complete
     .text       start:0x0210f044 end:0x0210f118
 
-src/donor/func_0210f5a4.c:
+src/donor/_ll_mul.c:
     complete
     .text       start:0x0210f5a4 end:0x0210f5c4
 
@@ -24117,10 +24117,6 @@ src/donor/func_021106b8.c:
 src/donor/func_02110724.c:
     complete
     .text       start:0x02110724 end:0x021107b0
-
-src/donor/func_02111180.c:
-    complete
-    .text       start:0x02111180 end:0x0211118c
 
 src/donor/func_02111668.c:
     complete
@@ -25099,7 +25095,7 @@ src/auto/func_0210ff1c.c:
     complete
     .text       start:0x0210ff1c end:0x0210ff24
 
-src/auto/func_0210ff60.c:
+src/auto/__rethrow.c:
     complete
     .text       start:0x0210ff60 end:0x0210ffac
 
@@ -25123,7 +25119,7 @@ src/auto/_Z20__DecodeSignedNumberPcPl.c:
     complete
     .text       start:0x02110294 end:0x0211033c
 
-src/auto/func_0211033c.c:
+src/auto/__end__catch.c:
     complete
     .text       start:0x0211033c end:0x02110384
 
@@ -25154,14 +25150,6 @@ src/auto/func_02111974.c:
 src/auto/_ZSt9terminatev.c:
     complete
     .text       start:0x02111994 end:0x021119b8
-
-src/auto/func_02111a68.c:
-    complete
-    .text       start:0x02111a68 end:0x02111a84
-
-src/auto/func_02111d14.c:
-    complete
-    .text       start:0x02111d14 end:0x02111d30
 
 src/auto/func_0201721c.c:
     complete
@@ -26602,3 +26590,31 @@ src/auto/func_020b88dc.cpp:
 src/auto/func_020bb238.cpp:
     complete
     .text       start:0x020bb238 end:0x020bb448
+
+src/auto/_dadd.c:
+    complete
+    .text       start:0x0210d100 end:0x0210d418
+
+src/auto/_dsub.c:
+    complete
+    .text       start:0x0210d9ec end:0x0210dda0
+
+src/auto/func_0210dda0.c:
+    complete
+    .text       start:0x0210dda0 end:0x0210dfbc
+
+src/auto/func_0210f124.c:
+    complete
+    .text       start:0x0210f124 end:0x0210f39c
+
+src/auto/_ull_mod.c:
+    complete
+    .text       start:0x0210f3a8 end:0x0210f3e4
+
+src/auto/_ll_udiv.c:
+    complete
+    .text       start:0x0210f39c end:0x0210f3a8
+
+src/auto/func_0210f3e4.c:
+    complete
+    .text       start:0x0210f3e4 end:0x0210f3f4

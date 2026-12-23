@@ -1,7 +1,6 @@
-func_01ff8000 kind:function(arm,size=0x114) addr:0x01ff8000
+func_01ff8000 kind:function(arm,size=0x330) addr:0x01ff8000
 .L_01ff8048 kind:label(arm) addr:0x01ff8048
 .L_01ff80dc kind:label(arm) addr:0x01ff80dc
-func_01ff8114 kind:function(arm,size=0x218) addr:0x01ff8114
 func_01ff8330 kind:function(arm,size=0x3d4) addr:0x01ff8330
 func_01ff870c kind:function(arm,size=0xcc) addr:0x01ff870c
 func_01ff87d8 kind:function(arm,size=0xa8) addr:0x01ff87d8

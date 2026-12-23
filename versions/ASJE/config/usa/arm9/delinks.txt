@@ -26151,7 +26151,7 @@ src/auto/func_0210f7cc.c:
     complete
     .text       start:0x0210f7cc end:0x0210f97c
 
-src/auto/func_0210f97c.c:
+src/auto/_ll_mul.c:
     complete
     .text       start:0x0210f97c end:0x0210f99c
 
@@ -26175,7 +26175,7 @@ src/auto/func_02110308.c:
     complete
     .text       start:0x02110308 end:0x02110338
 
-src/auto/func_02110338.c:
+src/auto/__rethrow.c:
     complete
     .text       start:0x02110338 end:0x02110384
 
@@ -26203,7 +26203,7 @@ src/auto/_Z20__DecodeSignedNumberPcPl.c:
     complete
     .text       start:0x0211066c end:0x02110714
 
-src/auto/func_02110714.c:
+src/auto/__end__catch.c:
     complete
     .text       start:0x02110714 end:0x0211075c
 
@@ -26226,10 +26226,6 @@ src/auto/func_02110a90.c:
 src/auto/func_02110afc.c:
     complete
     .text       start:0x02110afc end:0x02110b88
-
-src/auto/func_02111558.c:
-    complete
-    .text       start:0x02111558 end:0x02111564
 
 src/auto/func_02111564.c:
     complete
@@ -26254,14 +26250,6 @@ src/auto/func_02111d90.c:
 src/auto/func_02111d9c.c:
     complete
     .text       start:0x02111d9c end:0x02111de4
-
-src/auto/func_02111e40.c:
-    complete
-    .text       start:0x02111e40 end:0x02111e5c
-
-src/auto/func_021120ec.c:
-    complete
-    .text       start:0x021120ec end:0x02112108
 
 src/auto/func_02112108.c:
     complete
@@ -27074,3 +27062,31 @@ src/auto/func_020b8ce0.cpp:
 src/auto/func_020bb63c.cpp:
     complete
     .text       start:0x020bb63c end:0x020bb84c
+
+src/auto/_dadd.c:
+    complete
+    .text       start:0x0210d4d8 end:0x0210d7f0
+
+src/auto/_dsub.c:
+    complete
+    .text       start:0x0210ddc4 end:0x0210e178
+
+src/auto/func_0210e178.c:
+    complete
+    .text       start:0x0210e178 end:0x0210e394
+
+src/auto/func_0210f4fc.c:
+    complete
+    .text       start:0x0210f4fc end:0x0210f774
+
+src/auto/_ull_mod.c:
+    complete
+    .text       start:0x0210f780 end:0x0210f7bc
+
+src/auto/_ll_udiv.c:
+    complete
+    .text       start:0x0210f774 end:0x0210f780
+
+src/auto/func_0210f7bc.c:
+    complete
+    .text       start:0x0210f7bc end:0x0210f7cc
